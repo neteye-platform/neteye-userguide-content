@@ -23,7 +23,7 @@ To use this feature, make sure that:
   this purpose, so you will need to enter it at every connection.
 
 - The RDP certificate of the node is signed by a Certificate Authority that
-  ``guacd`` trusts.
+  the :ref:`Guacamole <alyvix_how_guacd_works>` ``guacd`` server trusts.
 
 .. If you need to add something here, please add the link to the RDP
     certificate section on the line above.
@@ -71,18 +71,18 @@ Opening a Connection
 
 To connect to a session:
 
-1. Open the Alyvix UI and go to the :ref:`Nodes page <alyvix_nodes_list>`.
-2. Select the node, then open the :ref:`Sessions tab <alyvix_sessions_tab>`.
-3. Open the :ref:`live preview <alyvix_figure_alyvix_live_preview>` of the
+#. Open the Alyvix UI and go to the :ref:`Nodes page <alyvix_nodes_list>`.
+#. Select the node, then open the :ref:`Sessions tab <alyvix_sessions_tab>`.
+#. Open the :ref:`live preview <alyvix_figure_alyvix_live_preview>` of the
    session you want to reach and click **Connect to RDP**. The RDP
    client opens in a new browser tab.
-4. In the **Remote Desktop** window, check the host name and enter the
+#. In the **Remote Desktop** window, check the host name and enter the
    credentials of the Windows session:
 
    - **User name**: found in the Session tab of the Node details page (automatically filled).
    - **Password**: the password of the session.
 
-5. Click **Log in**.
+#. Click **Log in**.
 
 .. _alyvix_figure_connect_to_rdp:
 
@@ -92,7 +92,7 @@ To connect to a session:
    The **Connect to RDP** button in the Sessions tab of the Node details page.
 
 When the connection is established, the remote screen will appear with a green
-border and the toolbar at the top. If the page cannot connect, it will show one of
+border and a toolbar at the top. If the page cannot connect, it will show one of
 the messages in :ref:`alyvix_rdp_browser_troubleshooting`.
 
 
@@ -133,6 +133,8 @@ over the remote screen and includes the following buttons.
 
    The RDP session page showing the remote screen and the toolbar.
 
+.. _alyvix_how_guacd_works:
+
 How It Works
 ````````````
 
@@ -146,7 +148,7 @@ gateway that runs in the RKE2 cluster of |ne|. When you click
    token that is valid for one connection only.
 #. The page uses the token to connect to the Apache HTTP Server of |ne| over a
    secure WebSocket. Apache forwards the token to Guacamole,
-   through the Gateway of the Tenant.
+   through the Tenant's gateway.
 #. You enter the credentials of the Windows session in the **Remote Desktop**
    window. They go directly to ``guacd``, the Guacamole service that handles the
    remote connection, and |ne| does not store them.

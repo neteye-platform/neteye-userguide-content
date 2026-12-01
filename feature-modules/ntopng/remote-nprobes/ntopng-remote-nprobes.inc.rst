@@ -1,6 +1,6 @@
 Besides the nProbe running on |ne|, nProbes installed on other systems, called *remote nProbes*, can send their flows
-to ntopng. ntopng acts as ZMQ collector on TCP port 5556 (see :ref:`table-ntopng-port-req`), and every nProbe
-connects to it as the connection initiator.
+to ntopng. ntopng acts as `ZMQ collector <https://www.ntop.org/guides/ntopng/using_with_other_tools/nprobe_collector_mode.html>`_
+on TCP port 5556 (see :ref:`table-ntopng-port-req`), and every nProbe connects to it as the connection initiator.
 
 The ZMQ messages between nProbe and ntopng are encrypted. During :command:`neteye install`, |ne| generates a dedicated
 key pair and stores it in :file:`/neteye/shared/ntopng/conf/zmq_encryption_keypair.json`: ntopng uses the private
@@ -12,9 +12,15 @@ hand.
    reaching 4.52 has ZMQ encryption enabled.
 
 .. note:: On installations upgraded from |ne| 4.50, ZMQ encryption may still be disabled, that is,
-   :file:`/neteye/shared/ntopng/conf/zmq_encryption_mode` contains ``disabled``. In this case, omit the
-   ``--zmq-encryption-key`` option below, otherwise ntopng cannot receive the flows of the nProbe, and add it when
-   enabling encryption as described in the *Additional Tasks* of the
+   :file:`/neteye/shared/ntopng/conf/zmq_encryption_mode` contains ``disabled``. In this case, ntopng cannot receive
+   the flows from an nProbe configured with the ``--zmq-encryption-key`` option below:
+
+   * On nProbe version 10 or earlier, omit the ``--zmq-encryption-key`` option: without it, nProbe sends cleartext
+     messages.
+   * On nProbe version 11 or later, replace the ``--zmq-encryption-key`` option with ``--zmq-disable-encryption``:
+     without either option, nProbe encrypts the messages with a public builtin key, which ntopng rejects.
+
+   Configure the key when enabling encryption as described in the *Additional Tasks* of the
    :ref:`upgrade procedure <upgrade-additional-steps-single>`.
 
 To configure a remote nProbe:
@@ -31,12 +37,12 @@ To configure a remote nProbe:
      --zmq-probe-mode
      --zmq-encryption-key=<public_key>
 
-   If you set the options on the command line instead, enclose the key in single quotes: it can contain characters
+   If you set the options on the command line instead, enclose the key in single quotes: it may contain characters
    that have a special meaning for the shell.
 
 #. Restart the nProbe, for example with :command:`systemctl restart nprobe`.
 
-#. Check in ntopng that the flows of the nProbe are received.
+#. Check in ntopng that the flows of the nProbe are being received.
 
 The key pair and the mode file are part of the shared ntopng configuration: they are kept across updates and upgrades
 and, on a cluster, move together with the ntopng DRBD resource. Do not edit the

@@ -30,7 +30,13 @@ encryption stays disabled: ntopng and all nProbes, including the one running on 
 messages. This gives you time to configure the *remote nProbes*, that is, nProbes installed outside |ne| that send
 their flows to ntopng, as they cannot be configured automatically.
 
-ZMQ encryption will be mandatory from the next |ne| version: an upgrade prerequisite check prevents the upgrade until
+.. warning:: Remote nProbes up to version 10 send cleartext messages unless they are configured with a key. Starting
+   from version 11, nProbe instead encrypts the messages by default with a public builtin key, which ntopng rejects as
+   long as encryption is disabled. If you update a remote nProbe to version 11 or later before enabling encryption, add
+   the option ``--zmq-disable-encryption`` to its configuration, as described in :ref:`ntopng-remote-nprobes`,
+   otherwise ntopng no longer receives its flows.
+
+ZMQ encryption will be mandatory from the next |ne| version: an upgrade prerequisite check will prevent the upgrade until
 encryption is enabled.
 
 The upgrade has already generated the key pair used for the encryption and stored it in
@@ -39,7 +45,7 @@ nProbe running on |ne|, including any additional ``nprobe@<name>`` instances, au
 configured by hand. Whether encryption is enabled is stored in
 :file:`/neteye/shared/ntopng/conf/zmq_encryption_mode`, which contains ``disabled`` after the upgrade.
 
-.. warning:: Once encryption is enabled, ntopng discards the messages of every nProbe not configured with the public
+.. warning:: Once encryption is enabled, ntopng will discard the messages of every nProbe not configured with the public
    key, and an nProbe configured with the key cannot talk to an ntopng with encryption disabled. Follow the steps below
    in the given order so that the flows of the remote nProbes are only lost for the short time between steps 5 and 6.
 
@@ -61,10 +67,11 @@ To enable ZMQ encryption:
    the private key of ntopng: never copy it to other systems.
 
 #. On every remote nProbe, add the option ``--zmq-encryption-key=<public_key>`` to its configuration, as described in
-   :ref:`ntopng-remote-nprobes`, but **do not restart it yet**: until it is restarted, the nProbe keeps sending
-   cleartext messages.
+   :ref:`ntopng-remote-nprobes`, and remove the option ``--zmq-disable-encryption`` if present, but **do not restart
+   it yet**: until it is restarted, the nProbe will continue sending cleartext messages. nProbe supports encryption starting
+   from version 9.0: update older remote nProbes before this step, taking into account the warning above.
 
-#. Write ``enabled`` to the mode file. The file is part of the shared ntopng configuration, so on clusters run the
+#. Write ``enabled`` to the mode file. The file is part of the shared ntopng configuration, so on clusters should run the
    command only on the node where the ntopng DRBD resource is mounted::
 
      neteye# echo enabled > /neteye/shared/ntopng/conf/zmq_encryption_mode
@@ -77,14 +84,15 @@ To enable ZMQ encryption:
 
 #. Restart the remote nProbes, for example with :command:`systemctl restart nprobe`.
 
-#. Verify that encryption is enabled by running the upgrade prerequisite check (on clusters, on the node where the
+#. Verify that encryption is enabled by running the upgrade prerequisite check (on clusters do this on the node where the
    ntopng DRBD resource is mounted)::
 
      neteye# /usr/share/neteye/scripts/upgrade/upgrade-prerequisite-checks/060_check_ntopng_zmq_encryption_enabled.sh
 
-   It must print ``[i] OK``. Then check in ntopng that the flows of the remote nProbes are received again.
+   It must print ``[i] OK``. Then check in ntopng that the flows of the remote nProbes are being received again.
 
 If you cannot complete the configuration of the remote nProbes, you can temporarily go back by writing ``disabled`` to
 the mode file and running :command:`neteye install` again. In that case, remember to also remove the
-``--zmq-encryption-key`` option from the remote nProbes and restart the service. Encryption must be enabled before
-upgrading to the next |ne| version.
+``--zmq-encryption-key`` option from the remote nProbes, add the option ``--zmq-disable-encryption`` to the remote
+nProbes with version 11 or later, and restart the service. But remember that encryption must be enabled before upgrading
+to the next |ne| version.

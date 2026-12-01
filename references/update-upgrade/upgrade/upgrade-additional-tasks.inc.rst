@@ -34,7 +34,7 @@ their flows to ntopng, as they cannot be configured automatically.
    from version 11, nProbe instead encrypts the messages by default with a public builtin key, which ntopng rejects as
    long as encryption is disabled. If you update a remote nProbe to version 11 or later before enabling encryption, add
    the option ``--zmq-disable-encryption`` to its configuration, as described in :ref:`ntopng-remote-nprobes`,
-   otherwise ntopng no longer receives its flows.
+   otherwise ntopng will no longer receive its flows.
 
 ZMQ encryption will be mandatory from the next |ne| version: an upgrade prerequisite check will prevent the upgrade until
 encryption is enabled.
@@ -46,7 +46,7 @@ configured by hand. Whether encryption is enabled is stored in
 :file:`/neteye/shared/ntopng/conf/zmq_encryption_mode`, which contains ``disabled`` after the upgrade.
 
 .. warning:: Once encryption is enabled, ntopng will discard the messages of every nProbe not configured with the public
-   key, and an nProbe configured with the key cannot talk to an ntopng with encryption disabled. Follow the steps below
+   key, and an nProbe configured with any key cannot talk to an ntopng with encryption disabled. Follow the steps below
    in the given order so that the flows of the remote nProbes are only lost for the short time between steps 5 and 6.
 
 To enable ZMQ encryption:
@@ -64,15 +64,15 @@ To enable ZMQ encryption:
      neteye# jq -r .public /neteye/shared/ntopng/conf/zmq_encryption_keypair.json
 
    The public key is not confidential and can be copied to the remote nProbes. The ``secret`` value in the same file is
-   the private key of ntopng: never copy it to other systems.
+   ntopng's private key: never copy it to other systems.
 
 #. On every remote nProbe, add the option ``--zmq-encryption-key=<public_key>`` to its configuration, as described in
    :ref:`ntopng-remote-nprobes`, and remove the option ``--zmq-disable-encryption`` if present, but **do not restart
    it yet**: until it is restarted, the nProbe will continue sending cleartext messages. nProbe supports encryption starting
    from version 9.0: update older remote nProbes before this step, taking into account the warning above.
 
-#. Write ``enabled`` to the mode file. The file is part of the shared ntopng configuration, so on clusters should run the
-   command only on the node where the ntopng DRBD resource is mounted::
+#. Write ``enabled`` to the mode file. The file is part of the shared ntopng configuration, so on clusters you should run
+   the command only on the node where the ntopng DRBD resource is mounted::
 
      neteye# echo enabled > /neteye/shared/ntopng/conf/zmq_encryption_mode
 

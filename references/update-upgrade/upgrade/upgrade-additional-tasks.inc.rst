@@ -78,7 +78,10 @@ To enable ZMQ encryption:
 
 #. Apply the configuration::
 
-     neteye# neteye install
+     neteye# neteye install --restrict-services-to ntopng
+
+   A warning will appear, saying ``The following dependencies were not specified: redis. Are you sure you want to
+   continue?``. This is expected: confirm by typing ``y``.
 
    This configures ntopng with the private key and the nProbes running on |ne| with the public key, and restarts them.
 
@@ -92,7 +95,8 @@ To enable ZMQ encryption:
    It must print ``[i] OK``. Then check in ntopng that the flows of the remote nProbes are being received again.
 
 If you cannot complete the configuration of the remote nProbes, you can temporarily go back by writing ``disabled`` to
-the mode file and running :command:`neteye install` again. In that case, remember to also remove the
+the mode file and running :command:`neteye install --restrict-services-to ntopng` again. In that case, remember to
+also remove the
 ``--zmq-encryption-key`` option from the remote nProbes, add the option ``--zmq-disable-encryption`` to the remote
 nProbes with version 11 or later, and restart the service. But remember that encryption must be enabled before upgrading
 to the next |ne| version.

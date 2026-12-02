@@ -379,7 +379,7 @@ to be accessed from another node.
 
         .. code::
 
-            pcs stonith update <fence device> property=”value"
+           pcs stonith update <fence device> property="value"
 
 #. Only for 'onoff' method
 

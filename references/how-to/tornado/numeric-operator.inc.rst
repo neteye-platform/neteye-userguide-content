@@ -204,7 +204,8 @@ during Step #2:
     # cat /neteye/shared/tornado/data/archive/temp/198.51.100.11/too_hot.log
     At 17:43:22, device 198.51.100.11 exceeded the temperature limit at 59 degrees.
 
- Wrapping Up
+Wrapping Up
+~~~~~~~~~~~
 
 That's it! You've successfully configured Tornado to respond to high
 temperature events by logging them in a directory specific to

@@ -19,8 +19,8 @@ the module is ready by:
     # mkdir /neteye/shared/icingaweb2/conf/modules/fileshipper/
     # mkdir /data/file-import
 
-  And then defining a source path for those files within the following
-  configuration file:
+And then defining a source path for those files within the following
+configuration file:
 
 .. code-block:: neteye-console
 

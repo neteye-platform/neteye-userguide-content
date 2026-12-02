@@ -207,4 +207,4 @@ them more dynamic and interactive.
 Dashboards can even be tagged, and the dashboard picker provides quick,
 searchable access to all dashboards in a particular Organization.
 
-[Need more detail here, which is also relevant to Cloud]
+.. [Need more detail here, which is also relevant for both OnPrem and Cloud]

@@ -13,6 +13,8 @@ pre-defined metrics and a short time range, and they are not interactive.
 .. figure:: /neteye-cloud/monitoring/img/scripted-dashboard-example.png
    :alt: A Scripted Dashboard for a monitored object
 
+   A Scripted Dashboard for a monitored object
+
 To show a longer period of time or get a more detailed comparison where you can
 drill down to the time ranges you're interested in, go to the left side ITOA
 menu where you will find the Grafana interactive analytics dashboards (you can
@@ -22,17 +24,21 @@ find more information about dashboards and their panels at the
 .. figure:: /neteye-cloud/monitoring/img/grafana-dashboard-example.png
    :alt: An interactive Grafana dashboard for a monitored metric
 
+   An interactive Grafana dashboard for a monitored metric
+
 A Grafana dashboard brings related measurements together in *panels*, each
 with its own query and visualization. For example, a **Host Performance**
 dashboard can show CPU usage and service response times side by side, helping
 you investigate whether increased resource usage coincided with slower
 responses.
 
-With a Grafana dashboard holding data for the monitored resource, you can
-select one or more hosts, services, and set the time range to cover the period
-you want to investigate. Use the chart's time controls to narrow the interval
-and compare measurements before and after an event, such as a rise in response
-time or resource usage.
+With a Grafana dashboard receiving data for the monitored resource, you can
+select one or more hosts and services, and set the time range to cover the
+period you want to investigate. Use the chart's time controls to narrow the
+interval and compare measurements before and after an event, such as a rise in
+response time or resource usage. Because the data is selected by the query,
+you can make a copy of a panel and make changes, for instance changing the
+host name to show data for that host instead.
 
 .. note:: Historical charts show only performance data that was collected and
    is still available in storage. If the expected measurements are missing,
@@ -70,6 +76,8 @@ To create a new Grafana Dashboard:
    .. figure:: /neteye-cloud/monitoring/img/build-new-grafana-dashboard.png
       :alt: The New Dashboard panel
 
+      Creating a new Grafana dashboard
+
 #. In the panel editor's **Queries** tab, build a query for CPU usage on the
    selected host. The editor and query language depend on the data source.
    For an InfluxDB source, for example, select the measurement and field that
@@ -77,8 +85,12 @@ To create a new Grafana Dashboard:
    Use the actual names in your data source, not the dashboard's display
    labels, and ensure that the query uses the dashboard's selected time range.
 
+   .. Need a higher resolution version of this image
+
    .. figure:: /neteye-cloud/monitoring/img/build-grafana-query.png
       :alt: The panel editor's Queries tab
+
+      Creating a query that will bring data into the new panel
 
    Select a period when the check was collecting data and click **Refresh**
    to preview the results. If no data appears, check the selected source,
@@ -92,17 +104,20 @@ To create a new Grafana Dashboard:
    :ref:`panel overview <itoa-panels>` for more about panel queries and
    visualizations.
 
-#. Click **Back to dashboard**. To add another panel, select
-   **Add > Visualization** in the dashboard header. Repeat the query and
-   visualization steps, for instance, for other metrics on the same host,
-   selecting the correct time unit for its stored values. Return to the
-   dashboard and arrange or resize the panels so that you can compare them.
+#. Click **Back to dashboard**. You can add another panel by selecting
+   **Add > Visualization** in the dashboard header and repeating the query and
+   visualization steps, for instance by choosing other metrics on the same host.
+   Multiple panels will allow you to compare different measurements side by
+   side. Select the correct time unit for the stored values and then return to
+   the dashboard to arrange or resize the panels so that you can compare them.
 
    Grafana provides a wide variety of visualization panel types, and you can
    arrange them at any time by dragging and dropping or resizing:
 
    .. figure:: /neteye-cloud/monitoring/img/grafana-panel-types.png
       :alt: Example panel types in a Grafana dashboard
+
+      Example panel types within a Grafana dashboard
 
 #. Click **Save dashboard**, enter a title such as **Host Performance**, and
    select a folder your intended audience can access. Add a description
@@ -111,9 +126,9 @@ To create a new Grafana Dashboard:
 
 #. Now reopen the saved dashboard from **Dashboards**. Use the time picker to
    select a relative interval, such as the last 24 hours, or an absolute
-   interval around an incident. Check that both panels show measurements for
-   the intended host and period. As you narrow the interval, compare the CPU
-   trend with response times to investigate the change.
+   interval around an incident. Check that all the panels you created show
+   measurements for the intended host and period, and that narrowing the time
+   range in one panel also narrows the others.
 
 Saving a dashboard in Grafana does not automatically add it to a monitored
 object's **Performance Graph**. To make it available there, an administrator

@@ -1,10 +1,9 @@
 
-**IT** **O**\ perations **A**\ nalytics is a popular method that
-allows to gather various types of data from an IT infrastructure and
-analyse them according to some user-defined metrics, with the primary
-purposes to recognise patterns and behaviours. The outcome allows IT
-managers to prevent bottleneck, optimise and plan improvements to the
-infrastructure.
+**IT** **O**\ perations **A**\ nalytics is a powerful method for gathering
+various types of data from an IT infrastructure and analyzing it according
+to various user-defined metrics, with the primary purpose of recognizing
+patterns and behaviors. The outcome allows IT managers to prevent bottlenecks,
+optimize, and plan improvements to the infrastructure.
 
 .. _itoa-dashboards:
 .. _itoa-module-description:
@@ -12,43 +11,41 @@ infrastructure.
 The ITOA Module
 ~~~~~~~~~~~~~~~
 
-As its name implies, the purpose of NetEye's ITOA module is the
-practice of gathering, processing, and analysing the full spectrum of
-operational data, ranging from raw data to technical details about
-your IT infrastructure and to guide decisions, understand resource
-utilization and predict potential issues.
+As its name implies, the purpose of NetEye's ITOA module is to gather, process,
+and analyze the full spectrum of operational data, ranging from raw data to
+technical details about your IT infrastructure in order to guide decisions,
+understand resource utilization and predict potential issues.
 
-NetEye's ITOA module provides the tools to quickly develop from
-operational data to solutions for bottlenecks and improve performance
-and throughput. To accomplish these purposes, NetEye's ITOA module
-allows to collect, aggregate, and compute data from network
-interfaces, applications, and systems, then analyse them and finally
-to present them in a visual form, typically dashboards like the one
-shown in :numref:`fig-itoa-dashboard`.
+NetEye's ITOA module provides the tools to quickly move from operational
+data to solutions for bottlenecks, while improving performance and throughput.
+To accomplish this, NetEye's ITOA module lets you collect, aggregate, and
+compute data from network interfaces, applications, and systems, then analyze
+them and finally present them in visual form, typically as dashboards like
+the one shown below in :numref:`fig-itoa-dashboard`.
 
 The ITOA module is built around the following software:
 
 * InfluxDB, a time series database, used to store the
   data gathered
-* Grafana, a web application for analytics and visualisation of data,
-  used to display the data in form of *dashboards*
+* Grafana, a web application for analytics and visualization of data,
+  used to display the data in the form of *dashboards*
 * Telegraf, an agent to collect, process, and write metrics to InfluxDB
-* NATS, a message broker used in distributed systems, which is used to
-  forward data collected from *publishers* (usually NetEye satellites)
+* NATS, a message broker used in distributed systems, which forwards
+  data collected from *publishers* (usually NetEye satellites)
   to *subscribers* (the NetEye node that collects data)
 * Icinga2, while interacting with several NetEye components, in this
   case is considered for its ability to write to InfluxDB performance
-  data (*perfdata*) and numerical datapoints, gathered from the checks
+  data (*perfdata*) and numerical data points, gathered from the checks
   that it executes
 
-Besides the above-mentioned software, actors involved in ITOA are:
+Besides the above-mentioned software, the actors involved in ITOA are
 Users with roles, Data sources, Rows, Panels, and Dashboards.
 
 While there is a large number of actors, their interaction is
 straightforward and can be envisioned as follows: Icinga and Telegraf
-pick up data about network traffic, applications, NetEye, and the
+pick up data about network traffic, applications, NetEye and the
 system, from the system itself (either single node or cluster), its
-satellites, agents, and send them--directly or using NATS--to
+satellites and from agents, and send them -- directly or using NATS -- to
 InfluxDB. Users with appropriate privileges can build queries using
 either InfluxQL or Flux to pull data from InfluxDB and create Panels
 to be arranged within a Dashboard. The final result of this process is
@@ -61,13 +58,13 @@ a Dashboard similar to the one shown in :numref:`fig-itoa-dashboard`.
 
    An example Performance Data Dashboard
 
-We suggest to use the new `Flux language
+We suggest using the new `Flux language
 <https://docs.influxdata.com/flux/>`_ for building queries and
-evaluate them against InfluxDB. Flux is a functional language
+evaluating them against InfluxDB. Flux is a functional language
 alternative to InfluxQL, aimed at data query and analysis, that
 overcomes a number of InfluxQL limitations and adds various useful
-functions, like for example, joins, pivot tables, histograms,
-geo-temporal data among other. This `official comparison
+functions, such as joins, pivot tables, histograms, and
+geo-temporal data, among others. This `official comparison
 <https://docs.influxdata.com/influxdb/v2.0/reference/flux/flux-vs-influxql/>`_
 between InfluxQL and Flux shows the differences between the two
 approaches.
@@ -103,7 +100,7 @@ through roles.
 User authentication for ITOA is integrated with general NetEye
 authentication. However, user permission management is not currently
 integrated and instead must be done within the ITOA module. When a
-non-administrative user accesses ITOA the first time, an account will
+non-administrative user accesses ITOA for the first time, an account will
 be autogenerated with a default role of **Viewer**. The permissions
 found in :menuselection:`Configuration / Authentication / Roles` will
 not be applied in ITOA. Instead, the administrator must explicitly set
@@ -144,7 +141,7 @@ A Row is a logical divider within a Dashboard, and is used to group
 Panels together.
 
 Rows are always 12 “units” wide. These units are automatically scaled
-dependent on the horizontal resolution of your browser. You can control
+depending on the horizontal resolution of your browser. You can control
 the relative width of Panels within a row by setting their own width. We
 utilize a unit abstraction to ensure that Grafana will look great on all
 screens, both small and large.
@@ -163,7 +160,7 @@ Each Panel provides a Query Editor (whose form is dependent on the Data
 Source selected in the panel) that allows you to extract the necessary
 data underlying the visualization that will be shown on the Panel.
 
-There are a wide variety of styling and formatting options that each
+There is a wide variety of styling and formatting options that each
 Panel exposes to allow you to create a great visual. Panels can be
 dragged and dropped and rearranged on the Dashboard, and can also be
 resized.
@@ -199,7 +196,7 @@ Dashboards
 ``````````
 
 The Dashboard is where it all comes together. Dashboards can be thought
-of as of a set of one or more panels organized and arranged into one or
+of as a set of one or more panels organized and arranged into one or
 more rows.
 
 The time period for all panels in the dashboard can be controlled
@@ -209,3 +206,5 @@ them more dynamic and interactive.
 
 Dashboards can even be tagged, and the dashboard picker provides quick,
 searchable access to all dashboards in a particular Organization.
+
+.. [Need more detail here, which is also relevant for both OnPrem and Cloud]

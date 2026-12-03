@@ -17,9 +17,8 @@ pre-defined metrics and a short time range, and they are not interactive.
 
 To show a longer period of time or get a more detailed comparison where you can
 drill down to the time ranges you're interested in, go to the left side ITOA
-menu where you will find the Grafana interactive analytics dashboards (you can
-find more information about dashboards and their panels at the
-:ref:`dashboard overview <itoa-dashboards-item>`):
+menu where you will find the Grafana interactive :ref:`analytics dashboards <itoa-dashboards-item>`
+with data visualizations like this:
 
 .. figure:: /neteye-cloud/monitoring/img/grafana-dashboard-example.png
    :alt: An interactive Grafana dashboard for a monitored metric
@@ -27,18 +26,23 @@ find more information about dashboards and their panels at the
    An interactive Grafana dashboard for a monitored metric
 
 A Grafana dashboard brings related measurements together in *panels*, each
-with its own query and visualization. For example, a **Host Performance**
+with its own data query and visualization. For example, a *Host Performance*
 dashboard can show CPU usage and service response times side by side, helping
 you investigate whether increased resource usage coincided with slower
 responses.
 
-With a Grafana dashboard receiving data for the monitored resource, you can
-select one or more hosts and services, and set the time range to cover the
-period you want to investigate. Use the chart's time controls to narrow the
-interval and compare measurements before and after an event, such as a rise in
-response time or resource usage. Because the data is selected by the query,
-you can make a copy of a panel and make changes, for instance changing the
-host name to show data for that host instead.
+You can change the data source of what the dashboard shows without having to
+change the underlying database query each time. Just use the row of dropdowns
+above the graph: as you select a new value, the query will automatically be
+updated.  For instance to change the host, just click on the ``Host`` dropdown
+immediately above the graph and choose a new one.
+
+You can also set a specific time range to cover the period you want to
+investigate using the chart's time controls (above the row of dropdowns) to
+narrow the interval and compare measurements before and after an event, such as
+a rise in response time or resource usage. Because the data is selected by the
+query, you can make a copy of a panel to the same dashboard and make simple
+changes, in order to highlight the differences.
 
 .. note:: Historical charts show only performance data that was collected and
    is still available in storage. If the expected measurements are missing,

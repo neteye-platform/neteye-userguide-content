@@ -12,17 +12,25 @@ with Importing and Synchronization in Director
 the module is ready by:
 
 - Enabling it in **Configuration > Modules > fileshipper**.
-- Creating paths for both the configuration and the files::
+- Creating paths for both the configuration and the files:
 
-    $ mkdir /neteye/shared/icingaweb2/conf/modules/fileshipper/
-    $ mkdir /data/file-import
+.. code-block:: neteye-console
 
-  And then defining a source path for those files within the following
-  configuration file::
+    # mkdir /neteye/shared/icingaweb2/conf/modules/fileshipper/
+    # mkdir /data/file-import
 
-    $ cat > /neteye/shared/icingaweb2/conf/modules/fileshipper/imports.ini
-    [NetEye File import]
-    basedir = "/data/file-import"
+And then defining a source path for those files within the following
+configuration file:
+
+.. code-block:: neteye-console
+
+   # cat > /neteye/shared/icingaweb2/conf/modules/fileshipper/imports.ini
+
+.. code-block:: none
+
+   [NetEye File import]
+   basedir = "/data/file-import"
+
 
 .. _fileshipper-import:
 

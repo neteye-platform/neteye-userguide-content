@@ -252,9 +252,9 @@ The following steps will then enable you to install Alyvix on the target machine
      .. code-block:: doscon
         :class: short-code-block
 
-        C:\...\MyFolder> pip download alyvix |br|
+        C:\...\MyFolder> pip download alyvix
 
-#. Copy the entire directory onto the target machine |br|
+#. Copy the entire directory onto the target machine
 
 #. Use the Python installer now on the target machine to
    :ref:`install Python following the instructions above <alyvix_core_install_release_python_install>`

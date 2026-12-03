@@ -98,13 +98,14 @@ and the field expiration taken from ``exp`` the config looks like:
 
 .. container:: codeblock
 
-   .. code::bash
-        [jwt_example]
-        backend = "jwt"
-        hash_algorithm = "RS256"
-        pub_key = "my-jwt-pubkey.pem"
-        username_format = "${sub}.${domain}"
-        expiration_field = "exp"
+   .. code:: bash
+
+      [jwt_example]
+      backend = "jwt"
+      hash_algorithm = "RS256"
+      pub_key = "my-jwt-pubkey.pem"
+      username_format = "${sub}.${domain}"
+      expiration_field = "exp"
 
 The user authorization (e.g., mapping a user with one or more module’s
 permissions or restrictions) is managed as already described in the

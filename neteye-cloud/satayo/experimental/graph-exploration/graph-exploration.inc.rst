@@ -99,11 +99,14 @@ Explore the Graph
 * **Click a value** (rounded square) to display the findings that contain
   that value.
 * **Click Close** under a node to hide the connections that the node opened.
-* **Select an organization** in the organization selector in the header to
-  hide the findings of other organizations.
+* **Select an organization or a domain** in the selector in the header to
+  hide the findings of other organizations or of other domains. Findings that
+  have no domain stay visible.
 
 Each expansion of the graph is a step in your browser history: you can use
 the browser's **Back** and **Forward** buttons to move through your
 exploration. You can also copy the address of the page and share it with a
 colleague who has the feature enabled; the graph is rebuilt from the data
-available when the link is opened.
+available when the link is opened. The link does not contain the selection
+of the organization or of the domain: when you reload the page, the graph shows
+all the organizations again.

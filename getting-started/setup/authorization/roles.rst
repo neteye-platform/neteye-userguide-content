@@ -17,23 +17,18 @@ groups of users needing similar sets of permissions, assigning a
 single role is much faster than assigning a large number of
 permissions to multiple users one at a time.
 
-As the Icinga 2 documentation explains, by default all actions are
-prohibited. Permissions granted by multiple roles are summed together,
-while multiple restrictions have a bit more `complex behavior
-<https://icinga.com/docs/icingaweb2/latest/doc/06-Security/#stacking-filters>`__.
-
 In general, permissions allow users to perform a certain set of actions.
 They are separated into hierarchical namespaces corresponding to the
-names of modules, where the \* (wildcard) character can be used to
+names of modules, where the ``*`` (wildcard) character can be used to
 designate all permissions within a given namespace. Restrictions instead
-are used limit information that can be viewed in forms, dashboards,
+are used to limit information that can be viewed in forms, dashboards,
 reports, etc. and support the same filtering expressions used in
 monitoring.
 
 Some examples of roles include:
 
 * A *root* role can give all permissions at once by enabling the
-  *Administrative Access* setting.
+  *Administrative Access* setting
 * Assigning users permissions per module such as:
 
   * Access to the Analytics module
@@ -48,6 +43,40 @@ Some examples of roles include:
     service objects (*icingadb/command/feature/object/active-checks*)
   * Allow adding comments but not necessarily deleting them
     (*icingadb/command/comment/add*)
+
+As the Icinga Web 2 documentation explains, by default
+`all actions are prohibited <https://icinga.com/docs/icinga-web/latest/doc/06-Security/>`__.
+When a user holds more than one role, the roles are combined
+to grant *more* access, never less:
+
+* Permissions from all roles are added together
+* A refusal in any role overrides the same permission in every other role
+* Restrictions from different roles are combined with ``OR``
+* If any role has *Unrestricted Access*, all restrictions are ignored
+
+Role inheritance (the **Inherit From** field) does not merge a parent and
+a child into a single more restrictive role, which is what would be intuitive
+to most people. The user receives both roles. For example, suppose a parent
+role restricts visibility to Tenant A, and a child role inherits it and
+restricts visibility to one host group in Tenant A. The intended result is::
+
+   Tenant A AND host group
+
+But Icinga DB and Business Process instead combine the filters as::
+
+   Tenant A OR host group
+
+so the user can see all of Tenant A.
+
+.. warning:: A child restriction without the tenant condition can expose
+   **other tenants'** data: ``Tenant A OR host.name=web*`` matches the
+   ``web*`` hosts of every tenant. Include the tenant condition in every
+   restriction, and check the effective access in each module, because
+   modules can apply their own rules.
+
+For further details, see `Inheritance
+<https://icinga.com/docs/icinga-web/latest/doc/06-Security/#inheritance>`__
+in the Icinga Web 2 documentation.
 
 To create a new role, click on the action ``Create a New Role`` as shown
 in :numref:`figure-list-roles`. You can also edit an existing role by
@@ -73,7 +102,7 @@ These expressions can reference defined variables such as user and
 group names and use regular expressions.
 
 .. Note:: Whenever you change permissions or restrictions for any
-   module, you will need to log out of NetEye and then log back in
+   module, you will need to log out of |ne| and then log back in
    before the new settings will take effect.
 
 .. _figure-create-role:
@@ -84,7 +113,7 @@ group names and use regular expressions.
    Adding a new role with permissions and restrictions.
 
 |ne| automatically enables the `Full group path` feature in **Keycloak**. This
-means that the full path of a group is used as group name in **NetEye**. For
+means that the full path of a group is used as group name in |neb|. For
 example, if you have a group named ``admins`` inside a group named ``icinga``,
 the full group path will be ``/icinga/admins``. Trivially, if the group is at
 the root level, the full group path is simply ``/groupname``. This is useful to

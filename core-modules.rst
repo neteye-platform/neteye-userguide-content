@@ -15,4 +15,3 @@ Core Modules
    core-modules/auditlog.rst
    core-modules/shutdown-manager.rst
    core-modules/reporting.rst
-   core-modules/vulnerability-management.rst

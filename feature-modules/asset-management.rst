@@ -14,3 +14,4 @@ Asset Management
    asset-management/satellite.rst
    asset-management/asset-collection-methods.rst
    asset-management/asset-in-host-page.rst
+   asset-management/vulnerability-management.rst

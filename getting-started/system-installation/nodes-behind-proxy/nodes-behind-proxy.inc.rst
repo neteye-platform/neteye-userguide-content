@@ -89,6 +89,141 @@ information on the :file:`dnf.conf` options):
   proxy_username="myuser"
   proxy_password="mypassword"
 
+.. _nodes_behind_proxy_kubernetes:
+
+Configuring Kubernetes and the |ne| Workloads
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The environment variables described in :ref:`nodes_behind_proxy_configuring_the_environment` do not reach the
+Kubernetes cluster that runs part of |ne|. To make the cluster use the proxy, configure it in the
+``neteye.rke2.proxy`` section of :file:`/etc/neteye-environment.yaml`. |ne| then routes through the proxy:
+
+* the container images that RKE2 pulls from the Internet, for example from ``ghcr.io`` and ``quay.io``;
+* the Helm charts and the operator catalogs that the |ne| installer pulls from the same registries;
+* the outgoing traffic of the |ne| workloads that run in Kubernetes, such as Keycloak, the OpenTelemetry Collector,
+  the EDOT Gateway and the Alyvix RDP access.
+
+.. note::
+
+   Leave the section out when the nodes reach the Internet directly.
+
+Setting up the proxy
+````````````````````
+
+Add the proxy to :file:`/etc/neteye-environment.yaml`. The URLs must **not** contain credentials, because every user
+of the node can read this file:
+
+.. code-block:: yaml
+
+   neteye:
+     rke2:
+       proxy:
+         http_proxy: "http://proxy.example.com:12345"
+         https_proxy: "http://proxy.example.com:12345"
+         credentials_file: /root/neteye-proxy-credentials.yaml
+         no_proxy:
+           - registry.example.com
+           - 192.168.0.0/16
+
+``http_proxy``, ``https_proxy``
+   The URLs of the proxy, with the ``http`` or ``https`` scheme, a host and optionally a port. Set at least one of them.
+
+``credentials_file``
+   The absolute path of the file with the credentials of the proxy. Omit it when the proxy does not require
+   authentication.
+
+``no_proxy``
+   Additional destinations that must be reached directly: host names, domains, IP addresses and CIDRs. It can be a
+   YAML list or a comma-separated string, and it is optional.
+
+You do not need to list the addresses of |ne| itself in ``no_proxy``. The installer always keeps these destinations
+off the proxy:
+
+* the loopback addresses, ``.neteyelocal``, ``.svc`` and ``.cluster.local``;
+* the pod, service and load balancer CIDRs of the cluster;
+* the external IP addresses and the host names of every node;
+* on a Cluster, also the Cluster IP and the network of the internal traffic between the nodes.
+
+Storing the credentials
+```````````````````````
+
+If the proxy requires authentication, create the file named in ``credentials_file`` as ``root`` and restrict its
+permissions **before** you run :command:`neteye install`. Write the user name and the password as they are, without
+URL encoding:
+
+.. code-block:: bash
+
+   neteye# umask 077
+   neteye# cat > /root/neteye-proxy-credentials.yaml << 'EOF'
+   username: myuser
+   password: mypassword
+   EOF
+
+:command:`neteye install` refuses to continue unless the file is a regular file owned by ``root`` with the mode
+``0600`` or ``0400``, and it contains a non-empty ``username``.
+
+.. note::
+
+   |ne| puts the credentials only where the software needs them: in the RKE2 environment file, which is readable only
+   by ``root``, and in Kubernetes Secrets. The Kubernetes resources that describe the workloads, such as the Deployments
+   and the ``NetEye`` resource, contain no credentials.
+
+.. warning::
+
+   On a **Cluster**, :file:`/etc/neteye-environment.yaml` is not stored on shared storage. After editing it, propagate
+   it to all nodes with :command:`neteye config cluster sync`. Create the credentials file on the node from which you run
+   :command:`neteye install`.
+
+Applying the configuration
+``````````````````````````
+
+Run the installation of the services that use the proxy:
+
+.. code-block:: bash
+
+   neteye# neteye install --restrict-services-to rke2,neteye-operator-prerequisites,neteye-operator
+
+The command:
+
+* renders the RKE2 environment file and restarts RKE2, one node at a time, only on the nodes where the proxy
+  settings changed. On a single node, the workloads that run in Kubernetes are unavailable for a short time while RKE2
+  restarts;
+* reinstalls the OLM controllers with the proxy;
+* writes the proxy to the ``NetEye`` resource, so that the |ne| Operator restarts the workloads with the proxy
+  variables and allows their traffic to the proxy in the network policies.
+
+.. note::
+
+   The network policies allow the workloads to reach the **IP addresses** of the proxy. The installer resolves the host
+   name of the proxy when it runs. If the IP address of the proxy changes, run the command above again.
+
+The |ne| Operator reads the credentials again at its next periodic reconciliation, which happens every ten minutes.
+After you change only the user name or the password, run the command above to update the Secrets, and expect the
+workloads to restart within that time.
+
+Verifying the configuration
+```````````````````````````
+
+Check that the proxy is part of the ``NetEye`` resource, without its credentials, and that the operator created the
+Secret with the proxy variables in the namespaces of the workloads:
+
+.. code-block:: bash
+
+   neteye# kubectl get neteye neteye -n neteye-tenant-shared -o jsonpath='{.spec.proxy}'
+   neteye# kubectl get secret -A | grep -E 'neteye-proxy|olmv1-proxy'
+
+The ``neteye-proxy-credentials`` Secret in the ``neteye-tenant-shared`` namespace holds the credentials, the
+``olmv1-proxy`` Secret in the ``olmv1-system`` namespace the proxy variables of the OLM controllers, and each
+namespace with |ne| workloads has a ``neteye-proxy`` Secret.
+
+Removing the proxy
+``````````````````
+
+Delete the ``neteye.rke2.proxy`` section from :file:`/etc/neteye-environment.yaml`, synchronize the file on a Cluster,
+and run :command:`neteye install --restrict-services-to rke2,neteye-operator-prerequisites,neteye-operator` again.
+The proxy is removed from RKE2, from the OLM controllers and from the |ne| workloads, and the Secrets that held it are
+deleted. You can delete the credentials file afterwards.
+
 Configuring Kibana
 ~~~~~~~~~~~~~~~~~~
 

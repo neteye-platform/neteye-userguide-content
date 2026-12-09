@@ -99,9 +99,9 @@ Explore the Graph
 * **Click a value** (rounded square) to display the findings that contain
   that value.
 * **Click Close** under a node to hide the connections that the node opened.
-* **Select an organization or a domain** in the selector in the header to
-  hide the findings of other organizations or of other domains. Findings that
-  have no domain stay visible.
+* **Select an organization or domain** in the selector in the header to
+  hide the findings of other organizations or domains. The selector does not
+  affect findings that have no domain: they always stay visible.
 
 Each expansion of the graph is a step in your browser history: you can use
 the browser's **Back** and **Forward** buttons to move through your

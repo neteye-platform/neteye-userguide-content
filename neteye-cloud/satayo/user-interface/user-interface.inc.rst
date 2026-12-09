@@ -25,8 +25,9 @@ The right side of the header contains the following tools, from left to right:
    * - :ref:`Time machine <satayo-time-machine>`
      - Shows your data as it was on a given day.
    * - :ref:`Organization selector <satayo-organization-selector>`
-     - Shows the data of one organization or one monitored domain, or of all
-       your organizations.
+     - Shows the data of one organization or monitored domain (if selected in
+       the header panel of the Dashboard), or of all your organizations if no
+       filter was applied. Findings without a domain are always shown.
    * - :ref:`Search <satayo-search-findings>`
      - Searches through all findings in |sat| (once you've typed at least
        three characters).

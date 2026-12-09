@@ -22,19 +22,14 @@ For every newly created tenant, a new role will appear in the Roles section of
 the |ne| Access Control. By default it is named ``neteye_tenant_<tenant_name>``
 and inherits the module permission settings of the tenant it was created for.
 
-.. note::
-   Do not alter this role. To assign a user to the tenant, first create a new
-   role that inherits the properties of the tenant role, set the necessary
-   permissions, and then assign this role to the user.
+.. warning::
+   Do not alter this role. If you want to assign a user to the tenant, first
+   create a new role that inherits the properties of the tenant role, set the
+   necessary permissions, and then assign the new role to the user.
 
-.. warning:: The new role does not narrow the tenant role. The user receives
-   both roles, and their restrictions are combined with ``OR``. To keep tenants
-   isolated:
+   |
 
-   * Include the tenant condition in every restriction you add
-   * Do not let a role inherit from more than one tenant role, and do not
-     give a user roles from different tenants
-   * Do not enable *Unrestricted Access* or *Administrative Access* on
-     roles for tenant users
-
-   For details and an example, see the section on :ref:`auth-roles`.
+   Be aware that when adding restrictions to tenant access, inheritance in
+   Icinga works in a counterintuitive way, and misconfiguration can lead to
+   **other tenants'** data being exposed. For details and an example, see the
+   section on :ref:`auth-roles`.

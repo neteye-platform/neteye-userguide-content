@@ -58,22 +58,10 @@ permissions for modules.
 Single Sign-On Architecture
 ```````````````````````````
 
-.. Should this mention Keycloak?
-   AI suggests:
-   * Add one sentence linking to the existing Keycloak login-flow diagram at
-     :numref:`figure-keycloak-flow-architecture`
-   * Add a sentence in between the two paragraphs saying that how later role
-     changes reach the module profile depends on the module. For example,
-     GLPI synchronizes the profile at each login (:ref:`glpi-permissions`)
-
-The SSO mechanism implemented in |ne| allows you to log in to |ne|
-with a single user account (for example, **john-acme**) and then access all
-modules configured for SSO, provided the role associated with *john-acme* has
-the corresponding permissions on those modules.
-
-.. Should this mention which modules use SSO?  AI suggests yes: GLPI
-   (:ref:`glpi-permissions`), ITOA (:ref:`itoa-user-permissions-conf`) and
-   ntopng (:ref:`monitor-network-advanced`)
+The SSO mechanism implemented in |ne| (see :ref:`keycloak-flow-architecture-main`)
+allows you to log in to |ne| with a single user account (for example,
+**john-acme**) and then access all modules configured for SSO, provided the role
+associated with *john-acme* has the corresponding permissions on those modules.
 
 If *john-acme* has a role granting him permission to access an SSO-enabled
 module, then the first time he tries to access that module from |ne| a new

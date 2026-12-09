@@ -49,8 +49,11 @@ Operating it outside of these conditions is not covered by its intended use;
 see :ref:`neteye-cra-security-risk-information`.
 
 * **Platform**: |ne| is based on Red Hat Enterprise Linux 8 and runs on a
-  physical server or on a virtual machine on VMware, KVM or Hyper-V. See
-  :ref:`Underlying Operating System <rhel-os>` and
+  physical server or on a virtual machine on VMware, KVM or Hyper-V. A
+  cluster can also be installed on Microsoft Azure or AWS, see
+  :ref:`Azure <howto-azure-installation>` and :ref:`AWS <howto-aws-installation>`.
+  All the conditions in this section apply equally to these installations.
+  See :ref:`Underlying Operating System <rhel-os>` and
   :ref:`Requirements for a Node <neteye-single-requirements>`.
 * **Deployment**: |ne| runs as a single node, as a cluster, or as a master
   with satellites. See :doc:`Architecture </getting-started/architecture/intro>`.

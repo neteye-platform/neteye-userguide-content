@@ -48,27 +48,27 @@ Security Environment
 Operating it outside of these conditions is not covered by its intended use;
 see :ref:`neteye-cra-security-risk-information`.
 
-* **Platform**: |ne| is based on Red Hat Enterprise Linux 8 and runs on a
-  physical server or on a virtual machine on VMware, KVM or Hyper-V. A
-  cluster can also be installed on Microsoft Azure or AWS, see
-  :ref:`Azure <howto-azure-installation>` and :ref:`AWS <howto-aws-installation>`.
-  All the conditions in this section apply equally to these installations.
-  See :ref:`Underlying Operating System <rhel-os>` and
+* **Platform**: |ne| is based on :ref:`Red Hat Enterprise Linux 8 <rhel-os>`
+  and runs on a :ref:`physical server or virtual machine <neteye-single-requirements>`
+  (VMware, KVM or Hyper-V). A cluster can also be installed on
+  :ref:`Microsoft Azure <howto-azure-installation>` or
+  :ref:`AWS <howto-aws-installation>`. All the conditions in this section
+  apply equally to these installations. For further information, see
+  :ref:`Underlying Operating System <rhel-os>` and
   :ref:`Requirements for a Node <neteye-single-requirements>`.
-* **Deployment**: |ne| runs as a single node, as a cluster, or as a master
-  with satellites. See :doc:`Architecture </getting-started/architecture/intro>`.
+* **Deployment**: |ne| runs as a
+  :doc:`single node, cluster, or master with satellites </getting-started/architecture/intro>`.
 * **Network placement**: |ne| must not be directly reachable from the
   Internet. Access from outside the trusted network must go through a VPN,
   a :ref:`reverse proxy <howto-networking-proxy>` or a network restriction.
-* **Outgoing connections**: each node needs access to the update and license
-  services, directly or through a proxy. See
-  :ref:`Requirements for a Node <neteye-single-requirements>`.
-* **Supported release**: only a release that still receives security fixes
-  must be operated. See the :ref:`Bugfix Policy <bugfix-policy>`.
-* **Hardening**: replace the self-signed certificate that is generated during
-  installation with a trusted one. See
-  :ref:`HTTPS Configuration <neteye-https-conf>` and
-  :ref:`Known Risks and Foreseeable Misuse <neteye-cra-security-risk-information>`.
+* **Outgoing connections**: each node needs
+  :ref:`access to the update and license services <neteye-single-requirements>`,
+  directly or through a proxy.
+* **Supported release**: only a
+  :ref:`release that continues to receive security fixes <bugfix-policy>` must be
+  operated.
+* **Hardening**: replace the :ref:`self-signed certificate <neteye-https-conf>`
+  that is generated during installation with a trusted one.
 
 .. _neteye-security-properties:
 
@@ -77,24 +77,24 @@ Security Properties
 
 .. Annex II §4
 
-|ne| provides the following security functions, each described in the
-linked section of this guide.
+|ne| provides the following security functions, each linked to the section of
+this guide that describes it.
 
-* **Identity and access management**: users, authentication and roles are managed by
-  Keycloak. See :ref:`Identity and Access Management <roles-users-permissions>`.
-* **Audit trail**: changes made to |ne| are recorded and can be reviewed. See
-  :ref:`Audit Log <auditlog-introduction>`.
-* **Encryption in transit**: the |ne| interfaces use HTTPS. See
-  :ref:`HTTPS Configuration <neteye-https-conf>`.
-* **Security updates**: security fixes are delivered through updates. See the
-  :ref:`Update Procedure <update-procedure>`.
-* **Verification of the ISO image**: the installation image can be verified
-  with its GPG signature and SHA-256 checksum. See
-  :ref:`Acquiring NetEye ISO Image <acquire-iso>`.
-* **Backup and recovery**: configuration and data can be backed up and
-  restored. See :ref:`Backup and Restore <backup-restore>`.
-* **Vulnerability reporting**: security issues can be reported to the security
-  team. See :ref:`Reporting Vulnerabilities <report-vulnerability>`.
+* **Identity and access management**: users are authenticated by
+  :ref:`Keycloak <roles-users-permissions>`, and their permissions are
+  defined by :ref:`roles <auth-roles>` managed in Icinga Web 2.
+* **Audit trail**: changes made to |ne| are
+  :ref:`recorded and can be reviewed <auditlog-introduction>`.
+* **Encryption in transit**: the |ne| interfaces use TLS, for example
+  :ref:`HTTPS for the web interface <neteye-https-conf>`.
+* **Security updates**: security fixes are delivered through
+  :ref:`updates <update-procedure>`.
+* **Verification of the ISO image**: the installation image should be
+  :ref:`verified with its GPG signature and SHA-256 checksum <acquire-iso>`.
+* **Backup and recovery**: configurations and data can be
+  :ref:`backed up and restored <backup-restore>`.
+* **Vulnerability reporting**: security issues should be
+  :ref:`reported to the security team <report-vulnerability>`.
 
 .. _intro-neteye-releases:
 

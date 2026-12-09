@@ -57,7 +57,7 @@ see :ref:`neteye-cra-security-risk-information`.
   :ref:`Underlying Operating System <rhel-os>` and
   :ref:`Requirements for a Node <neteye-single-requirements>`.
 * **Deployment**: |ne| runs as a
-  :doc:`single node, cluster, or master with satellites </getting-started/architecture/intro>`.
+  :ref:`single node, cluster, or master with satellites <neteye-architecture-intro>`.
 * **Network placement**: |ne| must not be directly reachable from the
   Internet. Access from outside the trusted network must go through a VPN,
   a :ref:`reverse proxy <howto-networking-proxy>` or a network restriction.

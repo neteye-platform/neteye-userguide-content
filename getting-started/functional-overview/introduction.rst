@@ -87,8 +87,10 @@ this guide that describes it.
 * **Identity and access management**: users are authenticated by
   :ref:`Keycloak <roles-users-permissions>`, and their permissions are
   defined by :ref:`roles <auth-roles>` managed in Icinga Web 2.
-* **Audit trail**: changes made to |ne| are
-  :ref:`recorded and can be reviewed <auditlog-introduction>`.
+* **Audit trail**: the creation, modification, deletion and deployment of
+  objects in the modules integrated with the Audit Log are
+  :ref:`recorded and can be reviewed <auditlog-introduction>`, together with
+  the user who made the change and the time it was made.
 * **Encryption in transit**: the |ne| interfaces use TLS, for example
   :ref:`HTTPS for the web interface <neteye-https-conf>`.
 * **Security updates**: security fixes are delivered through

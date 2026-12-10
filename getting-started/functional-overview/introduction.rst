@@ -59,16 +59,20 @@ see :ref:`neteye-cra-security-risk-information`.
 * **Deployment**: |ne| runs as a
   :ref:`single node, cluster, or master with satellites <neteye-architecture-intro>`.
 * **Network placement**: |ne| must not be directly reachable from the
-  Internet. Access from outside the trusted network must go through a VPN,
-  a :ref:`reverse proxy <howto-networking-proxy>` or a network restriction.
+  Internet. Access from outside the trusted network must be restricted through
+  a VPN, a :ref:`reverse proxy <howto-networking-proxy>` that filters incoming
+  traffic, or firewall rules.
 * **Outgoing connections**: each node needs
   :ref:`access to the update and license services <neteye-single-requirements>`,
   directly or through a proxy.
 * **Supported release**: only a
   :ref:`release that continues to receive security fixes <bugfix-policy>` must be
   operated.
-* **Hardening**: replace the :ref:`self-signed certificate <neteye-https-conf>`
-  that is generated during installation with a trusted one.
+* **Hardening**: change the default password of the ``root`` operating system
+  user to a strong one; |ne| requires this at the
+  :ref:`first login via terminal or SSH <neteye-initial-conf>`. Replace the
+  :ref:`self-signed certificate <neteye-https-conf>` that is generated during
+  installation with a trusted one.
 
 .. _neteye-security-properties:
 

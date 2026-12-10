@@ -512,6 +512,39 @@ Options:
    "-\ -all", "(Optional) Sends the configuration to all the Satellites defined in :file:`/etc/neteye-satellites.d/`."
    "-\ -tenant", "(Optional) The Tenant to which the Satellite belongs. Useful when the name of a satellite is not unique across Tenants."
 
+.. _neteye-satellite-config-set-secret-command:
+
+``neteye satellite config set-secret``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The :command:`neteye satellite config set-secret` command stores a secret of a
+Satellite, for example the password of a vulnerability scanner of
+:ref:`Vulnerability Management <vulnerability-management-collector>`. The command
+reads the value from the standard input, without showing it when it is typed in
+a terminal, and stores it in
+:file:`/etc/neteye-satellite.d/<tenant>/<satellite>.secrets`, which only root
+can read. :command:`neteye satellite config create` adds the secrets to the
+configuration archive of the Satellite.
+
+Usage:
+
+.. code:: bash
+
+   neteye# neteye satellite config set-secret <SATELLITE_NAME> <KEY>
+
+``<KEY>`` is the name of the secret: upper case letters, digits and ``_``. For
+the password of a vulnerability scanner, it is ``VM_SOURCE_<ID>_PASSWORD``, with
+the id of the scanner in upper case and every other character replaced by
+``_``.
+
+Options:
+
+.. csv-table::
+   :widths: 30,70
+   :header: "Option", "Description"
+
+   "-\ -tenant", "(Optional) The Tenant to which the Satellite belongs. Useful when the name of a satellite is not unique across Tenants."
+
 .. _neteye-satellite-install-command:
 
 ``neteye satellite install``

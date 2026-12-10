@@ -170,9 +170,15 @@ URL encoding:
 
 .. warning::
 
-   On a **Cluster**, :file:`/etc/neteye-environment.yaml` is not stored on shared storage. After editing it, propagate
-   it to all nodes with :command:`neteye config cluster sync`. Create the credentials file on the node from which you run
-   :command:`neteye install`.
+   On a **Cluster**, :command:`neteye install` does **not** copy :file:`/etc/neteye-environment.yaml` or the credentials
+   file to the other nodes. The command reads both on the node where you run it, and from there it renders the RKE2
+   environment file on every node. Therefore:
+
+   * edit :file:`/etc/neteye-environment.yaml` and create the credentials file on the node from which you run
+     :command:`neteye install`;
+   * propagate :file:`/etc/neteye-environment.yaml` to the other nodes with :command:`neteye config cluster sync`, so
+     that all nodes have the same settings. The credentials file is not synchronized, on purpose: to run
+     :command:`neteye install` from another node, create the credentials file there too, with the same path.
 
 Applying the configuration
 ``````````````````````````

@@ -60,7 +60,9 @@ attention.
 Findings can be filtered to narrow the scope of the analysis. Users may
 limit the view to a specific **organization** (when associated with
 multiple organizations) or focus on a particular **domain** within the
-monitored perimeter. Findings can also be filtered by their **type**,
+monitored perimeter, using the
+:ref:`organization and domain selector <satayo-organization-selector>` in the
+header. Findings can also be filtered by their **type**,
 which helps identify specific categories of exposure. The full range of
 finding types is described in the following chapters.
 

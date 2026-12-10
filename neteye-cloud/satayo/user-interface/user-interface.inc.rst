@@ -25,7 +25,9 @@ The right side of the header contains the following tools, from left to right:
    * - :ref:`Time machine <satayo-time-machine>`
      - Shows your data as it was on a given day.
    * - :ref:`Organization selector <satayo-organization-selector>`
-     - Shows the data of one organization, or of all your organizations.
+     - Shows the data of one organization or monitored domain (if selected in
+       the header panel of the Dashboard), or of all your organizations if no
+       filter was applied. Findings without a domain are always shown.
    * - :ref:`Search <satayo-search-findings>`
      - Searches through all findings in |sat| (once you've typed at least
        three characters).
@@ -37,36 +39,68 @@ The right side of the header contains the following tools, from left to right:
 
 .. _satayo-organization-selector:
 
-Choose Organization
-```````````````````
+Choose Organization and Domain
+``````````````````````````````
 
-All the data in |sat| belongs to an *organization*. Use the organization
-selector in the header to choose which data you see. If you have access to more
-than one organization, you can select:
+All the data in |sat| belongs to an *organization*, and the data of an
+organization is split by *monitored domain*. Use the selector in the header to
+choose which data you see. It is a single button that shows the current
+selection as ``organization / domain``, for example :guilabel:`BioLabs Orebro /
+All domains`. When you have not narrowed the selection, it shows
+:guilabel:`All organizations`. If you have access to more than one
+organization, you can select:
 
 - a single **organization**, when you want to focus on one monitored perimeter;
+- a single **domain** of an organization, when you want to focus on one part of
+  that perimeter;
 - :guilabel:`All organizations`, when you want an aggregated overview of all the
   organizations available to you.
 
 To change the selection:
 
-#. Choose the organization selector in the header. It shows the name of the
-   current selection, for example :guilabel:`All organizations`, and opens a
-   list.
-#. Optionally, type a part of the name in the :guilabel:`Search` field to
-   filter the list.
-#. Select an organization, or :guilabel:`All organizations` at the top of the
-   list.
+#. Choose the selector in the header. It shows the name of the current
+   selection, for example :guilabel:`All organizations`, and opens a panel with
+   two columns: :guilabel:`Organizations` and :guilabel:`Domains`.
+#. Optionally, type a part of the name in the search field at the top of a
+   column to filter that column only. The title of each column is the
+   placeholder of its search field.
+#. Select an organization. The selection changes at once to that organization
+   with :guilabel:`All domains`. The panel stays open, and the
+   :guilabel:`Domains` column shows the domains of that organization.
+#. To narrow the selection further, select one domain. To keep the whole
+   organization, select :guilabel:`All domains`. To see all your organizations,
+   select :guilabel:`All organizations` at the top of the first column. Each of
+   these choices closes the panel.
+
+.. figure:: user-interface/img/scope-selector-open.png
+
+   The selector with an organization chosen, showing its domains
+
+Press :kbd:`Esc` to clear the search field that you are using. Press it again
+to close the panel without changing the selection.
+
+The selection depends on how many organizations and domains you can access:
+
+- If you have access to one organization only, the panel shows the
+  :guilabel:`Domains` column only.
+- If you have access to one domain only, the selector is not shown.
 
 The selection applies to all the pages that show data, such as the
-:ref:`Dashboard <satayo-dashboard>` and the findings. It remains when you move
-from one page to another. The selection is also part of the URL of the page, so
-you can bookmark or share the URL to open the same view again.
+:ref:`Dashboard <satayo-dashboard>`, its drill-downs, the findings and the
+:ref:`search <satayo-search-findings>`. It remains when you move from one page
+to another. The selection is also part of the URL of the page, so you can
+bookmark or share the URL to open the same view again. A link without a domain
+shows all the domains of the organization.
+
+When you select a single domain, the findings tables hide the
+:guilabel:`Monitored Domain` column, because it would show the same value in
+every row. In the same way, the tables hide the :guilabel:`Organization` column
+when you select a single organization.
 
 .. note::
 
-   When the :ref:`time machine <satayo-time-machine>` is active, the list shows
-   the organizations that existed on the selected day.
+   When the :ref:`time machine <satayo-time-machine>` is active, the panel shows
+   the organizations and the domains that existed on the selected day.
 
 .. _satayo-time-machine:
 
@@ -173,6 +207,9 @@ The following rules apply:
   organization that you selected did not exist yet, |sat| automatically
   selects :guilabel:`All organizations`. A finding of an organization that did
   not exist yet will not be shown.
+- **Domains.** The selector shows the domains that you could access on the
+  selected day. If the domain that you selected is not in that list, |sat|
+  shows all the domains of the organization.
 - **Your access.** The time machine uses your **current** permissions. It never
   gives you access to more data than you have today. If an access was removed
   after the selected day, you will not see that data.

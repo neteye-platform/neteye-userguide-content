@@ -1,60 +1,60 @@
-How to Enable Load Balancing For Logstash
+How to Enable Load Balancing for Logstash
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. warning:: This functionality is in beta stage and may be subject to changes.
+.. warning:: This functionality is in the beta stage and may be subject to change.
    Beta features may break during minor upgrades and their quality is
    not ensured by regression testing.
 
-The load balancing feature for logstash exploits NGINX ability to act as
+The load-balancing feature for logstash exploits NGINX's ability to act as
 a reverse proxy and distribute incoming (logstash) connections among all
 nodes in the cluster. In this way, logstash will no longer be a cluster
-resource anymore, but a standalone service running on **each node** of
+resource, but a standalone service running on **each node** of
 the cluster.
 
-Note however, that if you enable this feature, you will lose the ability
-to sign the log files. This happens because with this setup, logmanager
+Note, however, that if you enable this feature, you will lose the ability
+to sign log files. This happens because, with this setup, logmanager
 has access *only* to the log files that are present on file systems
 mounted *on the node where it is running*.
 
-Indeed, **rsyslog** can not take advantage of the load balancing
-feature, therefore only the logs on the node on which logmanager is
+Indeed, **rsyslog** cannot take advantage of the load-balancing
+feature; therefore, only the logs on the node on which logmanager is
 running will be signed.
 
 In the case of **Beat**, log files will be sent through the load
 balancer and therefore they will **not** be signed.
 
 This how-to will guide you in setting up load balancing for logstash. In
-a nutshell, you need first to disable the logstash cluster resource,
+a nutshell, you first need to disable the logstash cluster resource,
 then to modify or to add logstash and NGINX configurations, and finally
 to keep the logstash configuration in sync on all nodes.
 
-More in details, this are the steps:
+In more detail, these are the steps:
 
 #. Permanently disable the cluster resource for logstash: run
    ``pcs resource disable logstash``
-#. Create a *local service* of logstash on each node in the cluster, by
+#. Create a *local service* of logstash on each node in the cluster by
    following these steps:
 
    #. The configuration files will be stored in
-      ``/neteye/local/logstash/conf``, so copy them over from
+      ``/neteye/local/logstash/conf``, so copy them from
       ``/neteye/shared/logstash/conf``
 
-      #. Fix all the paths into the conf files::
+      #. Fix all the paths in the conf files::
 
 	   find /neteye/local/logstash/conf -type f -exec sed -i 's/shared/local/g' "{}" \;
 
    #. Edit **both** the
       ``/neteye/shared/logstash/conf/sysconfig/logstash`` and
       ``/neteye/local/logstash/conf/sysconfig/logstash`` files and add
-      to them the following lines::
+      the following lines::
 
 	LS_SETTINGS_DIR="/neteye/local/logstash/conf/"   OPTIONS="--config.reload.automatic"
 
    #. Add the host directive in
       ``/neteye/local/logstash/conf/conf.d/0_i03_agent_beats.input``
-      (use the cluster internal network IP): host => "192.168.xxx.xxx"
+      (use the cluster-internal network IP): host => "192.168.xxx.xxx"
 
-   #. Create a new logstash service (call it e.g.,
+   #. Create a new logstash service (for example, call it
       **logstash-local.service**) with the following content::
 
 	[Unit]
@@ -75,20 +75,20 @@ More in details, this are the steps:
 	[Install]
 	WantedBy=multi-user.target
 
-   #. Add the service into the neteye cluster local systemd
+   #. Add the service to the neteye cluster local systemd
       targets. You can refer to the :ref:`Cluster Technology and
       Architecture <neteye-cluster-architecture>` chapter of the user
       guide for more information.
-   #. Edit file **/etc/hosts** to point the host
+   #. Edit the **/etc/hosts** file to point the host
       **logstash.neteyelocal** to the cluster IP.
 
 #. Add the NGINX load-balancing configuration in a file called
-   **logstash-loadbalanced.j2** The name is very important because it
-   will be used by :command:`neteye install` to setup the correct
+   **logstash-loadbalanced.j2**. The name is very important because it
+   will be used by :command:`neteye install` to set up the correct
    mapping between the logstash service and NGINX. The file needs to
-   have the following content. Please, **pay special attention** in
-   copying the whole snippet **AS-IS**, especially the three-line of the
-   ``for`` cycle, because it is essential in configuring NGINX on *all*
+   have the following content. Please **pay special attention** when
+   copying the whole snippet **AS-IS**, especially the three lines of the
+   ``for`` loop, because it is essential for configuring NGINX on *all*
    the cluster nodes::
 
     upstream logstash\_ingest {
@@ -103,12 +103,12 @@ More in details, this are the steps:
      }
 
 #. Remember that the logstash standalone configuration **must be kept
-   in sync on all nodes**, therefore the
+   in sync on all nodes**; therefore, the
    **/neteye/local/logstash/conf/** directory must have the same
-   content on all nodes. To achieve this goal you can for example set
-   up a cron job that uses rsync to maintain the synchronisation.
+   content on all nodes. To achieve this goal, you can, for example, set
+   up a cron job that uses rsync to maintain synchronization.
 
 #. Run :command:`neteye install` only once on any cluster node.
 
 #. Start the local logstash service on every node:
-   ``systemctl start logstash-local`` on every node
+   ``systemctl start logstash-local``

@@ -3,36 +3,53 @@
 Settings
 ~~~~~~~~
 
-The **Settings** area shows how |sat| is configured for your tenant and all its
-organizations. To open it, select the **Settings** (gear) icon in the header of the |sat| web
-interface and choose one of the pages in the menu. The same pages are listed
-in the side navigation of the Settings area.
+To open **Settings**, select the gear icon in the |sat| header and choose a
+page. The menu and the Settings side navigation list only the pages you can
+access. If you cannot access any of them, the gear icon does not appear and
+a direct link to Settings takes you to the Dashboard.
 
-.. note::
+.. _page-layout:
+.. _settings-pages:
 
-   The Settings area is available only to users with the **Tenant Admin** role,
-   who can also manage the roles of the tenant. Other users do not see
-   the Settings icon, and if they open a Settings page through a direct link
-   they are redirected to the Dashboard.
+Settings Options
+================
 
-The following pages show the configuration of your tenant:
+* :ref:`Global settings <satayo-global-settings>`: Review the intelligence
+  requirements for the current space, such as monitored assets and priority
+  users. The page is read-only.
+* :ref:`Keywords <satayo-keywords-settings>`: See which keywords each
+  monitoring service uses in the current space. The page is read-only.
+* :ref:`Experimental features <satayo-experimental-features>`: Turn optional
+  features on or off for your own account without affecting other users.
+* **Tenant settings**: Review the intelligence requirements that spaces can
+  inherit from the tenant. This page is read-only.
 
-* :ref:`satayo-global-settings`: the intelligence requirements of your
-  organization
-* :ref:`satayo-keywords-settings`: the keywords monitored by each |sat|
-  service
+The first three options require permission to edit roles in the current
+space. **Tenant settings** requires permission to manage settings for the
+whole tenant. On **Global settings** and **Keywords**, the label beside the
+page title tells you whether the values are **Space settings** or
+**Inherited from tenant**.
 
-.. important::
+Data Enrichment
+---------------
 
-   These pages are currently **read-only**: they show the configured values,
-   but you cannot change them from the web interface. If a value is missing
-   or must be updated, contact the Cyber Threat Intelligence team.
+Under :ref:`Data enrichment <satayo-data-enrichment>`, choose
+:ref:`Internet facing mappings <satayo-internet-facing-mappings>` to record
+how a public endpoint maps to internal hosts. You can manage mappings if you
+can edit roles or have the global permission to edit all organizations in the
+current space. Each entry has three parts:
 
-Page Layout
-===========
+* **External**: The public IP address or domain and the ports it accepts.
+* **IP Whitelisting**: The source IP addresses or networks allowed to connect.
+  Leave the switch off if any source can connect.
+* **Internal**: The destination IP addresses and ports behind the public endpoint.
 
-The Global settings and Keywords pages share the same layout: a table with
-one row per setting and the following columns.
+Read-Only Settings Tables
+=========================
+
+**Global settings**, **Keywords** and **Tenant settings** show one row per
+setting. If a value is missing or needs an update, contact the Cyber Threat
+Intelligence team. Use the following columns to review the configured values:
 
 .. list-table::
    :header-rows: 1

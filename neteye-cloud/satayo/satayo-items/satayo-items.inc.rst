@@ -99,6 +99,31 @@ with the corresponding finding’s preview panel automatically displayed.
 
 |
 
+.. _satayo-mappings-on-findings:
+
+Mapped Internal IPs
+-------------------
+
+In the :ref:`IPv4 Address <ipv4_address_item>`, :ref:`DNS Entry <dns_entry_item>`,
+:ref:`Port <port_item>` and :ref:`Service <service_item>` tables, the **Mapped
+internal IP** column shows the internal destinations recorded for each public
+endpoint. If you can view the finding, you can see these mappings even without
+access to the :ref:`mapping editor <satayo-internet-facing-mappings>`. You
+cannot search, filter or sort by the mapping values.
+
+When a mapping matches, the finding preview shows **Mapped internal IP** and
+**Whitelisted IPs**. Select :guilabel:`See N more` to view a longer list in
+full. *Anyone* under **Whitelisted IPs** means the mapping has no source
+restriction.
+
+For an IPv4 address or DNS entry, the preview shows all mappings for that
+host and identifies the public ports when a mapping covers only some of them.
+For a port or service, it shows only mappings that cover the finding's port.
+
+The **DNAT Internal IP** and **DNAT Internal IP additional info** fields show
+legacy data imported from SATAYO 1, not entries from the mapping editor.
+
+
 .. _satayo-findings-by-ticket:
 
 Link to the Findings of a Ticket

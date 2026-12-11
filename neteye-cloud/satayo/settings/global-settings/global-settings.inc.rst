@@ -3,11 +3,10 @@
 Global Settings
 ~~~~~~~~~~~~~~~
 
-The **Global settings** page is available only to users with the
-**Tenant Admin** role and is read-only, as described in
-:ref:`satayo-settings`. It summarizes the intelligence requirements configured
-for your organization, that is the information about your assets and context
-that |sat| needs in order to monitor the threats relevant to you. Clearly
+If you can edit roles in the current space, you can view **Global settings**.
+This read-only page summarizes the intelligence requirements that apply to
+your space: the information about your assets and context that |sat| needs
+to monitor threats relevant to you. Clearly
 defined requirements, such as the Priority Intelligence Requirements described in
 :doc:`/neteye-cloud/satayo/threat-intelligence-lifecycle`, allow the analysis
 team to focus on the resources that matter most to you and to respond faster.

@@ -25,16 +25,62 @@ Once activated, the writer publishes check performance data to datastreams named
 ``metrics-icinga2.otel-<neteye_tenant>``. These datastreams use the component template
 ``metrics-otel@custom``, which allows additional optimizations such as lifecycle management.
 
-To enable the feature run the following commands on the node that owns icinga2-master:
+To enable the feature, run the following command on the node that owns icinga2-master:
 
 .. code:: shell
 
   master# icinga2-master feature enable neteye_otlpmetricswriter
-  master# systemctl restart icinga2-master
+
+Then restart the ``icinga2-master`` service:
+
+-  Single node:
+
+   .. code:: shell
+
+     neteye# systemctl restart icinga2-master
+
+-  Cluster environment:
+
+   .. code:: shell
+
+     neteye# pcs resource restart icinga2-master
 
 .. note::
   You might want to disable the `influxdb` feature if you have enabled the `neteye_datastreamwriter` feature,
   as you are having the performance data duplicated otherwise, wasting disk space.
+
+Migrate from the DatastreamWriter
+"""""""""""""""""""""""""""""""""
+
+If you migrate from the `neteye_datastreamwriter` feature to the `neteye_otlpmetricswriter` feature,
+disable the `neteye_datastreamwriter` feature and remove the Elasticsearch index template
+``icinga2-metrics``:
+
+#. On the node that owns icinga2-master, disable the `neteye_datastreamwriter` feature:
+
+   .. code:: shell
+
+     master# icinga2-master feature disable neteye_datastreamwriter
+
+#. Restart the ``icinga2-master`` service:
+
+   -  Single node:
+
+      .. code:: shell
+
+        neteye# systemctl restart icinga2-master
+
+   -  Cluster environment:
+
+      .. code:: shell
+
+        neteye# pcs resource restart icinga2-master
+
+#. Remove the Elasticsearch index template ``icinga2-metrics``:
+
+   .. code:: shell
+
+     neteye# /usr/share/neteye/elasticsearch/scripts/es_curl.sh -X DELETE "https://elasticsearch.neteyelocal:9200/_index_template/icinga2-metrics"
 
 
 |ne| DatastreamWriter
@@ -63,12 +109,25 @@ documentation is released to the general public by Icinga2
 ..
   ToDo: Link to the documentation of icinga2 once the feature has been released.
 
-To enable the feature run the following commands on the node that owns icinga2-master:
+To enable the feature, run the following command on the node that owns icinga2-master:
 
 .. code:: shell
 
   master# icinga2-master feature enable neteye_datastreamwriter
-  master# systemctl restart icinga2-master
+
+Then restart the ``icinga2-master`` service:
+
+-  Single node:
+
+   .. code:: shell
+
+     neteye# systemctl restart icinga2-master
+
+-  Cluster environment:
+
+   .. code:: shell
+
+     neteye# pcs resource restart icinga2-master
 
 
 .. note::

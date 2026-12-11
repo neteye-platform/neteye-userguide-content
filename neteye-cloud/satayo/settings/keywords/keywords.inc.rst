@@ -6,13 +6,11 @@ Keywords
 |sat| uses keywords to detect data and information that are not directly
 associated with your monitored assets, for example in forums, messaging
 systems, social networks, and public source code. The **Keywords** page
-lists the keywords configured for your tenant and all its organizations, with
-one row for each monitoring service.
+lists the keywords that apply to the current space, with one row for each
+monitoring service.
 
-To open the page, select the **Settings** icon in the header of the |sat|
-web interface and choose **Keywords**. The page is available only to
-users with the **Tenant Admin** role and is read-only, as described in
-:ref:`satayo-settings`.
+If you can edit roles in the current space, select the **Settings** icon in
+the |sat| header and choose **Keywords**. This page is read-only.
 
 For each service, the page shows the number of configured keywords and a
 preview of the first five. When more keywords are configured,

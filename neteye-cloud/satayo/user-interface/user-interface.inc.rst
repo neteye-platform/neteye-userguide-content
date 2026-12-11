@@ -34,8 +34,7 @@ The right side of the header contains the following tools, from left to right:
    * - **Help and guides**
      - Opens a link to this user guide, and displays the |sat| version.
    * - :ref:`Settings <satayo-open-settings>`
-     - Opens the Settings area. Only users with the **Tenant Admin** role see
-       this icon.
+     - Lists the Settings pages you can access.
 
 .. _satayo-organization-selector:
 
@@ -216,8 +215,9 @@ The following rules apply:
 - **Settings.** The :ref:`Settings <satayo-settings>` pages always show the
   current configuration. The selected date stays active, and it applies again
   when you return to a page with data.
-- **Reference data.** Some data has no history, for example the catalog of the
-  CVEs. These pages show the current values.
+- **Reference data.** The CVE catalog and the :ref:`internet facing mappings
+  shown on findings <satayo-mappings-on-findings>` have no history. Even on a
+  past finding, the mappings describe the current configuration.
 
 .. tip::
 
@@ -247,10 +247,9 @@ already shown. Press :kbd:`Esc` to close the search.
 Open Settings
 `````````````
 
-Select the **Settings** (gear) icon in the header to open the Settings area,
-which shows how |sat| is configured for your tenant and all its organizations.
-Only users with the **Tenant Admin** role see this icon. For details, see
-:ref:`satayo-settings`.
+Select the **Settings** (gear) icon in the header and choose a page. The icon
+appears only if you have access to at least one :ref:`Settings page
+<satayo-settings>`.
 
 .. _satayo-interface-language:
 

@@ -173,7 +173,9 @@ Findings are grouped into categories or exposure groups so you can quickly under
 which types of exposure are most common. Each tile shows the number of findings
 in that group and helps you compare areas such as exposed services, leaked information,
 vulnerable assets, suspicious references, or other configured exposure categories.
-Use the domain filter when you need to focus on a specific part of the monitored perimeter.
+Use the :ref:`organization and domain selector <satayo-organization-selector>` in the header
+when you need to focus on a specific part of the monitored perimeter. The tiles and their
+drill-downs show only the data of the selected domain.
 
 .. figure:: dashboard/img/findings.jpg
 

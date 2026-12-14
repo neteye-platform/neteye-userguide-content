@@ -81,6 +81,12 @@ C
       span of the report is one year, you might want the Calculation Period
       to be a **Month** or a **Week**, depending on the required granularity.
 
+   CIDR
+      Classless Inter-Domain Routing. CIDR notation describes a block of IPv4
+      or IPv6 addresses by giving the network address followed by a slash and
+      the number of shared leading bits. For example, ``192.0.2.0/24`` covers
+      all addresses from ``192.0.2.0`` through ``192.0.2.255``.
+
    Client
       Client is a node that receives configurations from the Master directly
       or through a Satellite, implements them, runs checks, and reports

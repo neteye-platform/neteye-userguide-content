@@ -1,3 +1,5 @@
+.. _neteye-architecture-intro:
+
 Introduction
 ------------
 

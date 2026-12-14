@@ -23,8 +23,11 @@ Key points:
 * **Read-only**: the assistant can read your SATAYO data, but it cannot
   create, modify or delete anything.
 * **Your own permissions**: you sign in with your SATAYO account, and the
-  assistant sees exactly what you see in the SATAYO web interface, nothing
-  more.
+  assistant sees exactly what you see in the same space of the SATAYO web
+  interface, nothing more.
+* **One space at a time**: each connection works on a single space. To use
+  more than one space, add one server for each space, as described in
+  `The Space`_.
 * **No secret to manage**: you do not need an API key or a client secret.
   Signing in happens in your browser, on the usual SATAYO login page.
 
@@ -34,16 +37,19 @@ Requirements
 To use the SATAYO MCP Server you need:
 
 * A SATAYO account, the same you use to log in to the SATAYO web interface.
+* The ID of the space you want to use, see `The Space`_.
 * An AI assistant that supports remote MCP servers over **Streamable
-  HTTP** transport, with **OAuth** authentication, and **version 2026-07-28**
-  of the MCP specification. Older clients that support only earlier versions
-  of the specification cannot connect, so keep your assistant up to date.
+  HTTP** transport, with **OAuth** authentication. SATAYO supports
+  **version 2026-07-28** of the MCP specification, and also versions
+  2025-11-25 and 2025-06-18. Clients that support only earlier versions of
+  the specification cannot connect, so keep your assistant up to date.
 
 Connection Settings
 ===================
 
 These are the only settings you need to configure in your AI assistant.
-Replace ``<satayo-host>`` with the host name of your SATAYO instance.
+Replace ``<satayo-host>`` with the host name of your SATAYO instance, and
+``<space-id>`` with the ID of your space.
 
 .. list-table::
    :widths: 30 70
@@ -52,13 +58,13 @@ Replace ``<satayo-host>`` with the host name of your SATAYO instance.
    * - Setting
      - Value
    * - **Server URL**
-     - ``https://<satayo-host>/satayo/api/mcp/v0``
+     - ``https://<satayo-host>/satayo/api/mcp/v0/spaces/<space-id>``
    * - **Transport**
      - Streamable HTTP (often called just *HTTP*)
    * - **Authentication**
      - OAuth
    * - **OAuth Client ID**
-     - ``satayo2-mcp-client``
+     - ``satayo2-mcp``
    * - **OAuth Client Secret**
      - None, leave it empty
    * - **OAuth Callback URL**
@@ -73,6 +79,36 @@ SATAYO login page, automatically.
    automatic registration of new clients. If your assistant does not let you
    set a Client ID, it cannot connect to SATAYO.
 
+The Space
+=========
+
+SATAYO data is divided into spaces, and each space has its own data and
+permissions. Every connection of the MCP server works on one space only: the
+space is part of the **Server URL**, after ``/spaces/``. For example, the
+Server URL of the space ``alpha`` is:
+
+.. code-block:: text
+
+    https://<satayo-host>/satayo/api/mcp/v0/spaces/alpha
+
+To find the ID of your space, open the space in the SATAYO web interface and
+look at the address bar of your browser: the space ID is the value of the
+``space`` parameter, for example ``alpha`` in
+``https://<satayo-host>/satayo/dashboard?space=alpha``. If the address does
+not contain a ``space`` parameter, ask your SATAYO administrator for the ID
+of your space.
+
+If you work with more than one space, add one server for each space in your
+AI assistant, each with its own name and Server URL, for example
+``satayo-alpha`` and ``satayo-beta``.
+
+.. note::
+
+   In earlier versions, the space was selected by adding ``?space=<space-id>``
+   to the Server URL. This form no longer works: if you configured the
+   server this way, replace the Server URL with the one shown above, which
+   contains ``/spaces/<space-id>``.
+
 Example: Claude Code
 ====================
 
@@ -84,21 +120,22 @@ Step 1: Add the Server
 ----------------------
 
 Run the following command in a terminal, replacing ``<satayo-host>`` with the
-host name of your SATAYO instance:
+host name of your SATAYO instance, and ``<space-id>`` with the ID of your
+space:
 
 .. code-block:: bash
 
     claude mcp add --transport http satayo \
-      https://<satayo-host>/satayo/api/mcp/v0 \
-      --client-id satayo2-mcp-client \
+      https://<satayo-host>/satayo/api/mcp/v0/spaces/<space-id> \
+      --client-id satayo2-mcp \
       --callback-port 7777
 
 The options mean:
 
 * ``satayo``: The name you give to the server in Claude Code. You can choose
-  any name.
-* ``--client-id satayo2-mcp-client``: The OAuth Client ID to use for signing
-  in.
+  any name. If you add a server for each space, give each one a different
+  name, for example ``satayo-alpha``.
+* ``--client-id satayo2-mcp``: The OAuth Client ID to use for signing in.
 * ``--callback-port 7777``: The local port where Claude Code receives the
   result of the login. You can use any free port.
 
@@ -165,14 +202,17 @@ content:
       "mcpServers": {
         "satayo": {
           "type": "http",
-          "url": "https://<satayo-host>/satayo/api/mcp/v0",
+          "url": "https://<satayo-host>/satayo/api/mcp/v0/spaces/<space-id>",
           "oauth": {
-            "clientId": "satayo2-mcp-client",
+            "clientId": "satayo2-mcp",
             "callbackPort": 7777
           }
         }
       }
     }
+
+To share more than one space, add one entry under ``mcpServers`` for each
+space, each with its own name and ``url``.
 
 This file does not contain any credentials, so you can safely commit it to your
 repository. Each team member signs in with their own SATAYO account, as
@@ -212,15 +252,32 @@ Troubleshooting
        with ``401``
      - You are not signed in, or your session expired. In Claude Code, run
        ``/mcp`` and sign in again.
+   * - The assistant answers with ``403``, or asks you to sign in again
+       right after you signed in
+     - Your sign-in does not include access to your spaces, for example
+       because it was made with an earlier version of SATAYO. In Claude
+       Code, run ``/mcp`` and sign in again.
+   * - The assistant answers with ``400`` and ``space_required``
+     - The Server URL does not contain the space. Use a Server URL that ends
+       with ``/spaces/<space-id>``, as described in `The Space`_.
+   * - The assistant answers with ``404`` and ``space_not_found``
+     - The space ID in the Server URL is wrong, or you cannot access that
+       space. Check the space ID, as described in `The Space`_.
+   * - The assistant answers with ``503`` and ``space_not_ready``
+     - The space is being updated. Wait a few minutes and try again.
+   * - The SATAYO login page shows ``Client not found``
+     - The OAuth Client ID is wrong. Set the OAuth Client ID
+       ``satayo2-mcp``, as described in `Connection Settings`_.
    * - The SATAYO login page shows ``Invalid parameter: redirect_uri``
      - The callback URL of your assistant is not on ``localhost``.
        Configure the assistant to use a callback URL on ``http://localhost``.
    * - The assistant reports ``Unsupported protocol version``
-     - Your assistant does not support version 2026-07-28 of the MCP
-       specification. Update it to the latest version.
+     - Your assistant supports only versions of the MCP specification older
+       than 2025-06-18. Update it to the latest version.
    * - The assistant cannot register a client, or asks for a Client ID
-     - Set the OAuth Client ID ``satayo2-mcp-client``, as described in
+     - Set the OAuth Client ID ``satayo2-mcp``, as described in
        `Connection Settings`_.
    * - Questions do not return results
      - Ask the assistant to call the ``whoami`` tool to check which
-       organizations and monitored domains you can see.
+       organizations and monitored domains you can see in the space of the
+       Server URL.

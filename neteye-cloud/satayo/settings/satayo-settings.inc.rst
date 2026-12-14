@@ -3,10 +3,9 @@
 Settings
 ~~~~~~~~
 
-To open **Settings**, select the gear icon in the |sat| header and choose a
-page. The menu and the Settings side navigation list only the pages you can
-access. If you cannot access any of them, the gear icon does not appear and
-a direct link to Settings takes you to the Dashboard.
+Select the :guilabel:`Settings` gear icon in the |sat| header to see the
+pages you can access. If you do not see the icon, you do not have access to
+Settings. A direct link to Settings then takes you to the Dashboard.
 
 .. _page-layout:
 .. _settings-pages:
@@ -21,7 +20,7 @@ Settings Options
   monitoring service uses in the current space. The page is read-only.
 * :ref:`Experimental features <satayo-experimental-features>`: Turn optional
   features on or off for your own account without affecting other users.
-* **Tenant settings**: Review the intelligence requirements that spaces can
+* :guilabel:`Tenant settings`: Review the intelligence requirements that spaces can
   inherit from the tenant. This page is read-only.
 
 The first three options require permission to edit roles in the current
@@ -49,7 +48,8 @@ Read-Only Settings Tables
 
 **Global settings**, **Keywords** and **Tenant settings** show one row per
 setting. If a value is missing or needs an update, contact the Cyber Threat
-Intelligence team. Use the following columns to review the configured values:
+Intelligence team through |support|_. Use the following columns to review
+the configured values:
 
 .. list-table::
    :header-rows: 1
@@ -68,8 +68,7 @@ Intelligence team. Use the following columns to review the configured values:
        the first values. When there are more values than the preview shows,
        the number of the remaining ones is displayed as **(+N more)**.
    * - Action
-     - When available, **View All** opens a window listing every
-       configured value, while **View** opens the related findings.
+     - :guilabel:`View All` lists every configured value. :guilabel:`View`
+       opens the related findings.
 
-If the settings cannot be loaded, an error message is shown together with a
-**Retry** button.
+If the settings fail to load, select :guilabel:`Retry`.

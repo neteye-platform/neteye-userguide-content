@@ -247,9 +247,8 @@ already shown. Press :kbd:`Esc` to close the search.
 Open Settings
 `````````````
 
-Select the **Settings** (gear) icon in the header and choose a page. The icon
-appears only if you have access to at least one :ref:`Settings page
-<satayo-settings>`.
+Select the :guilabel:`Settings` gear icon in the header and choose a page.
+If you do not see the icon, you do not have access to :ref:`satayo-settings`.
 
 .. _satayo-interface-language:
 

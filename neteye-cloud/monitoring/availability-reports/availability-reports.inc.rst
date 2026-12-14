@@ -18,13 +18,14 @@ Availability reports cover:
 
 * **SLA reports**: Availability of hosts or services, either individually or
   as a total, compared against a threshold. These reports are based on the
-  monitoring data collected by |nec|. For the available report types, see the
-  :doc:`Reporting overview </core-modules/reporting/overview>`.
+  monitoring data collected by |nec|.
 * **SLM reports**: Availability of hosts or services within the operational
   time you define, compared against a threshold. These reports are based on
   Service Level Management concepts such as SLA types and availability
-  contracts. For more information, see
-  :ref:`Service Level Management <monitor-slm-concepts>`.
+  contracts.
+
+To learn more about how availability is measured and reported, see
+:doc:`/getting-started/functional-overview/slm-and-reporting`.
 
 .. note:: Only scheduled SLA and SLM reports can be requested. Resource
    reports are not available through this process.
@@ -67,8 +68,7 @@ For either an SLA or SLM report, provide:
   last month.
 * **Calculation period**: Unit of time into which the timeframe is divided to
   calculate the availability, for example, daily, weekly, or monthly. See
-  :term:`Calculation Period` and how it interacts with the timeframe in
-  :ref:`slm-create-report`.
+  :term:`Calculation Period`.
 * **Threshold**: Expected availability level of each object, as a percentage
   from 0.0 to 100.0.
 * **Format**: One or more output formats: PDF, JSON, CSV.
@@ -83,8 +83,6 @@ For an **SLA report**, also provide:
   *Total Host SLA*, *Service SLA*, or *Total Service SLA*. *Host SLA* and
   *Service SLA* reports show the availability of each included object, while
   the *Total* variants show the overall availability of all included objects.
-  For more information, see the
-  :doc:`Reporting overview </core-modules/reporting/overview>`.
 
 For an **SLM report**, also provide:
 
@@ -92,9 +90,4 @@ For an **SLM report**, also provide:
   is, hosts or services.
 * **Operational time**: Time window during which the included objects are
   expected to provide their services to end users, for example, business
-  hours or 24x7. See :term:`Operational Time` and
-  :ref:`Operational Time explained <operational-time-explained>`.
-
-To learn how SLM availability is calculated, including the role of
-downtimes and outages, see :ref:`slm-availability-calculation` and
-:ref:`monitor-sla-outages`.
+  hours or 24x7. See :term:`Operational Time`.

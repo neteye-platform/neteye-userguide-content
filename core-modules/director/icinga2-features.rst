@@ -25,9 +25,9 @@ Once activated, the writer publishes check performance data to datastreams named
 ``metrics-icinga2.otel-<neteye_tenant>``. These datastreams use the component template
 ``metrics-otel@custom``, which allows additional optimizations such as lifecycle management.
 
-To enable the feature, run the following command on the node that owns icinga2-master:
+To enable the feature, run the following command on the node that owns ``icinga2-master``:
 
-.. code:: shell
+.. code:: neteye-console
 
   master# icinga2-master feature enable neteye_otlpmetricswriter
 
@@ -35,19 +35,19 @@ Then restart the ``icinga2-master`` service:
 
 -  Single node:
 
-   .. code:: shell
+   .. code:: neteye-console
 
      neteye# systemctl restart icinga2-master
 
 -  Cluster environment:
 
-   .. code:: shell
+   .. code:: neteye-console
 
-     neteye# pcs resource restart icinga2-master
+     cluster# pcs resource restart icinga2-master
 
 .. note::
   You might want to disable the `influxdb` feature if you have enabled the `neteye_datastreamwriter` feature,
-  as you are having the performance data duplicated otherwise, wasting disk space.
+  as otherwise you are having the performance data duplicated, wasting disk space.
 
 Migrate from the DatastreamWriter
 """""""""""""""""""""""""""""""""
@@ -56,9 +56,9 @@ If you migrate from the `neteye_datastreamwriter` feature to the `neteye_otlpmet
 disable the `neteye_datastreamwriter` feature and remove the Elasticsearch index template
 ``icinga2-metrics``:
 
-#. On the node that owns icinga2-master, disable the `neteye_datastreamwriter` feature:
+#. On the node that owns ``icinga2-master``, disable the `neteye_datastreamwriter` feature:
 
-   .. code:: shell
+   .. code:: neteye-console
 
      master# icinga2-master feature disable neteye_datastreamwriter
 
@@ -66,19 +66,19 @@ disable the `neteye_datastreamwriter` feature and remove the Elasticsearch index
 
    -  Single node:
 
-      .. code:: shell
+      .. code:: neteye-console
 
         neteye# systemctl restart icinga2-master
 
    -  Cluster environment:
 
-      .. code:: shell
+      .. code:: neteye-console
 
-        neteye# pcs resource restart icinga2-master
+        cluster# pcs resource restart icinga2-master
 
 #. Remove the Elasticsearch index template ``icinga2-metrics``:
 
-   .. code:: shell
+   .. code:: neteye-console
 
      neteye# /usr/share/neteye/elasticsearch/scripts/es_curl.sh -X DELETE "https://elasticsearch.neteyelocal:9200/_index_template/icinga2-metrics"
 
@@ -109,9 +109,9 @@ documentation is released to the general public by Icinga2
 ..
   ToDo: Link to the documentation of icinga2 once the feature has been released.
 
-To enable the feature, run the following command on the node that owns icinga2-master:
+To enable the feature, run the following command on the node that owns ``icinga2-master``:
 
-.. code:: shell
+.. code:: neteye-console
 
   master# icinga2-master feature enable neteye_datastreamwriter
 
@@ -119,17 +119,17 @@ Then restart the ``icinga2-master`` service:
 
 -  Single node:
 
-   .. code:: shell
+   .. code:: neteye-console
 
      neteye# systemctl restart icinga2-master
 
 -  Cluster environment:
 
-   .. code:: shell
+   .. code:: neteye-console
 
-     neteye# pcs resource restart icinga2-master
+     cluster# pcs resource restart icinga2-master
 
 
 .. note::
   You might want to disable the `influxdb` feature if you have enabled the `neteye_datastreamwriter` feature,
-  as you are having the performance data duplicated otherwise, wasting disk space.
+  as otherwise you are having the performance data duplicated, wasting disk space.

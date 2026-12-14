@@ -3,7 +3,7 @@
 Internet Facing Mappings
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Use :menuselection:`Settings --> Data enrichment --> Internet facing mappings`
+Use :menuselection:`Settings / Data enrichment / Internet facing mappings`
 to record which internal hosts and ports sit behind a public IP address or
 domain, and which sources may reach them. |sat| shows this port forwarding
 information (:abbr:`DNAT (Destination Network Address Translation)`) on

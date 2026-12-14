@@ -113,8 +113,8 @@ cannot search, filter or sort by the mapping values.
 
 When a mapping matches, the finding preview shows **Mapped internal IP** and
 **Whitelisted IPs**. Select :guilabel:`See N more` to view a longer list in
-full. *Anyone* under **Whitelisted IPs** means the mapping has no source
-restriction.
+full. The value :guilabel:`Anyone` under **Whitelisted IPs** means the mapping
+has no source restriction.
 
 For an IPv4 address or DNS entry, the preview shows all mappings for that
 host and identifies the public ports when a mapping covers only some of them.

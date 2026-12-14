@@ -17,7 +17,7 @@ email on a regular basis.
 Availability reports cover:
 
 * **SLA reports**: Availability of hosts or services, either individually or
-  as a total, compared against a threshold. These reports are based on the
+  collectively, compared against a threshold. These reports are based on the
   monitoring data collected by |nec|.
 * **SLM reports**: Availability of hosts or services within the operational
   time you define, compared against a threshold. These reports are based on
@@ -42,8 +42,8 @@ by opening a **Configuration Help** request. You can use it to:
 * Request a new scheduled report
 * Edit an existing report, for example, to change the objects it includes,
   its timeframe, or its threshold
-* Change the schedule of a report, its format, or its recipients
-* Delete the schedule of a report, so that it is no longer sent
+* Change the scheduling of a report, its format, or its recipients
+* Delete the scheduling of a report, so that it is no longer sent
 * Add, change, or remove the monitored objects a report is based on
 
 When you request a new report, include the information described in the
@@ -66,7 +66,7 @@ For either an SLA or SLM report, provide:
 * **Timeframe**: Time window over which the availability of each object is
   checked, for example, from a given date to another, the last X days, or the
   last month.
-* **Calculation period**: Unit of time into which the timeframe is divided to
+* **Calculation period**: Unit of time into which the timeframe is divided in order to
   calculate the availability, for example, daily, weekly, or monthly. See
   :term:`Calculation Period`.
 * **Threshold**: Expected availability level of each object, as a percentage

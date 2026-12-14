@@ -102,13 +102,6 @@ If you work with more than one space, add one server for each space in your
 AI assistant, each with its own name and Server URL, for example
 ``satayo-alpha`` and ``satayo-beta``.
 
-.. note::
-
-   In earlier versions, the space was selected by adding ``?space=<space-id>``
-   to the Server URL. This form no longer works: if you configured the
-   server this way, replace the Server URL with the one shown above, which
-   contains ``/spaces/<space-id>``.
-
 Example: Claude Code
 ====================
 

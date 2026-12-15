@@ -200,7 +200,7 @@ The command:
    name of the proxy when it runs. If the IP address of the proxy changes, run the command above again.
 
 The |ne| Operator reads the credentials again at its next periodic reconciliation, which happens every ten minutes.
-After you change only the user name or the password, run the command above to update the Secrets, and expect the
+After you change only the user name or the password, run the command above to update each Secret, and expect the
 workloads to restart within that time.
 
 Verifying the Configuration

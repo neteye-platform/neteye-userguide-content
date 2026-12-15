@@ -95,23 +95,23 @@ Configuring Kubernetes and the |ne| Workloads
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The environment variables described in :ref:`nodes_behind_proxy_configuring_the_environment` do not reach the
-Kubernetes cluster that runs part of |ne|. To make the cluster use the proxy, configure it in the
+Kubernetes cluster that runs |ne|. To make the cluster use the proxy, configure it in the
 ``neteye.rke2.proxy`` section of :file:`/etc/neteye-environment.yaml`. |ne| then routes through the proxy:
 
-* the container images that RKE2 pulls from the Internet, for example from ``ghcr.io`` and ``quay.io``;
-* the Helm charts and the operator catalogs that the |ne| installer pulls from the same registries;
-* the outgoing traffic of the |ne| workloads that run in Kubernetes, such as Keycloak, the OpenTelemetry Collector,
-  the EDOT Gateway and the Alyvix RDP access.
+* The container images that RKE2 pulls from the Internet, for example from ``ghcr.io`` and ``quay.io``
+* The Helm charts and the operator catalogs that the |ne| installer pulls from the same registries
+* The outgoing traffic of the |ne| workloads that run in Kubernetes, such as Keycloak, the OpenTelemetry Collector,
+  the EDOT Gateway and the Alyvix RDP access
 
 .. note::
 
-   Leave the section out when the nodes reach the Internet directly.
+   Leave the ``rke2`` section out when the nodes reach the Internet directly.
 
-Setting up the proxy
+Setting Up the Proxy
 ````````````````````
 
-Add the proxy to :file:`/etc/neteye-environment.yaml`. The URLs must **not** contain credentials, because every user
-of the node can read this file:
+Add the proxy to :file:`/etc/neteye-environment.yaml`. The URLs must **not** contain credentials, because this file
+can be read by every user with access to the node:
 
 .. code-block:: yaml
 
@@ -133,28 +133,28 @@ of the node can read this file:
    authentication.
 
 ``no_proxy``
-   Additional destinations that must be reached directly: host names, domains, IP addresses and CIDRs. It can be a
+   Additional destinations that must be reached directly: host names, domains, IP addresses and :term:`CIDRs <CIDR>`. It can be a
    YAML list or a comma-separated string, and it is optional.
 
 You do not need to list the addresses of |ne| itself in ``no_proxy``. The installer always keeps these destinations
 off the proxy:
 
-* the loopback addresses, ``.neteyelocal``, ``.svc`` and ``.cluster.local``;
-* the pod, service and load balancer CIDRs of the cluster;
-* the external IP addresses and the host names of every node;
-* on a Cluster, also the Cluster IP and the network of the internal traffic between the nodes.
+* The loopback addresses, ``.neteyelocal``, ``.svc`` and ``.cluster.local``
+* The pod, service and load balancer :term:`CIDRs <CIDR>` of the cluster
+* The external IP addresses and the host names of every node
+* On a cluster, also the cluster IP and the network of the internal traffic between the nodes
 
-Storing the credentials
+Storing the Credentials
 ```````````````````````
 
-If the proxy requires authentication, create the file named in ``credentials_file`` as ``root`` and restrict its
-permissions **before** you run :command:`neteye install`. Write the user name and the password as they are, without
-URL encoding:
+If the proxy requires authentication, do not run :command:`neteye install` until you create the file named in
+``credentials_file`` as ``root`` and restrict its permissions. Write the user name and the password as they are,
+without URL encoding:
 
-.. code-block:: bash
+.. code-block:: neteye-console
 
-   neteye# umask 077
-   neteye# cat > /root/neteye-proxy-credentials.yaml << 'EOF'
+   # umask 077
+   # cat > /root/neteye-proxy-credentials.yaml << 'EOF'
    username: myuser
    password: mypassword
    EOF
@@ -170,28 +170,28 @@ URL encoding:
 
 .. warning::
 
-   On a **Cluster**, :command:`neteye install` reads the credentials file on the node where you run it and, when the
+   On a **cluster**, :command:`neteye install` reads the credentials file on the node where you run it and, when the
    file is present, copies it to the other nodes with the same owner and mode, so you can run the command from any node.
    It does **not** copy :file:`/etc/neteye-environment.yaml`: edit it on the node from which you run
    :command:`neteye install`, and propagate it to the other nodes with :command:`neteye config cluster sync` so that all
    nodes have the same settings.
 
-Applying the configuration
+Applying the Configuration
 ``````````````````````````
 
-Run the installation of the services that use the proxy:
+Install the services that use the proxy:
 
-.. code-block:: bash
+.. code-block:: neteye-console
 
-   neteye# neteye install --restrict-services-to rke2,neteye-operator-prerequisites,neteye-operator
+   # neteye install --restrict-services-to rke2,neteye-operator-prerequisites,neteye-operator
 
 The command:
 
-* renders the RKE2 environment file and restarts RKE2, one node at a time, only on the nodes where the proxy
+* Renders the RKE2 environment file and restarts RKE2, one node at a time, only on the nodes where the proxy
   settings changed. On a single node, the workloads that run in Kubernetes are unavailable for a short time while RKE2
-  restarts;
-* reinstalls the OLM controllers with the proxy;
-* writes the proxy to the ``NetEye`` resource, so that the |ne| Operator restarts the workloads with the proxy
+  restarts.
+* Reinstalls the OLM controllers with the proxy.
+* Writes the proxy to the ``NetEye`` resource, so that the |ne| Operator restarts the workloads with the proxy
   variables and allows their traffic to the proxy in the network policies.
 
 .. note::
@@ -203,25 +203,25 @@ The |ne| Operator reads the credentials again at its next periodic reconciliatio
 After you change only the user name or the password, run the command above to update the Secrets, and expect the
 workloads to restart within that time.
 
-Verifying the configuration
+Verifying the Configuration
 ```````````````````````````
 
 Check that the proxy is part of the ``NetEye`` resource, without its credentials, and that the operator created the
 Secret with the proxy variables in the namespaces of the workloads:
 
-.. code-block:: bash
+.. code-block:: neteye-console
 
-   neteye# kubectl get neteye neteye -n neteye-tenant-shared -o jsonpath='{.spec.proxy}'
-   neteye# kubectl get secret -A | grep -E 'neteye-proxy|olmv1-proxy'
+   # kubectl get neteye neteye -n neteye-tenant-shared -o jsonpath='{.spec.proxy}'
+   # kubectl get secret -A | grep -E 'neteye-proxy|olmv1-proxy'
 
 The ``neteye-proxy-credentials`` Secret in the ``neteye-tenant-shared`` namespace holds the credentials, the
-``olmv1-proxy`` Secret in the ``olmv1-system`` namespace the proxy variables of the OLM controllers, and each
+``olmv1-proxy`` Secret in the ``olmv1-system`` namespace holds the proxy variables of the OLM controllers, and each
 namespace with |ne| workloads has a ``neteye-proxy`` Secret.
 
-Removing the proxy
+Removing the Proxy
 ``````````````````
 
-Delete the ``neteye.rke2.proxy`` section from :file:`/etc/neteye-environment.yaml`, synchronize the file on a Cluster,
+Delete the ``neteye.rke2.proxy`` section from :file:`/etc/neteye-environment.yaml`, synchronize the file on a cluster,
 and run :command:`neteye install --restrict-services-to rke2,neteye-operator-prerequisites,neteye-operator` again.
 The proxy is removed from RKE2, from the OLM controllers and from the |ne| workloads, and the Secrets that held it are
 deleted. You can delete the credentials file afterwards.

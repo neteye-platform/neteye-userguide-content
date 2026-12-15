@@ -215,9 +215,10 @@ The following rules apply:
 - **Settings.** The :ref:`Settings <satayo-settings>` pages always show the
   current configuration. The selected date stays active, and it applies again
   when you return to a page with data.
-- **Reference data.** The CVE catalog and the :ref:`internet facing mappings
-  shown on findings <satayo-mappings-on-findings>` have no history. Even on a
-  past finding, the mappings describe the current configuration.
+- **Reference data.** The CVE catalog and the :ref:`manual internet facing
+  mappings <satayo-mappings-on-findings>` have no history. Even on a past
+  finding, manual mappings describe the current configuration. By contrast,
+  imported DNAT addresses on an IPv4 finding reflect the selected day.
 
 .. tip::
 

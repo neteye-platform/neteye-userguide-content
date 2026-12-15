@@ -133,14 +133,14 @@ can be read by every user with access to the node:
    authentication.
 
 ``no_proxy``
-   Additional destinations that must be reached directly: host names, domains, IP addresses and :term:`CIDRs <CIDR>`. It can be a
+   Additional destinations that must be reached directly: host names, domains, IP addresses and CIDRs. It can be a
    YAML list or a comma-separated string, and it is optional.
 
 You do not need to list the addresses of |ne| itself in ``no_proxy``. The installer always keeps these destinations
 off the proxy:
 
 * The loopback addresses, ``.neteyelocal``, ``.svc`` and ``.cluster.local``
-* The pod, service and load balancer :term:`CIDRs <CIDR>` of the cluster
+* The pod, service and load balancer CIDRs of the cluster
 * The external IP addresses and the host names of every node
 * On a cluster, also the cluster IP and the network of the internal traffic between the nodes
 
@@ -151,10 +151,10 @@ If the proxy requires authentication, do not run :command:`neteye install` until
 ``credentials_file`` as ``root`` and restrict its permissions. Write the user name and the password as they are,
 without URL encoding:
 
-.. code-block:: neteye-console
+.. code-block:: bash
 
-   # umask 077
-   # cat > /root/neteye-proxy-credentials.yaml << 'EOF'
+   neteye# umask 077
+   neteye# cat > /root/neteye-proxy-credentials.yaml << 'EOF'
    username: myuser
    password: mypassword
    EOF
@@ -181,9 +181,9 @@ Applying the Configuration
 
 Install the services that use the proxy:
 
-.. code-block:: neteye-console
+.. code-block:: bash
 
-   # neteye install --restrict-services-to rke2,neteye-operator-prerequisites,neteye-operator
+   neteye# neteye install --restrict-services-to rke2,neteye-operator-prerequisites,neteye-operator
 
 The command:
 
@@ -209,10 +209,10 @@ Verifying the Configuration
 Check that the proxy is part of the ``NetEye`` resource, without its credentials, and that the operator created the
 Secret with the proxy variables in the namespaces of the workloads:
 
-.. code-block:: neteye-console
+.. code-block:: bash
 
-   # kubectl get neteye neteye -n neteye-tenant-shared -o jsonpath='{.spec.proxy}'
-   # kubectl get secret -A | grep -E 'neteye-proxy|olmv1-proxy'
+   neteye# kubectl get neteye neteye -n neteye-tenant-shared -o jsonpath='{.spec.proxy}'
+   neteye# kubectl get secret -A | grep -E 'neteye-proxy|olmv1-proxy'
 
 The ``neteye-proxy-credentials`` Secret in the ``neteye-tenant-shared`` namespace holds the credentials, the
 ``olmv1-proxy`` Secret in the ``olmv1-system`` namespace holds the proxy variables of the OLM controllers, and each

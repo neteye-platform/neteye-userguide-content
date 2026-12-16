@@ -1,0 +1,5 @@
+Contact: https://neteye.guide/current/security-policy/cra-compliance.html
+Expires: 2027-09-11T23:59:59Z
+Encryption: https://www.neteye-blog.com/wp-content/uploads/2020/09/public-gpg-key.zip
+Policy: https://neteye.guide/current/security-policy/reporting.html
+Preferred-Languages: en, it, de

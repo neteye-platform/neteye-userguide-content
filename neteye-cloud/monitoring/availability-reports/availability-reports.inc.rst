@@ -9,10 +9,8 @@ availability levels you expect. These measurements are delivered to you as
 **availability reports**, based on Service Level Agreements (SLA) and Service
 Level Management (SLM).
 
-The reporting functionality is not part of the |nec| interface you have
-access to. Instead, the |nec| Support team configures and schedules
-availability reports on your behalf, and the reports are delivered to you by
-email on a regular basis.
+The |nec| Support team configures and schedules availability reports on your
+behalf, and the reports are delivered to you by email on a regular basis.
 
 Availability reports cover:
 
@@ -27,7 +25,9 @@ Availability reports cover:
 To learn more about how availability is measured and reported, see
 :doc:`/getting-started/functional-overview/slm-and-reporting`.
 
-.. note:: Only scheduled SLA and SLM reports can be requested. Resource
+.. note:: The reporting functionality is not available in the |nec| interface
+   you have access to, so all reports are managed through the |nec| Support
+   team. Only scheduled SLA and SLM reports can be requested. Resource
    reports are not available through this process.
 
 
@@ -56,7 +56,9 @@ Information to Include in Your Request
 
 For either an SLA or SLM report, provide:
 
-* **Name**: Name of the report.
+* **Name**: Name of the report. Use this name as the reference in all future
+  requests about the report, for example, when you ask to edit it, change
+  its scheduling, or delete it.
 * **Description**: A brief description of what the report should show and why
   you need it. This helps the |nec| Support team understand your goal and
   verify that the other values match it.

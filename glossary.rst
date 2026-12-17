@@ -87,6 +87,16 @@ C
       the number of shared leading bits. For example, ``192.0.2.0/24`` covers
       all addresses from ``192.0.2.0`` through ``192.0.2.255``.
 
+   Classis Client
+      The program of the experimental Classis feature that runs as a service on a monitored host. It enrols the
+      host at the Classis Server of a tenant, keeps a connection open to it and installs the updates of itself that
+      the Classis Server offers. See :ref:`classis-module`.
+
+   Classis Server
+      The server of the experimental Classis feature, one for each tenant, which the |ne| Operator runs in the
+      Kubernetes cluster. It enrols the hosts of the tenant, lists their Agents and offers them their updates. See
+      :ref:`classis-module`.
+
    Client
       Client is a node that receives configurations from the Master directly
       or through a Satellite, implements them, runs checks, and reports
@@ -580,6 +590,10 @@ S
       +----------+----------------------------------------------------------------------------------------------+
       | UNKNOWN  | The check could not determine the service’s state                                            |
       +----------+----------------------------------------------------------------------------------------------+
+
+   Space (Classis)
+      A group of hosts that enrol at a Classis Server with the same enrolment key, for example the hosts of one
+      site. The Classis Server offers the same updates to every host of a Space. See :ref:`classis-module`.
 
    Shutdown Command
       A **Shutdown Command** defines all the actions that have to be executed by the Shutdown Manager

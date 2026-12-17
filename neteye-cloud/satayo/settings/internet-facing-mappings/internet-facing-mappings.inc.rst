@@ -11,8 +11,18 @@ information (:abbr:`DNAT (Destination Network Address Translation)`) on
 does **not** change your firewall rules.
 
 You can manage mappings if you can edit roles or have the global permission
-to edit all organizations in the current space. Each space
-has one shared list of up to 1,000 mappings.
+to edit all organizations in the current space. Each space has one shared
+list of up to 1,000 manual mappings.
+
+If your installation shows internal IPs imported from the SATAYO 1 DNAT
+configuration, those entries appear above the manual mappings, grouped by
+public IPv4 address. They are read-only: saving manual changes does not
+alter them. Each imported note appears below its internal address. For ports
+and **IP Whitelisting**, :guilabel:`See note` points to those notes and
+:guilabel:`Not recorded` means no note is available. Neither value means
+that all ports or sources are allowed.
+
+To add a manual mapping:
 
 #. Select :guilabel:`Add external entry`. Under **External**, choose a finding
    from the suggestions or enter a public IPv4 address, IPv6 address, or domain.

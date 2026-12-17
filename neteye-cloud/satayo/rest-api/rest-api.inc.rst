@@ -174,6 +174,13 @@ The API returns ``200`` with a paginated list:
 The available finding types and the fields returned for each of them are
 listed in the Swagger UI.
 
+.. note::
+
+   :ref:`DNS Entry <dns_entry_item>` list and detail responses no longer return
+   the ``mail_server`` list. If your integration checked that list for
+   ``mail_domain`` or ``mail_exchanger``, read the boolean ``is_mail_domain``
+   or ``is_mail_exchanger``, respectively. Both can be ``true`` for one entry.
+
 Retrieve a Single Finding
 -------------------------
 

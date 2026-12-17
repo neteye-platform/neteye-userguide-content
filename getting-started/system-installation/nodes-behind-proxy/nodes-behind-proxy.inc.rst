@@ -199,6 +199,11 @@ The command:
    The network policies allow the workloads to reach the **IP addresses** of the proxy. The installer resolves the host
    name of the proxy when it runs. If the IP address of the proxy changes, run the command above again.
 
+The :command:`neteye update` and :command:`neteye upgrade` commands apply the same settings: they render the RKE2
+environment file, restart RKE2 one node at a time on the nodes where the proxy settings changed, and update OLM and the
+|ne| Operator through the proxy. After you change the section, you therefore do not need to run
+:command:`neteye install` before the next update or upgrade.
+
 The |ne| Operator reads the credentials again at its next periodic reconciliation, which happens every ten minutes.
 After you change only the user name or the password, run the command above to update each Secret, and expect the
 workloads to restart within that time.

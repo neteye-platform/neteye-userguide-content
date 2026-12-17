@@ -35,3 +35,6 @@ Before starting the upgrade, carefully read the latest release notes on `NetEye'
         "rpm.rancher.io", "443 TCP", "Rancher packages"
         "docker.elastic.co", "443 TCP", "Elastic container images (only with the Elastic Stack)"
         "docker-auth.elastic.co", "443 TCP", "Elastic container images (only with the Elastic Stack)"
+
+   If the nodes reach the Internet only through a proxy, configure the proxy of the Kubernetes cluster
+   **before** you start the upgrade: see :ref:`nodes_behind_proxy_upgrade_450`.

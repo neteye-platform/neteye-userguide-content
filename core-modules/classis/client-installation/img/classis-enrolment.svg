@@ -1,102 +1,106 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1072" height="1396" viewBox="0 0 1072 1396" role="img" aria-labelledby="title desc">
 <title id="title">The enrolment and the update of a host</title>
 <desc id="desc">The administrator creates a Space and prints the install command with classis-server-cli. The host runs it: it downloads the install script and the signed Classis Client, installs the service, enrols at /classis/v1/enrol with the enrolment key of the Space, gets an access token at /classis/v1/token, and opens a WebSocket to /classis/v1/opamp with the token. Later, agent update makes the Classis Server offer a new Package, which the host downloads, verifies, starts on probation and keeps once it reports the new version.</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#161616"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6f6f6f"/></marker></defs>
-<rect x="0" y="0" width="1072" height="1396" fill="#ffffff"/>
-<rect x="32" y="24" width="256" height="56" fill="#ffffff" stroke="#8d8d8d"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6c6c6"/></marker><marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0a9d81"/></marker></defs>
+<rect x="0" y="0" width="1072" height="1396" fill="#262626"/>
+<rect x="32.5" y="24.5" width="255" height="55" fill="#393939" stroke="#6f6f6f"/>
 <rect x="32" y="24" width="256" height="4" fill="#6f6f6f"/>
-<text x="160" y="50" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="middle">Administrator</text>
-<text x="160" y="68" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">classis-server-cli</text>
-<line x1="160" y1="80" x2="160" y2="1372" stroke="#8d8d8d" stroke-dasharray="4 4"/>
-<rect x="336" y="24" width="256" height="56" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="336" y="24" width="256" height="4" fill="#009d9a"/>
-<text x="464" y="50" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="middle">Host</text>
-<text x="464" y="68" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">Classis Client</text>
-<line x1="464" y1="80" x2="464" y2="1372" stroke="#8d8d8d" stroke-dasharray="4 4"/>
-<rect x="784" y="24" width="256" height="56" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="784" y="24" width="256" height="4" fill="#0f62fe"/>
-<text x="912" y="50" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="middle">Classis Server</text>
-<text x="912" y="68" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">in the namespace of the tenant</text>
-<line x1="912" y1="80" x2="912" y2="1372" stroke="#8d8d8d" stroke-dasharray="4 4"/>
-<rect x="24" y="108" width="1024" height="28" fill="#f4f4f4"/>
-<text x="40" y="127" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#525252" text-anchor="start">1 · Prepare the enrolment, on a NetEye node</text>
-<path d="M160,172 L906,172" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="468.8" y="152" width="134.5" height="18" fill="#ffffff"/>
-<text x="536.0" y="164" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">space create acme</text>
-<path d="M912,212 L166,212" fill="none" stroke="#161616" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-<rect x="431.2" y="192" width="209.6" height="18" fill="#ffffff"/>
-<text x="536.0" y="204" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">the enrolment key of the Space</text>
-<path d="M160,252 L906,252" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="364.6" y="232" width="342.8" height="18" fill="#ffffff"/>
-<text x="536.0" y="244" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">enrol-command --space acme --os linux --url …</text>
-<path d="M912,292 L166,292" fill="none" stroke="#161616" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-<rect x="468.2" y="272" width="135.7" height="18" fill="#ffffff"/>
-<text x="536.0" y="284" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">the install command</text>
-<path d="M160,332 L458,332" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="203.8" y="312" width="216.3" height="18" fill="#ffffff"/>
-<text x="312.0" y="324" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">run the install command as root</text>
-<rect x="24" y="356" width="1024" height="28" fill="#f4f4f4"/>
-<text x="40" y="375" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#525252" text-anchor="start">2 · Install and enrol, once</text>
-<path d="M464,420 L906,420" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="587.3" y="400" width="201.4" height="18" fill="#ffffff"/>
-<text x="688.0" y="412" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">GET /classis/v1/install.sh</text>
-<path d="M912,460 L470,460" fill="none" stroke="#161616" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-<rect x="623.5" y="440" width="129.0" height="18" fill="#ffffff"/>
-<text x="688.0" y="452" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">the install script</text>
-<path d="M464,500 L906,500" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="553.8" y="480" width="268.4" height="18" fill="#ffffff"/>
-<text x="688.0" y="492" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">GET /classis/v1/install/linux/amd64</text>
-<path d="M912,540 L470,540" fill="none" stroke="#161616" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-<rect x="600.0" y="520" width="176.0" height="18" fill="#ffffff"/>
-<text x="688.0" y="532" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">the signed Classis Client</text>
-<rect x="351.4" y="560" width="225.2" height="28" fill="#d9fbfb" stroke="#e0e0e0"/>
-<text x="464" y="579" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">installs the classis service</text>
-<path d="M464,624 L906,624" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="509.2" y="604" width="357.7" height="18" fill="#ffffff"/>
-<text x="688.0" y="616" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">POST /classis/v1/enrol · Bearer &lt;enrolment key&gt;</text>
-<path d="M912,664 L470,664" fill="none" stroke="#161616" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-<rect x="573.1" y="644" width="229.8" height="18" fill="#ffffff"/>
-<text x="688.0" y="656" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">201 · the credentials of the host</text>
-<path d="M464,704 L906,704" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="520.3" y="684" width="335.4" height="18" fill="#ffffff"/>
-<text x="688.0" y="696" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">POST /classis/v1/token · Basic &lt;credentials&gt;</text>
-<path d="M912,744 L470,744" fill="none" stroke="#161616" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-<rect x="623.5" y="724" width="129.0" height="18" fill="#ffffff"/>
-<text x="688.0" y="736" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">200 · access token</text>
-<rect x="320.4" y="764" width="287.3" height="28" fill="#d9fbfb" stroke="#e0e0e0"/>
-<text x="464" y="783" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">writes state.json, starts the service</text>
-<rect x="24" y="812" width="1024" height="28" fill="#f4f4f4"/>
-<text x="40" y="831" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#525252" text-anchor="start">3 · Connected</text>
-<path d="M464,876 L906,876" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="505.4" y="856" width="365.1" height="18" fill="#ffffff"/>
-<text x="688.0" y="868" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">GET /classis/v1/opamp · Upgrade · Bearer &lt;token&gt;</text>
-<path d="M912,916 L470,916" fill="none" stroke="#161616" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-<rect x="593.3" y="896" width="189.4" height="18" fill="#ffffff"/>
-<text x="688.0" y="908" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">101 · the WebSocket is open</text>
-<path d="M464,956 L906,956" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="606.7" y="936" width="162.6" height="18" fill="#ffffff"/>
-<text x="688.0" y="948" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">report: version, health</text>
-<rect x="830.5" y="976" width="163.1" height="28" fill="#edf5ff" stroke="#e0e0e0"/>
-<text x="912" y="995" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">agent list: healthy</text>
-<rect x="24" y="1024" width="1024" height="28" fill="#f4f4f4"/>
-<text x="40" y="1043" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#525252" text-anchor="start">4 · Update</text>
-<path d="M160,1088 L906,1088" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="398.1" y="1068" width="275.8" height="18" fill="#ffffff"/>
-<text x="536.0" y="1080" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">agent update &lt;agent&gt; or --space acme</text>
-<path d="M912,1128 L470,1128" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="579.8" y="1108" width="216.3" height="18" fill="#ffffff"/>
-<text x="688.0" y="1120" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">offer: Package supervisor 0.7.0</text>
-<path d="M464,1168 L906,1168" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="498.0" y="1148" width="380.0" height="18" fill="#ffffff"/>
-<text x="688.0" y="1160" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">GET /classis/api/v1/packages/supervisor/0.7.0/file</text>
-<path d="M912,1208 L470,1208" fill="none" stroke="#161616" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-<rect x="647.0" y="1188" width="81.9" height="18" fill="#ffffff"/>
-<text x="688.0" y="1200" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">the Package</text>
-<rect x="275.5" y="1228" width="377.0" height="28" fill="#d9fbfb" stroke="#e0e0e0"/>
-<text x="464" y="1247" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">verifies hash and signature, restarts on probation</text>
-<path d="M464,1292 L906,1292" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="613.4" y="1272" width="149.1" height="18" fill="#ffffff"/>
-<text x="688.0" y="1284" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">report: version 0.7.0</text>
-<rect x="375.6" y="1312" width="176.9" height="28" fill="#d9fbfb" stroke="#e0e0e0"/>
-<text x="464" y="1331" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#161616" text-anchor="middle">keeps the new version</text>
+<text x="160" y="50" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="middle">Administrator</text>
+<text x="160" y="68" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">classis-server-cli</text>
+<line x1="160" y1="80" x2="160" y2="1372" stroke="#6f6f6f" stroke-dasharray="3 3"/>
+<rect x="336.5" y="24.5" width="255" height="55" fill="#393939" stroke="#6f6f6f"/>
+<rect x="336" y="24" width="256" height="4" fill="#6f6f6f"/>
+<text x="464" y="50" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="middle">Host</text>
+<text x="464" y="68" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">Classis Client</text>
+<line x1="464" y1="80" x2="464" y2="1372" stroke="#6f6f6f" stroke-dasharray="3 3"/>
+<rect x="784.5" y="24.5" width="255" height="55" fill="#1e2c29" stroke="#0a9d81"/>
+<rect x="784" y="24" width="256" height="4" fill="#0a9d81"/>
+<text x="912" y="50" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="middle">Classis Server</text>
+<text x="912" y="68" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">in the namespace of the tenant</text>
+<line x1="912" y1="80" x2="912" y2="1372" stroke="#6f6f6f" stroke-dasharray="3 3"/>
+<rect x="24" y="108" width="1024" height="28" fill="#393939"/>
+<rect x="24" y="108" width="4" height="28" fill="#6f6f6f"/>
+<text x="40" y="127" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f4" text-anchor="start">1 · Prepare the enrolment, on a NetEye node</text>
+<path d="M160,172 L906,172" fill="none" stroke="#c6c6c6" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="468.8" y="152" width="134.5" height="18" fill="#262626"/>
+<text x="536.0" y="164" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">space create acme</text>
+<path d="M912,212 L166,212" fill="none" stroke="#c6c6c6" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<rect x="431.2" y="192" width="209.6" height="18" fill="#262626"/>
+<text x="536.0" y="204" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">the enrolment key of the Space</text>
+<path d="M160,252 L906,252" fill="none" stroke="#c6c6c6" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="364.6" y="232" width="342.8" height="18" fill="#262626"/>
+<text x="536.0" y="244" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">enrol-command --space acme --os linux --url …</text>
+<path d="M912,292 L166,292" fill="none" stroke="#c6c6c6" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<rect x="468.2" y="272" width="135.7" height="18" fill="#262626"/>
+<text x="536.0" y="284" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">the install command</text>
+<path d="M160,332 L458,332" fill="none" stroke="#c6c6c6" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="203.8" y="312" width="216.3" height="18" fill="#262626"/>
+<text x="312.0" y="324" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">run the install command as root</text>
+<rect x="24" y="356" width="1024" height="28" fill="#393939"/>
+<rect x="24" y="356" width="4" height="28" fill="#6f6f6f"/>
+<text x="40" y="375" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f4" text-anchor="start">2 · Install and enrol, once</text>
+<path d="M464,420 L906,420" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="587.3" y="400" width="201.4" height="18" fill="#262626"/>
+<text x="688.0" y="412" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">GET /classis/v1/install.sh</text>
+<path d="M912,460 L470,460" fill="none" stroke="#0a9d81" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-teal)"/>
+<rect x="623.5" y="440" width="129.0" height="18" fill="#262626"/>
+<text x="688.0" y="452" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">the install script</text>
+<path d="M464,500 L906,500" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="553.8" y="480" width="268.4" height="18" fill="#262626"/>
+<text x="688.0" y="492" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">GET /classis/v1/install/linux/amd64</text>
+<path d="M912,540 L470,540" fill="none" stroke="#0a9d81" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-teal)"/>
+<rect x="600.0" y="520" width="176.0" height="18" fill="#262626"/>
+<text x="688.0" y="532" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">the signed Classis Client</text>
+<rect x="351.4" y="560.5" width="225.2" height="27" fill="#393939" stroke="#6f6f6f"/>
+<text x="464" y="579" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">installs the classis service</text>
+<path d="M464,624 L906,624" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="509.2" y="604" width="357.7" height="18" fill="#262626"/>
+<text x="688.0" y="616" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">POST /classis/v1/enrol · Bearer &lt;enrolment key&gt;</text>
+<path d="M912,664 L470,664" fill="none" stroke="#0a9d81" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-teal)"/>
+<rect x="573.1" y="644" width="229.8" height="18" fill="#262626"/>
+<text x="688.0" y="656" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">201 · the credentials of the host</text>
+<path d="M464,704 L906,704" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="520.3" y="684" width="335.4" height="18" fill="#262626"/>
+<text x="688.0" y="696" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">POST /classis/v1/token · Basic &lt;credentials&gt;</text>
+<path d="M912,744 L470,744" fill="none" stroke="#0a9d81" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-teal)"/>
+<rect x="623.5" y="724" width="129.0" height="18" fill="#262626"/>
+<text x="688.0" y="736" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">200 · access token</text>
+<rect x="320.4" y="764.5" width="287.3" height="27" fill="#393939" stroke="#6f6f6f"/>
+<text x="464" y="783" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">writes state.json, starts the service</text>
+<rect x="24" y="812" width="1024" height="28" fill="#393939"/>
+<rect x="24" y="812" width="4" height="28" fill="#6f6f6f"/>
+<text x="40" y="831" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f4" text-anchor="start">3 · Connected</text>
+<path d="M464,876 L906,876" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="505.4" y="856" width="365.1" height="18" fill="#262626"/>
+<text x="688.0" y="868" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">GET /classis/v1/opamp · Upgrade · Bearer &lt;token&gt;</text>
+<path d="M912,916 L470,916" fill="none" stroke="#0a9d81" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-teal)"/>
+<rect x="593.3" y="896" width="189.4" height="18" fill="#262626"/>
+<text x="688.0" y="908" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">101 · the WebSocket is open</text>
+<path d="M464,956 L906,956" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="606.7" y="936" width="162.6" height="18" fill="#262626"/>
+<text x="688.0" y="948" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">report: version, health</text>
+<rect x="830.5" y="976.5" width="163.1" height="27" fill="#1e2c29" stroke="#0a9d81"/>
+<text x="912" y="995" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">agent list: healthy</text>
+<rect x="24" y="1024" width="1024" height="28" fill="#393939"/>
+<rect x="24" y="1024" width="4" height="28" fill="#6f6f6f"/>
+<text x="40" y="1043" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#f4f4f4" text-anchor="start">4 · Update</text>
+<path d="M160,1088 L906,1088" fill="none" stroke="#c6c6c6" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="398.1" y="1068" width="275.8" height="18" fill="#262626"/>
+<text x="536.0" y="1080" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">agent update &lt;agent&gt; or --space acme</text>
+<path d="M912,1128 L470,1128" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="579.8" y="1108" width="216.3" height="18" fill="#262626"/>
+<text x="688.0" y="1120" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">offer: Package supervisor 0.7.0</text>
+<path d="M464,1168 L906,1168" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="498.0" y="1148" width="380.0" height="18" fill="#262626"/>
+<text x="688.0" y="1160" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">GET /classis/api/v1/packages/supervisor/0.7.0/file</text>
+<path d="M912,1208 L470,1208" fill="none" stroke="#0a9d81" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-teal)"/>
+<rect x="647.0" y="1188" width="81.9" height="18" fill="#262626"/>
+<text x="688.0" y="1200" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">the Package</text>
+<rect x="275.5" y="1228.5" width="377.0" height="27" fill="#393939" stroke="#6f6f6f"/>
+<text x="464" y="1247" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">verifies hash and signature, restarts on probation</text>
+<path d="M464,1292 L906,1292" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="613.4" y="1272" width="149.1" height="18" fill="#262626"/>
+<text x="688.0" y="1284" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">report: version 0.7.0</text>
+<rect x="375.6" y="1312.5" width="176.9" height="27" fill="#393939" stroke="#6f6f6f"/>
+<text x="464" y="1331" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#f4f4f4" text-anchor="middle">keeps the new version</text>
 </svg>

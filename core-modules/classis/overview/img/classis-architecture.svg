@@ -1,101 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1344" height="712" viewBox="0 0 1344 712" role="img" aria-labelledby="title desc">
 <title id="title">The Classis Server in a NetEye cluster</title>
 <desc id="desc">Classis Clients on Linux and Windows hosts connect over HTTPS and TLS 1.3 to /classis on the NetEye web server, directly or through the NGINX of a Satellite. httpd forwards the path to the Gateway of the tenant, which sends it to port 4320 of the Classis Server in the namespace of the tenant. The NetEye Operator deploys the Classis Server, an init container copies its Packages from the classis-packages image, and the Classis Server keeps its data in an external PostgreSQL database. The administrator runs classis-server-cli in its container with kubectl exec.</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#161616"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6f6f6f"/></marker></defs>
-<rect x="0" y="0" width="1344" height="712" fill="#ffffff"/>
-<rect x="24" y="40" width="208" height="304" fill="#ffffff" stroke="#e0e0e0" stroke-dasharray="4 4"/>
-<text x="40" y="64" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#525252" text-anchor="start">Monitored hosts</text>
-<rect x="40" y="80" width="176" height="112" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="40" y="80" width="4" height="112" fill="#009d9a"/>
-<text x="56" y="106" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">Linux host</text>
-<text x="56" y="128" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">Classis Client</text>
-<text x="56" y="146" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">classis.service</text>
-<rect x="40" y="208" width="176" height="112" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="40" y="208" width="4" height="112" fill="#009d9a"/>
-<text x="56" y="234" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">Windows host</text>
-<text x="56" y="256" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">Classis Client</text>
-<text x="56" y="274" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">service classis</text>
-<rect x="24" y="528" width="208" height="160" fill="#ffffff" stroke="#e0e0e0" stroke-dasharray="4 4"/>
-<text x="40" y="552" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#525252" text-anchor="start">Hosts behind a Satellite</text>
-<rect x="40" y="568" width="176" height="104" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="40" y="568" width="4" height="104" fill="#009d9a"/>
-<text x="56" y="594" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">Remote host</text>
-<text x="56" y="616" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">Classis Client</text>
-<rect x="360" y="40" width="728" height="488" fill="#f4f4f4" stroke="#e0e0e0"/>
-<text x="376" y="64" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#525252" text-anchor="start">NetEye Master · Single Node or cluster nodes</text>
-<rect x="384" y="120" width="192" height="128" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="384" y="120" width="4" height="128" fill="#6f6f6f"/>
-<text x="400" y="146" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">httpd</text>
-<text x="400" y="168" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">:443 · /classis</text>
-<text x="400" y="186" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">forwards the path</text>
-<text x="400" y="204" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">unchanged</text>
-<rect x="432" y="400" width="144" height="112" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="432" y="400" width="4" height="112" fill="#6f6f6f"/>
-<text x="448" y="426" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">Administrator</text>
-<text x="448" y="448" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">on a NetEye node</text>
-<text x="448" y="466" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">kubectl exec</text>
-<rect x="600" y="80" width="472" height="432" fill="#ffffff" stroke="#8d8d8d"/>
-<text x="616" y="104" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#525252" text-anchor="start">Kubernetes (RKE2)</text>
-<rect x="616" y="120" width="440" height="264" fill="#edf5ff" stroke="#a6c8ff"/>
-<text x="632" y="144" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#525252" text-anchor="start">Namespace neteye-tenant-&lt;id&gt;</text>
-<rect x="632" y="160" width="176" height="112" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="632" y="160" width="4" height="112" fill="#6f6f6f"/>
-<text x="648" y="186" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">Gateway</text>
-<text x="648" y="208" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">listener classis</text>
-<text x="648" y="226" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#525252" text-anchor="start">classis.tenant-</text>
-<text x="648" y="244" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#525252" text-anchor="start">&lt;id&gt;.neteyelocal</text>
-<rect x="864" y="160" width="176" height="208" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="864" y="160" width="4" height="208" fill="#0f62fe"/>
-<text x="880" y="186" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">Classis Server</text>
-<text x="880" y="208" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">Deployment and Service</text>
-<text x="880" y="226" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">classis-server</text>
-<text x="880" y="244" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start"></text>
-<text x="880" y="262" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">Agent plane :4320</text>
-<text x="880" y="280" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">Operator plane :4321,</text>
-<text x="880" y="298" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">not published</text>
-<text x="880" y="316" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">admin socket</text>
-<rect x="632" y="296" width="176" height="72" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="632" y="296" width="4" height="72" fill="#6f6f6f"/>
-<text x="648" y="322" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">Init container</text>
-<text x="648" y="344" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">copies classis-packages</text>
-<rect x="848" y="408" width="208" height="88" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="848" y="408" width="4" height="88" fill="#6f6f6f"/>
-<text x="864" y="434" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">NetEye Operator</text>
-<text x="864" y="456" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">namespace neteye-system</text>
-<text x="864" y="474" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">deploys the Classis Server</text>
-<rect x="1128" y="200" width="192" height="112" fill="#f6f2ff" stroke="#8d8d8d"/>
-<rect x="1128" y="200" width="4" height="112" fill="#8a3ffc"/>
-<text x="1144" y="226" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">PostgreSQL</text>
-<text x="1144" y="248" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">outside the cluster</text>
-<text x="1144" y="266" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">database classis</text>
-<text x="1144" y="284" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">:5432 · TLS 1.3</text>
-<rect x="384" y="576" width="192" height="104" fill="#ffffff" stroke="#8d8d8d"/>
-<rect x="384" y="576" width="4" height="104" fill="#009d9a"/>
-<text x="400" y="602" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#161616" text-anchor="start">NetEye Satellite</text>
-<text x="400" y="624" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">NGINX :443 · /classis</text>
-<text x="400" y="642" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="start">forwards to the Master</text>
-<path d="M216,136 L296,136 L296,168 L384,168" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M216,264 L296,264 L296,208 L384,208" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="224.8" y="100" width="142.4" height="18" fill="#ffffff"/>
-<text x="296" y="112" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">HTTPS :443 · TLS 1.3</text>
-<path d="M216,624 L384,624" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="262.4" y="600" width="75.2" height="18" fill="#ffffff"/>
-<text x="300" y="612" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">HTTPS :443</text>
-<path d="M408,576 L408,248" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="350.2" y="544" width="115.5" height="18" fill="#ffffff"/>
-<text x="408" y="556" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">HTTPS · /classis</text>
-<path d="M576,184 L632,184" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="583.2" y="140" width="41.6" height="18" fill="#ffffff"/>
-<text x="604" y="152" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#525252" text-anchor="middle">HTTPS</text>
-<path d="M808,200 L864,200" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="816.6" y="179" width="38.8" height="17" fill="#ffffff"/>
-<text x="836" y="190" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#525252" text-anchor="middle">:4320</text>
-<path d="M808,332 L864,332" fill="none" stroke="#6f6f6f" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
-<path d="M1040,256 L1128,256" fill="none" stroke="#161616" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="1058.4" y="233" width="51.1" height="17" fill="#ffffff"/>
-<text x="1084" y="244" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#525252" text-anchor="middle">TLS 1.3</text>
-<path d="M576,456 L832,456 L832,352 L864,352" fill="none" stroke="#6f6f6f" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
-<rect x="598.4" y="437" width="211.3" height="17" fill="#ffffff"/>
-<text x="704" y="448" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#525252" text-anchor="middle">classis-server-cli · admin socket</text>
-<path d="M952,408 L952,368" fill="none" stroke="#6f6f6f" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow-gray)"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6c6c6"/></marker><marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0a9d81"/></marker></defs>
+<rect x="0" y="0" width="1344" height="712" fill="#262626"/>
+<rect x="24.5" y="40.5" width="207" height="303" fill="#393939" stroke="#6f6f6f" stroke-dasharray="3 3"/>
+<rect x="24" y="40" width="208" height="4" fill="#6f6f6f"/>
+<text x="40" y="66" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Monitored hosts</text>
+<rect x="40.5" y="80.5" width="175" height="111" fill="#262626" stroke="#6f6f6f"/>
+<text x="56" y="106" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Linux host</text>
+<text x="56" y="128" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">Classis Client</text>
+<text x="56" y="146" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">classis.service</text>
+<rect x="40.5" y="208.5" width="175" height="111" fill="#262626" stroke="#6f6f6f"/>
+<text x="56" y="234" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Windows host</text>
+<text x="56" y="256" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">Classis Client</text>
+<text x="56" y="274" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">service classis</text>
+<rect x="24.5" y="528.5" width="207" height="159" fill="#393939" stroke="#6f6f6f" stroke-dasharray="3 3"/>
+<rect x="24" y="528" width="208" height="4" fill="#6f6f6f"/>
+<text x="40" y="554" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Hosts behind a Satellite</text>
+<rect x="40.5" y="568.5" width="175" height="103" fill="#262626" stroke="#6f6f6f"/>
+<text x="56" y="594" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Remote host</text>
+<text x="56" y="616" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">Classis Client</text>
+<rect x="360.5" y="40.5" width="727" height="487" fill="#393939" stroke="#6f6f6f" stroke-dasharray="3 3"/>
+<rect x="360" y="40" width="728" height="4" fill="#6f6f6f"/>
+<text x="376" y="66" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">NetEye Master · Single Node or cluster nodes</text>
+<rect x="384.5" y="120.5" width="191" height="127" fill="#262626" stroke="#6f6f6f"/>
+<text x="400" y="146" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">httpd</text>
+<text x="400" y="168" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">:443 · /classis</text>
+<text x="400" y="186" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">forwards the path</text>
+<text x="400" y="204" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">unchanged</text>
+<rect x="432.5" y="400.5" width="143" height="111" fill="#262626" stroke="#6f6f6f"/>
+<text x="448" y="426" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Administrator</text>
+<text x="448" y="448" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">on a NetEye node</text>
+<text x="448" y="466" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">kubectl exec</text>
+<rect x="600.5" y="80.5" width="471" height="431" fill="#393939" stroke="#6f6f6f" stroke-dasharray="3 3"/>
+<rect x="600" y="80" width="472" height="4" fill="#6f6f6f"/>
+<text x="616" y="106" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Kubernetes (RKE2)</text>
+<rect x="616.5" y="120.5" width="439" height="263" fill="#1e2c29" stroke="#0a9d81" stroke-dasharray="3 3"/>
+<rect x="616" y="120" width="440" height="4" fill="#0a9d81"/>
+<text x="632" y="146" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Namespace neteye-tenant-&lt;id&gt;</text>
+<rect x="632.5" y="160.5" width="175" height="111" fill="#262626" stroke="#6f6f6f"/>
+<text x="648" y="186" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Gateway</text>
+<text x="648" y="208" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">listener classis</text>
+<text x="648" y="226" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">classis.tenant-</text>
+<text x="648" y="244" font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">&lt;id&gt;.neteyelocal</text>
+<rect x="864.5" y="160.5" width="175" height="207" fill="#262626" stroke="#6f6f6f"/>
+<text x="880" y="186" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Classis Server</text>
+<text x="880" y="208" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">Deployment and Service</text>
+<text x="880" y="226" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">classis-server</text>
+<text x="880" y="244" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start"></text>
+<text x="880" y="262" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">Agent plane :4320</text>
+<text x="880" y="280" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">Operator plane :4321,</text>
+<text x="880" y="298" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">not published</text>
+<text x="880" y="316" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">admin socket</text>
+<rect x="632.5" y="296.5" width="175" height="71" fill="#262626" stroke="#6f6f6f"/>
+<text x="648" y="322" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">Init container</text>
+<text x="648" y="344" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">copies classis-packages</text>
+<rect x="848.5" y="408.5" width="207" height="87" fill="#262626" stroke="#6f6f6f"/>
+<text x="864" y="434" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">NetEye Operator</text>
+<text x="864" y="456" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">namespace neteye-system</text>
+<text x="864" y="474" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">deploys the Classis Server</text>
+<rect x="1128.5" y="200.5" width="191" height="111" fill="#262626" stroke="#6f6f6f"/>
+<text x="1144" y="226" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">PostgreSQL</text>
+<text x="1144" y="248" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">outside the cluster</text>
+<text x="1144" y="266" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">database classis</text>
+<text x="1144" y="284" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">:5432 · TLS 1.3</text>
+<rect x="384.5" y="576.5" width="191" height="103" fill="#262626" stroke="#6f6f6f"/>
+<text x="400" y="602" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#f4f4f4" text-anchor="start">NetEye Satellite</text>
+<text x="400" y="624" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">NGINX :443 · /classis</text>
+<text x="400" y="642" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="start">forwards to the Master</text>
+<path d="M216,136 L296,136 L296,168 L384,168" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<path d="M216,264 L296,264 L296,208 L384,208" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="241.6" y="100" width="108.8" height="18" fill="#262626"/>
+<text x="296" y="112" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">HTTPS · TLS 1.3</text>
+<path d="M216,624 L384,624" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="262.4" y="600" width="75.2" height="18" fill="#262626"/>
+<text x="300" y="612" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">HTTPS :443</text>
+<path d="M408,576 L408,248" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="350.2" y="544" width="115.5" height="18" fill="#262626"/>
+<text x="408" y="556" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">HTTPS · /classis</text>
+<path d="M576,184 L632,184" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="583.2" y="140" width="41.6" height="18" fill="#393939"/>
+<text x="604" y="152" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#c6c6c6" text-anchor="middle">HTTPS</text>
+<path d="M808,200 L864,200" fill="none" stroke="#0a9d81" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="816.6" y="179" width="38.8" height="17" fill="#1e2c29"/>
+<text x="836" y="190" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#c6c6c6" text-anchor="middle">:4320</text>
+<path d="M808,332 L864,332" fill="none" stroke="#c6c6c6" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M1040,256 L1128,256" fill="none" stroke="#c6c6c6" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1058.4" y="233" width="51.1" height="17" fill="#262626"/>
+<text x="1084" y="244" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#c6c6c6" text-anchor="middle">TLS 1.3</text>
+<path d="M576,456 L832,456 L832,352 L864,352" fill="none" stroke="#c6c6c6" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="598.4" y="437" width="211.3" height="17" fill="#393939"/>
+<text x="704" y="448" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#c6c6c6" text-anchor="middle">classis-server-cli · admin socket</text>
+<path d="M952,408 L952,368" fill="none" stroke="#c6c6c6" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
 </svg>

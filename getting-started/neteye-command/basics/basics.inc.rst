@@ -518,7 +518,7 @@ Options:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The :command:`neteye satellite config set-secret` command stores a secret of a
-Satellite, for example the password of a vulnerability scanner of
+Satellite, for example the password to a vulnerability scanner under
 :ref:`Vulnerability Management <vulnerability-management-collector>`. The command
 reads the value from the standard input, without showing it when it is typed in
 a terminal, and stores it in
@@ -532,9 +532,9 @@ Usage:
 
    neteye# neteye satellite config set-secret <SATELLITE_NAME> <KEY>
 
-``<KEY>`` is the name of the secret: upper case letters, digits and ``_``. For
-the password of a vulnerability scanner, it is ``VM_SOURCE_<ID>_PASSWORD``, with
-the id of the scanner in upper case and every other character replaced by
+``<KEY>`` is the name of the secret, and uses only upper case letters, digits and
+``_``. For the password of a vulnerability scanner, it is
+``VM_SOURCE_<ID>_PASSWORD``, with the ID of the scanner in upper case and every other character replaced by
 ``_``.
 
 Options:

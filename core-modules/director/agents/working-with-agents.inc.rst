@@ -10,6 +10,9 @@ assisted** variant, which may save a lot of effort.
    icinga2 packages for different OS/distributions via the NetEye repositories for
    Icinga2 agent installation.
 
+.. seealso:: :ref:`classis-module`, the experimental feature that manages the agents of the
+   monitored hosts from |ne|. Today it manages only its own Classis Client, not the Icinga 2 Agents.
+
 Preparation
 ```````````
 

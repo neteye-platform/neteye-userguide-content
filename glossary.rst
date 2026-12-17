@@ -591,10 +591,6 @@ S
       | UNKNOWN  | The check could not determine the service’s state                                            |
       +----------+----------------------------------------------------------------------------------------------+
 
-   Space (Classis)
-      A group of hosts that enrol at a Classis Server with the same enrolment key, for example the hosts of one
-      site. The Classis Server offers the same updates to every host of a Space. See :ref:`classis-module`.
-
    Shutdown Command
       A **Shutdown Command** defines all the actions that have to be executed by the Shutdown Manager
       in order to power-down a host. Each Shutdown Command can contain variables that will be
@@ -623,6 +619,10 @@ S
       Voting-only nodes, which are also marked as **(V)**. (E) are
       nodes that host the DB component of the Elastic stack. On the
       other hand, (V) are used by a |ne| Cluster as quorum devices.
+
+   Space (Classis)
+      A group of hosts that enrol at a Classis Server with the same enrolment key, for example the hosts of one
+      site. The Classis Server offers the same updates to every host of a Space. See :ref:`classis-module`.
 
    Sprint Release
       Sprint Releases (SRs) are specific versions of |ne| that are released at the end of a development Sprint.

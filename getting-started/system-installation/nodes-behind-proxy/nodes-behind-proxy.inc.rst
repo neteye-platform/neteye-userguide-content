@@ -187,10 +187,10 @@ Install the services that use the proxy:
 
 The command:
 
-* Renders the RKE2 environment file and restarts RKE2, one node at a time, only on the nodes where the proxy
+* Generates the RKE2 environment file and restarts RKE2, one node at a time, only on the nodes where the proxy
   settings changed. On a single node, the workloads that run in Kubernetes are unavailable for a short time while RKE2
   restarts.
-* Reinstalls the OLM controllers with the proxy.
+* Reinstalls the Kubernetes components that install and update the |ne| Operator, with the proxy.
 * Writes the proxy to the ``NetEye`` resource, so that the |ne| Operator restarts the workloads with the proxy
   variables and allows their traffic to the proxy in the network policies.
 
@@ -199,8 +199,8 @@ The command:
    The network policies allow the workloads to reach the **IP addresses** of the proxy. The installer resolves the host
    name of the proxy when it runs. If the IP address of the proxy changes, run the command above again.
 
-The :command:`neteye update` and :command:`neteye upgrade` commands apply the same settings: they render the RKE2
-environment file, restart RKE2 one node at a time on the nodes where the proxy settings changed, and update OLM and the
+The :command:`neteye update` and :command:`neteye upgrade` commands apply the same settings: they generate the RKE2
+environment file, restart RKE2 one node at a time on the nodes where the proxy settings changed, and update the
 |ne| Operator through the proxy. After you change the section, you therefore do not need to run
 :command:`neteye install` before the next update or upgrade.
 
@@ -220,16 +220,16 @@ Secret with the proxy variables in the namespaces of the workloads:
    # kubectl get secret -A | grep -E 'neteye-proxy|olmv1-proxy'
 
 The ``neteye-proxy-credentials`` Secret in the ``neteye-tenant-shared`` namespace holds the credentials, the
-``olmv1-proxy`` Secret in the ``olmv1-system`` namespace holds the proxy variables of the OLM controllers, and each
-namespace with |ne| workloads has a ``neteye-proxy`` Secret.
+``olmv1-proxy`` Secret in the ``olmv1-system`` namespace holds the proxy variables of the Kubernetes components that
+install the |ne| Operator, and each namespace with |ne| workloads has a ``neteye-proxy`` Secret.
 
 Removing the Proxy
 ``````````````````
 
 Delete the ``neteye.rke2.proxy`` section from :file:`/etc/neteye-environment.yaml`, synchronize the file on a cluster,
 and run :command:`neteye install --restrict-services-to rke2,neteye-operator-prerequisites,neteye-operator` again.
-The proxy is removed from RKE2, from the OLM controllers and from the |ne| workloads, and the Secrets that held it are
-deleted. You can delete the credentials file afterwards.
+The proxy is removed from RKE2, from the components that install the |ne| Operator and from the |ne| workloads, and
+the Secrets that held it are deleted. You can delete the credentials file afterwards.
 
 Configuring Kibana
 ~~~~~~~~~~~~~~~~~~

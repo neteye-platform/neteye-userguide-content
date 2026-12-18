@@ -208,24 +208,6 @@ The |ne| Operator reads the credentials again at its next periodic reconciliatio
 After you change only the user name or the password, run the command above to update each Secret, and expect the
 workloads to restart within that time.
 
-.. _nodes_behind_proxy_upgrade_450:
-
-Upgrading from |ne| 4.50
-````````````````````````
-
-The upgrade from |ne| 4.50 to 4.51 installs OLM and the |ne| Operator, and the nodes pull their container images from the
-Internet. If the nodes reach the Internet only through a proxy, configure it **before** you start the upgrade:
-
-#. On the node from which you run the upgrade, add the ``neteye.rke2.proxy`` section to
-   :file:`/etc/neteye-environment.yaml`, as described in `Setting Up the Proxy`_. |ne| 4.50 ignores the section, so you
-   can add it at any time before the upgrade.
-#. If the proxy requires authentication, create the credentials file, as described in `Storing the Credentials`_.
-#. On a cluster, propagate :file:`/etc/neteye-environment.yaml` to the other nodes with
-   :command:`neteye config cluster sync`.
-
-You do not need to run :command:`neteye install`: the upgrade renders the RKE2 environment file, restarts RKE2 one node
-at a time on the nodes where it changed, and installs OLM and the |ne| Operator through the proxy.
-
 Verifying the Configuration
 ```````````````````````````
 

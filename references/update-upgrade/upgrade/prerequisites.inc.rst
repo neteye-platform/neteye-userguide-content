@@ -36,5 +36,15 @@ Before starting the upgrade, carefully read the latest release notes on `NetEye'
         "docker.elastic.co", "443 TCP", "Elastic container images (only with the Elastic Stack)"
         "docker-auth.elastic.co", "443 TCP", "Elastic container images (only with the Elastic Stack)"
 
-   If the nodes reach the Internet only through a proxy, configure the proxy of the Kubernetes cluster
-   **before** you start the upgrade: see :ref:`nodes_behind_proxy_upgrade_450`.
+   If the nodes reach the Internet only through a proxy, configure the proxy of the Kubernetes cluster **before** you
+   start the upgrade, because the upgrade installs OLM and the |ne| Operator and pulls their container images. |ne| 4.50
+   ignores this configuration, so you can add it at any time before the upgrade:
+
+   #. On the node from which you run the upgrade, add the ``neteye.rke2.proxy`` section to
+      :file:`/etc/neteye-environment.yaml`, as described in :ref:`nodes_behind_proxy_kubernetes`.
+   #. If the proxy requires authentication, create the credentials file described in the same section.
+   #. On a cluster, propagate :file:`/etc/neteye-environment.yaml` to the other nodes with
+      :command:`neteye config cluster sync`.
+
+   You do not need to run :command:`neteye install`: the upgrade renders the RKE2 environment file, restarts RKE2 one
+   node at a time on the nodes where it changed, and installs OLM and the |ne| Operator through the proxy.

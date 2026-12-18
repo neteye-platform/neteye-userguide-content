@@ -6,6 +6,7 @@ Core Modules
    :maxdepth: 2
 
    core-modules/director.rst
+   core-modules/classis.rst
    core-modules/neteye-self-monitoring.rst
    core-modules/tornado.rst
    core-modules/business-service-monitoring.rst

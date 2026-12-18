@@ -1,7 +1,7 @@
 Elastic Stack Upgrade to v9.6
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In |ne| 4.52, Elastic Stack upgrades from version 9.5 to 9.6. To ensure
+In |ne| 4.52, Elastic Stack is upgraded from version 9.5 to 9.6. To ensure
 compatibility, review the official breaking changes linked below:
 
 * `Elasticsearch <https://www.elastic.co/docs/release-notes/elasticsearch/breaking-changes#elasticsearch-9.6.0-breaking-changes>`_
@@ -20,9 +20,9 @@ compatibility, review the official breaking changes linked below:
 Telegraf Upgrade to v1.41
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In |ne| 4.52, Telegraf upgrades from version 1.38 to 1.41. Please review the
-following changes before upgrading, especially if you maintain custom Telegraf
-configurations:
+In |ne| 4.52, we are upgrading Telegraf from version 1.38 to 1.41. Please review
+the following changes before upgrading, especially if you maintain custom
+Telegraf configurations:
 
 * **Processors and aggregators:** the ``skip_processors_after_aggregators``
   agent setting now defaults to ``true``, so processors no longer run a second

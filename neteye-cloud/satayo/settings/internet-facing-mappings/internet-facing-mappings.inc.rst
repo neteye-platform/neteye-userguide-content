@@ -32,7 +32,7 @@ has one shared list of up to 1,000 mappings.
 
 For example, if ``portal.example.com`` forwards public port ``443`` to port
 ``8443`` on ``10.0.0.5``, the DNS entry's preview shows
-``443 → 10.0.0.5:8443`` under **Mapped internal IP**.
+``443 → 10.0.0.5:8443`` under **Mapped IP**.
 
 Removing the last destination also removes the external entry. If someone
 else saves the list while you are editing, |sat| will not overwrite their

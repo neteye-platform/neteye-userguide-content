@@ -17,60 +17,10 @@ A green tick in the **Admin** column identifies a space administrator role.
 Select a row to see the permissions for individual organizations and
 monitored domains.
 
-Protected Roles
-===============
-
-Each space has three roles with the :guilabel:`Protected` label. You can
-change their groups. You cannot change their permissions or delete them.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-
-   * - Role
-     - Permissions in the current space
-   * - **Viewer**
-     - View all organizations, monitored domains and findings.
-   * - **Editor**
-     - View and edit all organizations, monitored domains and findings.
-   * - **Admin**
-     - All **Editor** permissions, plus access to role management and
-       :ref:`experimental features <satayo-experimental-features>`.
-
 None of the roles on this page lets you create or delete findings.
 
-.. _satayo-role-groups:
-
-Assign a Role to Groups
-=======================
-
-#. Select the role. Under **Groups**, search for a group and select it.
-   Each role must have at least one group and can have up to 50.
-#. To remove a group, select the trash icon beside its path.
-#. Select :guilabel:`Save`. For a protected role, compare **Current groups**
-   with **New groups** and select :guilabel:`Change groups` to confirm.
-
-.. warning::
-
-   If you remove the only group that gives you administrator access, |sat|
-   returns you to the Dashboard. A tenant administrator can restore your
-   access.
-
-Subgroups do not inherit the roles of their parent group. For example, to
-give the same role to ``/analysts`` and ``/analysts/night``, add both paths.
-
-If a group is missing from the list, or if |sat| cannot load the list,
-type the path in **Groups**. For example, type ``analysts/night`` and select
-:guilabel:`Add group "/analysts/night"`. |sat| adds the leading slash.
-The path must match the group in Keycloak exactly, including capitalization.
-|sat| saves the path even if the group does not exist yet. It does not
-create the group in Keycloak.
-
-Create a Custom Role
-====================
-
-Use a custom role to give a group access to specific organizations or
-monitored domains.
+Create a Role
+=============
 
 #. Select :guilabel:`Create role`. Under **Role name**, enter a name of up
    to 64 characters. You can also add a description. Role names must be
@@ -103,8 +53,8 @@ for ``example.com`` in that organization. Members can edit all the other
 domains of that organization. They have read-only access to ``example.com``.
 
 If a user has several roles, |sat| uses the highest permission for each
-organization and domain. In this example, a user who also has the **Editor**
-role can still edit ``example.com``.
+organization and domain. In this example, a user can still edit ``example.com``
+if another role grants **Edit** for that domain.
 
 .. tip::
 
@@ -113,8 +63,36 @@ role can still edit ``example.com``.
    the selected domains`, then add ``example.com`` with :guilabel:`View`.
    Check whether other roles give the users additional access.
 
-Edit or Delete a Custom Role
-============================
+.. _satayo-role-groups:
+
+Assign a Role to Groups
+=======================
+
+#. Select the role. Under **Groups**, search for a group and select it.
+   Each role must have at least one group and can have up to 50.
+#. To remove a group, select the trash icon beside its path.
+#. Select :guilabel:`Save`. For a
+   :ref:`protected role <satayo-protected-roles>`, compare **Current groups**
+   with **New groups** and select :guilabel:`Change groups` to confirm.
+
+.. warning::
+
+   If you remove the only group that gives you administrator access, |sat|
+   returns you to the Dashboard. A tenant administrator can restore your
+   access.
+
+Subgroups do not inherit the roles of their parent group. For example, to
+give the same role to ``/analysts`` and ``/analysts/night``, add both paths.
+
+If a group is missing from the list, or if |sat| cannot load the list,
+type the path in **Groups**. For example, type ``analysts/night`` and select
+:guilabel:`Add group "/analysts/night"`. |sat| adds the leading slash.
+The path must match the group in Keycloak exactly, including capitalization.
+|sat| saves the path even if the group does not exist yet. It does not
+create the group in Keycloak.
+
+Edit or Delete a Role
+=====================
 
 Select :guilabel:`Edit` in the row of the role you want to change. Update
 the groups or permissions and select :guilabel:`Save`.
@@ -126,5 +104,27 @@ To delete the role, select :guilabel:`Delete role` and confirm with
 
    Users who could edit roles before the upgrade to permission levels now
    have space administrator access, including global **Edit**. To restrict
-   a custom role, turn off :guilabel:`Is space admin?` and review its
-   permissions before you save.
+   a role, turn off :guilabel:`Is space admin?` and review its permissions
+   before you save.
+
+.. _satayo-protected-roles:
+
+Protected Roles
+===============
+
+Each space has three roles with the :guilabel:`Protected` label. You can
+change their groups, but you cannot change their permissions or delete them.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Role
+     - Permissions in the current space
+   * - **Viewer**
+     - View all organizations, monitored domains and findings.
+   * - **Editor**
+     - View and edit all organizations, monitored domains and findings.
+   * - **Admin**
+     - All **Editor** permissions, plus access to role management and
+       :ref:`experimental features <satayo-experimental-features>`.

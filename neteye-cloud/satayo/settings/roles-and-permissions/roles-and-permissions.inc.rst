@@ -1,0 +1,130 @@
+.. _satayo-roles-and-permissions:
+
+Roles and Permissions
+~~~~~~~~~~~~~~~~~~~~~
+
+A **role** determines what users can see and change in a |sat| space.
+When you assign a role to a Keycloak group, all its members get the
+permissions of that role.
+
+In the |sat| header, select :menuselection:`Settings / Roles and permissions`.
+You must be a space administrator to manage roles in the current space.
+Tenant administrators can manage roles in every space.
+
+Each row shows the role's groups, description and global permission level.
+If a role has more than three groups, hover over the list to see them all.
+A green tick in the **Admin** column identifies a space administrator role.
+Select a row to see the permissions for individual organizations and
+monitored domains.
+
+Protected Roles
+===============
+
+Each space has three roles with the :guilabel:`Protected` label. You can
+change their groups. You cannot change their permissions or delete them.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Role
+     - Permissions in the current space
+   * - **Viewer**
+     - View all organizations, monitored domains and findings.
+   * - **Editor**
+     - View and edit all organizations, monitored domains and findings.
+   * - **Admin**
+     - All **Editor** permissions, plus access to role management and
+       :ref:`experimental features <satayo-experimental-features>`.
+
+None of the roles on this page lets you create or delete findings.
+
+.. _satayo-role-groups:
+
+Assign a Role to Groups
+=======================
+
+#. Select the role. Under **Groups**, search for a group and select it.
+   Each role must have at least one group and can have up to 50.
+#. To remove a group, select the trash icon beside its path.
+#. Select :guilabel:`Save`. For a protected role, compare **Current groups**
+   with **New groups** and select :guilabel:`Change groups` to confirm.
+
+.. warning::
+
+   If you remove the only group that gives you administrator access, |sat|
+   returns you to the Dashboard. A tenant administrator can restore your
+   access.
+
+Subgroups do not inherit the roles of their parent group. For example, to
+give the same role to ``/analysts`` and ``/analysts/night``, add both paths.
+
+If a group is missing from the list, or if |sat| cannot load the list,
+type the path in **Groups**. For example, type ``analysts/night`` and select
+:guilabel:`Add group "/analysts/night"`. |sat| adds the leading slash.
+The path must match the group in Keycloak exactly, including capitalization.
+|sat| saves the path even if the group does not exist yet. It does not
+create the group in Keycloak.
+
+Create a Custom Role
+====================
+
+Use a custom role to give a group access to specific organizations or
+monitored domains.
+
+#. Select :guilabel:`Create role`. Under **Role name**, enter a name of up
+   to 64 characters. You can also add a description. Role names must be
+   unique in the space, regardless of capitalization. The prefix
+   ``__internal__-`` is reserved.
+#. Under **Groups**, :ref:`select the groups <satayo-role-groups>` that
+   need the role.
+#. Leave :guilabel:`Is space admin?` off. If you turn it on, the role grants
+   administrator access and **Edit** across the space. You can then skip
+   the permission settings and save the role.
+#. Under **Global permission level**, choose :guilabel:`No global access`,
+   :guilabel:`View all organizations and domains` or
+   :guilabel:`Edit all organizations and domains`.
+#. To set a different level for one organization, select
+   :guilabel:`Add organization` and choose the organization. Select
+   :guilabel:`View all domains` or :guilabel:`Edit all domains`. If you
+   choose :guilabel:`Only the selected domains`, add at least one domain.
+   The other domains keep the global level.
+#. For an individual domain, select :guilabel:`Add domain` under its
+   organization. Choose the domain and select :guilabel:`View` or
+   :guilabel:`Edit`.
+#. Select :guilabel:`Create role`.
+
+How Permissions Combine
+-----------------------
+
+Within a role, |sat| uses the most specific permission. For example, choose
+**View** for the whole space, **Edit** for one organization and **View**
+for ``example.com`` in that organization. Members can edit all the other
+domains of that organization. They have read-only access to ``example.com``.
+
+If a user has several roles, |sat| uses the highest permission for each
+organization and domain. In this example, a user who also has the **Editor**
+role can still edit ``example.com``.
+
+.. tip::
+
+   To give a group read-only access to ``example.com`` alone, start with
+   :guilabel:`No global access`. Add its organization, choose :guilabel:`Only
+   the selected domains`, then add ``example.com`` with :guilabel:`View`.
+   Check whether other roles give the users additional access.
+
+Edit or Delete a Custom Role
+============================
+
+Select :guilabel:`Edit` in the row of the role you want to change. Update
+the groups or permissions and select :guilabel:`Save`.
+
+To delete the role, select :guilabel:`Delete role` and confirm with
+:guilabel:`Delete`. Members keep the permissions they get from other roles.
+
+.. note::
+
+   Users who could edit roles before the upgrade to permission levels now
+   have space administrator access, including global **Edit**. To restrict
+   a custom role, turn off :guilabel:`Is space admin?` and review its
+   permissions before you save.

@@ -9,8 +9,8 @@ systems, social networks, and public source code. The **Keywords** page
 lists the keywords that apply to the current space, with one row for each
 monitoring service.
 
-If you can edit roles in the current space, select
-:menuselection:`Settings / Keywords` in the |sat| header. This page is read-only.
+Select :menuselection:`Settings / Keywords` in the |sat| header. You need
+global **View** or **Edit** in the current space to open this read-only page.
 
 For each service, the page shows the number of configured keywords and a
 preview of the first five. When more keywords are configured,

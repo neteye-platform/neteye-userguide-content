@@ -3,12 +3,17 @@
 Data Enrichment
 ~~~~~~~~~~~~~~~
 
-Use :menuselection:`Settings / Data enrichment` to add context to your
-findings. For example, if several internal hosts share a public IP address,
-you can record which host receives traffic on each public port and see that
-information when you open a matching finding.
+Under :menuselection:`Settings / Data enrichment`, select
+:ref:`Internet facing mappings <satayo-internet-facing-mappings>` to record
+which internal hosts receive traffic on each public port. You need global
+**Edit** in the current space to manage mappings. When you open a matching
+finding, you can see the destination host and port.
 
-.. toctree::
-   :maxdepth: 1
+Each mapping has three parts.
 
-   internet-facing-mappings.rst
+* **External** specifies the public IP address or domain and the ports it
+  accepts.
+* **IP Whitelisting** lists the source IP addresses or networks that can
+  connect. Leave the switch off if any source can connect.
+* **Internal** specifies the destination IP addresses and ports behind the
+  public endpoint.

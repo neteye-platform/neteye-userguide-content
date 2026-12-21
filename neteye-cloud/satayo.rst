@@ -13,6 +13,7 @@ Cyber Threat Intelligence - SATAYO
    satayo/user-interface.rst
    satayo/dashboard.rst
    satayo/satayo-items.rst
+   satayo/graph-exploration.rst
    satayo/rest-api.rst
    satayo/managed-service.rst
    satayo/settings.rst

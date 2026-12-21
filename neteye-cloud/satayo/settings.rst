@@ -1,7 +1,9 @@
 .. include:: settings/satayo-settings.inc.rst
 
 .. toctree::
-   :maxdepth: 1
+   :hidden:
+   :maxdepth: 2
 
    settings/global-settings.rst
    settings/keywords.rst
+   settings/data-enrichment.rst

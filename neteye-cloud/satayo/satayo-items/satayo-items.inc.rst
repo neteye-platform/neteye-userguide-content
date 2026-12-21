@@ -60,7 +60,9 @@ attention.
 Findings can be filtered to narrow the scope of the analysis. Users may
 limit the view to a specific **organization** (when associated with
 multiple organizations) or focus on a particular **domain** within the
-monitored perimeter. Findings can also be filtered by their **type**,
+monitored perimeter, using the
+:ref:`organization and domain selector <satayo-organization-selector>` in the
+header. Findings can also be filtered by their **type**,
 which helps identify specific categories of exposure. The full range of
 finding types is described in the following chapters.
 
@@ -96,6 +98,31 @@ with the corresponding finding’s preview panel automatically displayed.
    List of related items with the preview panel open of a selected item
 
 |
+
+.. _satayo-mappings-on-findings:
+
+Mapped Internal IPs
+-------------------
+
+In the :ref:`IPv4 Address <ipv4_address_item>`, :ref:`DNS Entry <dns_entry_item>`,
+:ref:`Port <port_item>` and :ref:`Service <service_item>` tables, the **Mapped
+internal IP** column shows the internal destinations recorded for each public
+endpoint. If you can view the finding, you can see these mappings even without
+access to the :ref:`mapping editor <satayo-internet-facing-mappings>`. You
+cannot search, filter or sort by the mapping values.
+
+When a mapping matches, the finding preview shows **Mapped internal IP** and
+**Whitelisted IPs**. Select :guilabel:`See N more` to view a longer list in
+full. The value :guilabel:`Anyone` under **Whitelisted IPs** means the mapping
+has no source restriction.
+
+For an IPv4 address or DNS entry, the preview shows all mappings for that
+host and identifies the public ports when a mapping covers only some of them.
+For a port or service, it shows only mappings that cover the finding's port.
+
+The **DNAT Internal IP** and **DNAT Internal IP additional info** fields show
+legacy data imported from SATAYO 1, not entries from the mapping editor.
+
 
 .. _satayo-findings-by-ticket:
 
@@ -164,7 +191,25 @@ same domain. Currently, a DNS Entry finding can aggregate **Services**, **Mail**
 **Email addresses**, and **Stealer Logs** related to the same domain, as well as the **IPv4 addresses**
 it resolves to.
 
-Additionally, a DNS Entry finding includes a property indicating whether its value is used as target of an **MX Record**.
+Additionally, a DNS Entry finding includes a **Mail Server** property, showing the role the DNS entry plays
+in e-mail delivery:
+
+- **Mail Domain** — the domain has MX records, which name the mail servers that receive its e-mail.
+  The finding details list these servers under **Mail exchangers**.
+- **Mail Exchanger** — the DNS entry is a mail server named in the MX record of a domain.
+
+In the finding details, the role is a link that opens the related DNS entries in a new tab: either
+the mail exchangers of a mail domain, or the domains a mail exchanger receives e-mail for.
+
+When a domain publishes an **SPF** or a **DMARC** record, the finding details show two rows for each
+record:
+
+- **SPF status** / **DMARC status** — the result of the scanner's check of the record:
+  :guilabel:`Valid` if it reported no problem, otherwise the number of errors and warnings.
+  :guilabel:`See more` lists the error first, then the warnings.
+- **SPF value** / **DMARC value** — :guilabel:`See more` shows the record split into its parts:
+  each SPF term as a tag, and each DMARC tag next to its value. This overview offers further
+  insight into the SPF and DMARC policies.
 
 Every DNS Entry finding carries a **severity** field that reflects how sensitive it is:
 

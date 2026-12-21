@@ -3,17 +3,15 @@
 Global Settings
 ~~~~~~~~~~~~~~~
 
-The **Global settings** page is available only to users with the
-**Tenant Admin** role and is read-only, as described in
-:ref:`satayo-settings`. It summarizes the intelligence requirements configured
-for your organization, that is the information about your assets and context
-that |sat| needs in order to monitor the threats relevant to you. Clearly
+If you can edit roles in the current space, you can view **Global settings**.
+This read-only page summarizes the intelligence requirements that apply to
+your space: the information about your assets and context that |sat| needs
+to monitor threats relevant to you. Clearly
 defined requirements, such as the Priority Intelligence Requirements described in
 :doc:`/neteye-cloud/satayo/threat-intelligence-lifecycle`, allow the analysis
 team to focus on the resources that matter most to you and to respond faster.
 
-To open the page, select the **Settings** icon in the header of the |sat|
-web interface and choose **Global settings**.
+In the |sat| header, select :menuselection:`Settings / Global settings`.
 
 Requirements
 ============
@@ -36,13 +34,13 @@ The **Global settings** page shows the following requirements.
    * - Technology Mapping
      - The census of the relevant technologies used by your organization
        (vendors, products and versions), used for an efficient early warning
-       process. **View All** lists every selected technology.
+       process. :guilabel:`View All` lists every selected technology.
      - Mapped, Partial, Not mapped
    * - Resources
      - The subdomains identified and classified by severity: critical,
        potentially critical, risk accepted, and **Unassigned**. When potentially
        critical resources exist, an **Attention** message is shown.
-       **View** opens the :ref:`DNS entry <dns_entry_item>` findings.
+       :guilabel:`View` opens the :ref:`DNS entry <dns_entry_item>` findings.
      - Configured, No data
    * - VIP Users
      - High-priority user accounts, such as executives and key personnel,
@@ -52,7 +50,7 @@ The **Global settings** page shows the following requirements.
    * - Preferred Networks and IPs
      - The registered network ranges, grouped by netname (the network name
        field of the WHOIS record), and the preferred IP and CDN assets of your
-       organization. **View All** lists every network with its subnets.
+       organization. :guilabel:`View All` lists every network with its subnets.
      - Detected, No data
    * - Mobile Apps (package names)
      - The :ref:`mobile application <mobile_app_item>` packages monitored

@@ -26,8 +26,8 @@ Create a Role
    to 64 characters. You can also add a description. Role names must be
    unique in the space, regardless of capitalization. The prefix
    ``__internal__-`` is reserved.
-#. Under **Groups**, :ref:`select the groups <satayo-role-groups>` that
-   need the role.
+#. Under **Groups**, select at least one group. For details, see
+   :ref:`satayo-role-groups`.
 #. Choose whether group members need space administrator access.
 
    * Turn on :guilabel:`Is space admin?` to grant administrator access.

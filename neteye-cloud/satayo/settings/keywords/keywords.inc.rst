@@ -10,7 +10,8 @@ lists the keywords that apply to the current space, with one row for each
 monitoring service.
 
 Select :menuselection:`Settings / Keywords` in the |sat| header. You need
-global **View** or **Edit** in the current space to open this read-only page.
+global **View** or **Edit** permission in the current space to open this
+read-only page.
 
 For each service, the page shows the number of configured keywords and a
 preview of the first five. When more keywords are configured,

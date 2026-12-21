@@ -3,8 +3,8 @@
 Global Settings
 ~~~~~~~~~~~~~~~
 
-You need global **View** or **Edit** in the current space to open
-**Global settings**.
+You need global **View** or **Edit** permission in the current space to
+open **Global settings**.
 This read-only page summarizes the intelligence requirements that apply to
 your space: the information about your assets and context that |sat| needs
 to monitor threats relevant to you. Clearly

@@ -10,8 +10,8 @@ information (:abbr:`DNAT (Destination Network Address Translation)`) on
 :ref:`matching findings <satayo-mappings-on-findings>`. Recording a mapping
 does **not** change your firewall rules.
 
-You need global **Edit** in the current space to manage mappings. Each
-space has one shared list of up to 1,000 mappings.
+You need global **Edit** permission in the current space to manage mappings.
+Each space has one shared list of up to 1,000 mappings.
 
 #. Select :guilabel:`Add external entry`. Under **External**, choose a finding
    from the suggestions or enter a public IPv4 address, IPv6 address, or domain.

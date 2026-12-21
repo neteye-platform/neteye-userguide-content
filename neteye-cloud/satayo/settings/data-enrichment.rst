@@ -6,8 +6,8 @@ Data Enrichment
 Under :menuselection:`Settings / Data enrichment`, select
 :ref:`Internet facing mappings <satayo-internet-facing-mappings>` to record
 which internal hosts receive traffic on each public port. You need global
-**Edit** in the current space to manage mappings. When you open a matching
-finding, you can see the destination host and port.
+**Edit** permission in the current space to manage mappings. When you open
+a matching finding, you can see the destination host and port.
 
 Each mapping has three parts.
 

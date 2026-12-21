@@ -66,12 +66,12 @@ header. Findings can also be filtered by their **type**,
 which helps identify specific categories of exposure. The full range of
 finding types is described in the following chapters.
 
-In the advanced filter panel, use :guilabel:`Is empty` to find missing
-values or :guilabel:`Is not empty` to find recorded values. For numeric
-fields, these options are available only when the value can be missing.
-For example, you can use them for a :ref:`CVE <cve_item>` score or port,
-but not for the port number of a :ref:`Port finding <port_item>`, which
-always has a value.
+In the advanced filter panel, select :guilabel:`Is empty` to show findings
+where the value is missing or :guilabel:`Is not empty` to show findings
+where the value is present. For numeric fields, these filters are available
+only if the field is optional. For example, you can filter a
+:ref:`CVE <cve_item>` score or port this way, but not the port number of a
+:ref:`Port finding <port_item>`, which always has a value.
 
 Additional filtering options allow findings to be viewed according to
 their related **ticket attributes**, such as ticket **status** or
@@ -87,9 +87,11 @@ Select a finding to open its preview. Under **Related Findings**, the
 preview lists the types of related findings and the count for each type.
 
 .. figure:: satayo-items/img/ipv4-address-details-example.png
-   :alt: IPv4 Address table with Is External, Mapped IP and # CVE columns and the selected address's preview
+   :alt: IPv4 Address table with the selected address's preview open
 
-   The selected IPv4 address is external and has five related CVE findings.
+   For the selected address, **Is External** shows :guilabel:`Yes` and
+   **Mapped IP** shows ``-``. The **# CVE** count matches the five CVE
+   findings in the preview.
 
 Select the arrow in the **Link** column next to a finding type, for example
 **CVE**. The related findings appear alongside the preview in the same tab.

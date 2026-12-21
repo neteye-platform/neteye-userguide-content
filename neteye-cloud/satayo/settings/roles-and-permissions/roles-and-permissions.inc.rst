@@ -49,42 +49,17 @@ Create a Role
    :guilabel:`Edit`.
 #. Select :guilabel:`Create role`.
 
-How Permissions Combine
------------------------
-
-Within a role, |sat| uses the most specific permission. For example, choose
-**View** for the whole space, **Edit** for one organization and **View**
-for ``example.com`` in that organization. Members can edit all the other
-domains of that organization. They have read-only access to ``example.com``.
-
-If a user has several roles, |sat| uses the highest permission for each
-organization and domain. In this example, a user can still edit ``example.com``
-if another role grants **Edit** for that domain.
-
-.. tip::
-
-   To give a group read-only access to ``example.com`` alone, start with
-   :guilabel:`No global access`. Add its organization, choose :guilabel:`Only
-   the selected domains`, then add ``example.com`` with :guilabel:`View`.
-   Check whether other roles give the users additional access.
+If a user has several roles, check :ref:`how permissions combine
+<satayo-how-permissions-combine>` to see which data they can view or edit.
 
 .. _satayo-role-groups:
 
 Assign a Role to Groups
-=======================
+-----------------------
 
-#. Select the role. Under **Groups**, search for a group and select it.
-   Each role must have at least one group and can have up to 50.
-#. To remove a group, select the trash icon beside its path.
-#. Select :guilabel:`Save`. For a
-   :ref:`protected role <satayo-protected-roles>`, compare **Current groups**
-   with **New groups** and select :guilabel:`Change groups` to confirm.
-
-.. warning::
-
-   If you remove the only group that gives you administrator access, |sat|
-   returns you to the Dashboard. A tenant administrator can restore your
-   access.
+Under **Groups**, search for a group and select it. Repeat for each group
+you want to add. Each role must have at least one group and can have up
+to 50. To remove a group, select the trash icon beside its path.
 
 Subgroups do not inherit the roles of their parent group. For example, to
 give the same role to ``/analysts`` and ``/analysts/night``, add both paths.
@@ -99,11 +74,20 @@ create the group in Keycloak.
 Edit or Delete a Role
 =====================
 
-Select :guilabel:`Edit` in the row of the role you want to change. Update
-the groups or permissions and select :guilabel:`Save`.
+Select :guilabel:`Edit` in the row of the role you want to change.
+:ref:`Add or remove groups <satayo-role-groups>` or change the permissions,
+then select :guilabel:`Save`. For a
+:ref:`protected role <satayo-protected-roles>`, compare **Current groups**
+with **New groups** and select :guilabel:`Change groups` to confirm.
 
 To delete the role, select :guilabel:`Delete role` and confirm with
 :guilabel:`Delete`. Members keep the permissions they get from other roles.
+
+.. warning::
+
+   If you remove the only group that gives you administrator access, |sat|
+   returns you to the Dashboard. A tenant administrator can restore your
+   access.
 
 .. note::
 
@@ -133,3 +117,24 @@ change their groups, but you cannot change their permissions or delete them.
    * - **Admin**
      - All **Editor** permissions, plus access to role management and
        :ref:`experimental features <satayo-experimental-features>`.
+
+.. _satayo-how-permissions-combine:
+
+How Permissions Combine
+=======================
+
+Within a role, |sat| uses the most specific permission. For example, choose
+**View** for the whole space, **Edit** for one organization and **View**
+for ``example.com`` in that organization. Members can edit all the other
+domains of that organization. They have read-only access to ``example.com``.
+
+If a user has several roles, |sat| uses the highest permission for each
+organization and domain. In this example, a user can still edit ``example.com``
+if another role grants **Edit** for that domain.
+
+.. tip::
+
+   To give a group read-only access to ``example.com`` alone, start with
+   :guilabel:`No global access`. Add its organization, choose :guilabel:`Only
+   the selected domains`, then add ``example.com`` with :guilabel:`View`.
+   Check whether other roles give the users additional access.

@@ -243,8 +243,8 @@ the communication between ntopng, nProbe, and Redis. The ports are inbound.
 
 .. rubric:: Vulnerability Management
 
-The following port must be opened on the **Satellite** that runs the Collector,
-to reach the Greenbone scanners. The port is outbound.
+The following port must be opened on the **Satellite** that runs the
+:ref:`Collector <vulnerability-management-collector>`, to reach the Greenbone scanners. The port is outbound.
 
 .. csv-table:: Vulnerability Management Port Requirements
    :header: "Port", "Service/Description"

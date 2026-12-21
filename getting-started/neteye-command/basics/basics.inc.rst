@@ -528,14 +528,13 @@ configuration archive of the Satellite.
 
 Usage:
 
-.. code:: bash
+.. code-block:: neteye-console
 
    neteye# neteye satellite config set-secret <SATELLITE_NAME> <KEY>
 
 ``<KEY>`` is the name of the secret, and uses only upper case letters, digits and
-``_``. For the password of a vulnerability scanner, it is
-``VM_SOURCE_<ID>_PASSWORD``, with the ID of the scanner in upper case and every other character replaced by
-``_``.
+``_``. ``VM_SOURCE_<ID>_PASSWORD`` is the vulnerability scanner's password, with
+the ID of the scanner in upper case and every other character replaced by ``_``.
 
 Options:
 

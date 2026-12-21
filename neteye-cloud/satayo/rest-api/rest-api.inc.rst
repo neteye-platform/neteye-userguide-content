@@ -171,8 +171,17 @@ The API returns ``200`` with a paginated list:
       ]
     }
 
-The available finding types and the fields returned for each of them are
-listed in the Swagger UI.
+The Swagger UI lists the fields for each finding type. For example:
+
+* ``GET /findings/ipv4_address`` returns ``is_external`` for each
+  :ref:`IPv4 address <ipv4_address_item>`. You can filter and sort by this
+  boolean field.
+* ``GET /findings/ipv4_address_port_cve`` returns ``ip_address`` and, when
+  available, ``port`` for each :ref:`CVE finding <cve_item>`. You can filter
+  and sort by ``port``. For optional numeric fields such as this one, use
+  ``is_empty`` or ``is_not_empty`` in a filter rule with ``"value": []``.
+
+The same fields appear in the finding's details under ``info``.
 
 Retrieve a Single Finding
 -------------------------
@@ -226,3 +235,15 @@ the finding in the body:
     {
       "uid": "Y3JlZGVudGlhbC0zODM5"
     }
+
+For IPv4 address and CVE findings, send the IP address in ``address``.
+Omitting an optional field or setting it to ``null`` has a different effect
+for these two requests:
+
+* ``PUT /findings/ipv4_addresses``: omitting ``is_external`` or setting it
+  to ``null`` preserves the existing classification. For a new finding,
+  the default is ``true`` (external). Set it to ``false`` to mark the
+  address as internal.
+* ``PUT /findings/cves``: omitting ``port`` or setting it to ``null``
+  creates or updates the finding for the address alone. It does not update
+  a finding for the same CVE on a specific port of that address.

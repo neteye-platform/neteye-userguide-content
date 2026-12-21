@@ -66,6 +66,13 @@ header. Findings can also be filtered by their **type**,
 which helps identify specific categories of exposure. The full range of
 finding types is described in the following chapters.
 
+In the advanced filter panel, use :guilabel:`Is empty` to find missing
+values or :guilabel:`Is not empty` to find recorded values. For numeric
+fields, these options are available only when the value can be missing.
+For example, you can use them for a :ref:`CVE <cve_item>` score or port,
+but not for the port number of a :ref:`Port finding <port_item>`, which
+always has a value.
+
 Additional filtering options allow findings to be viewed according to
 their related **ticket attributes**, such as ticket **status** or
 **priority**. In general, tickets are created and managed as part of the
@@ -76,52 +83,51 @@ issue detected. These identifiers are not unique and should be understood
 as attributes used to categorize findings rather than as individual
 reference numbers.
 
-For deeper investigation, users can open the detailed view of a finding.
-This view provides additional context and supporting information about
-the detected evidence, helping users better understand the nature and
-potential impact of the issue.
+Select a finding to open its preview. Under **Related Findings**, the
+preview lists the types of related findings and the count for each type.
 
 .. figure:: satayo-items/img/ipv4-address-details-example.png
-   :alt: List of items with the preview panel of a selected item open
+   :alt: IPv4 Address table with Is External, Mapped IP and # CVE columns and the selected address's preview
 
-   List of items with the preview panel open of a selected item
+   The selected IPv4 address is external and has five related CVE findings.
 
-From the detailed view, clicking on the icon near the **Related** title
-opens another tab with the list **filtered** to show its related findings.
-Clicking on the link icon on a related finding opens the same view,
-with the corresponding finding’s preview panel automatically displayed.
-
+Select the arrow in the **Link** column next to a finding type, for example
+**CVE**. The related findings appear alongside the preview in the same tab.
+Select a row in the related findings table to open that finding's preview.
 
 .. figure:: satayo-items/img/ipv4-address-related-detail-example.png
-   :alt: List of related items with the preview panel of a selected item open
+   :alt: Related CVE findings with a dash in the first Port cell and port numbers in the other four rows
 
-   List of related items with the preview panel open of a selected item
+   One CVE finding applies to the address alone. The other four apply to
+   specific ports.
 
 |
 
 .. _satayo-mappings-on-findings:
 
-Mapped Internal IPs
--------------------
+Mapped IPs
+----------
 
-In the :ref:`IPv4 Address <ipv4_address_item>`, :ref:`DNS Entry <dns_entry_item>`,
-:ref:`Port <port_item>` and :ref:`Service <service_item>` tables, the **Mapped
-internal IP** column shows the internal destinations recorded for each public
-endpoint. If you can view the finding, you can see these mappings even without
-access to the :ref:`mapping editor <satayo-internet-facing-mappings>`. You
-cannot search, filter or sort by the mapping values.
+The **Mapped IP** column shows the internal destinations recorded for a
+public endpoint. If you can view the finding, you can see its mappings even
+without access to the :ref:`mapping editor <satayo-internet-facing-mappings>`.
 
-When a mapping matches, the finding preview shows **Mapped internal IP** and
-**Whitelisted IPs**. Select :guilabel:`See N more` to view a longer list in
-full. The value :guilabel:`Anyone` under **Whitelisted IPs** means the mapping
-has no source restriction.
+- In the :ref:`IPv4 Address <ipv4_address_item>` table, you can filter and
+  sort by **Mapped IP**. The column combines destinations from the mapping
+  editor with internal addresses imported from SATAYO 1, if your installation
+  displays them. The preview shows any additional details from SATAYO 1 under
+  **Mapped IP additional info**.
+- In the :ref:`DNS Entry <dns_entry_item>`, :ref:`Port <port_item>` and
+  :ref:`Service <service_item>` tables, **Mapped IP** shows only destinations
+  from the mapping editor. You cannot filter or sort by this column.
 
 For an IPv4 address or DNS entry, the preview shows all mappings for that
 host and identifies the public ports when a mapping covers only some of them.
 For a port or service, it shows only mappings that cover the finding's port.
 
-The **DNAT Internal IP** and **DNAT Internal IP additional info** fields show
-legacy data imported from SATAYO 1, not entries from the mapping editor.
+For mappings from the editor, the preview also shows **Whitelisted IPs**.
+The value :guilabel:`Anyone` means the mapping has no source restriction.
+Select :guilabel:`See N more` to view a longer list in full.
 
 
 .. _satayo-findings-by-ticket:
@@ -188,8 +194,9 @@ techniques during SATAYO scans, such as DNS resolution/subdomain enumeration or
 
 DNS Entry findings act as **aggregators**: each finding collects related evidence discovered under the
 same domain. Currently, a DNS Entry finding can aggregate **Services**, **Mail**, **SSL/TLS certificates**,
-**Email addresses**, and **Stealer Logs** related to the same domain, as well as the **IPv4 addresses**
-it resolves to.
+**Email addresses**, and **Stealer Logs** related to the same domain, as well as the
+:ref:`IPv4 addresses <ipv4_address_item>` it resolves to. A DNS entry also links to
+:ref:`CVE findings <cve_item>` on those addresses, even when no port is specified.
 
 Additionally, a DNS Entry finding includes a **Mail Server** property, showing the role the DNS entry plays
 in e-mail delivery:
@@ -248,7 +255,20 @@ IPv4 Address
    - `T1595 Active Scanning: Wordlist Scanning <https://attack.mitre.org/techniques/T1595/003/>`__
    - `T1596 Search Open Technical Databases: DNS/Passive DNS <https://attack.mitre.org/techniques/T1596/001/>`__
 
-The **IPv4 address item** represents a publicly reachable IP address discovered by SATAYO. It can be correlated to other items, such as **Ports** and **DNS Entries**.
+The **IP** column shows the IPv4 address. In the table and the preview,
+**Is External** shows how the address was classified when the finding was
+recorded: a check mark and :guilabel:`Yes` for an external address, or
+:guilabel:`No` for an internal one. You can sort and filter by **Is External**.
+
+SATAYO does not infer this classification from the address or its
+:ref:`mappings <satayo-mappings-on-findings>`. Even if your installation
+hides internal addresses imported from SATAYO 1, you can still see
+**Is External** and findings classified as internal.
+
+The **# CVE** column counts related :ref:`CVE findings <cve_item>`, not
+unique CVE identifiers. A finding on the address alone counts even if there
+are no open ports. A finding on a specific port counts only if the matching
+:ref:`Port finding <port_item>` is open.
 
 |
 
@@ -316,9 +336,29 @@ CVE
    - `T1190 Exploit Public-Facing Application <https://attack.mitre.org/techniques/T1190/>`__
 
 
-The **CVE item** represents a publicly known vulnerability identified on a specific host during SATAYO analysis.
-Each item corresponds to a single :abbr:`CVE (Common Vulnerabilities and Exposures)` identifier detected on a particular host.
-If multiple vulnerabilities are discovered on the same host, a separate CVE item is created for each vulnerability.
+A :abbr:`CVE (Common Vulnerabilities and Exposures)` finding identifies a
+known vulnerability on an IPv4 address, with or without a specific port.
+For example, if SATAYO reports the same CVE on ``192.0.2.10`` and on
+``192.0.2.10:443``, these are two separate findings.
+
+In the CVE table, **Port** follows **IP Address**. You can sort and filter
+by **Port**. The preview shows the address and, when available, the port.
+To distinguish the two kinds of findings in the current view, select
+**Port** in the advanced filter panel and choose an operator without
+entering a value:
+
+- :guilabel:`Is empty` shows findings on the address alone. The **Port**
+  column displays ``-``.
+- :guilabel:`Is not empty` shows findings on a specific port.
+
+With the :ref:`time machine <satayo-time-machine>` active, ``-`` can also
+mean that SATAYO had not yet recorded the port at the selected time.
+
+A CVE finding on the address alone relates to the
+:ref:`IPv4 Address <ipv4_address_item>` finding and the
+:ref:`DNS entries <dns_entry_item>` that resolve to that address, even if
+no port is open. It does not relate to any :ref:`Port <port_item>` or
+:ref:`Service <service_item>` finding.
 
 For each vulnerability, SATAYO provides a link to the `U.S. National Vulnerability Database (NVD) <https://nvd.nist.gov/>`_,
 maintained by the National Institute of Standards and Technology (NIST), where detailed technical information about the CVE can be found.

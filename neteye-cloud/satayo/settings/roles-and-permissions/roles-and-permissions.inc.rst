@@ -28,9 +28,14 @@ Create a Role
    ``__internal__-`` is reserved.
 #. Under **Groups**, :ref:`select the groups <satayo-role-groups>` that
    need the role.
-#. Leave :guilabel:`Is space admin?` off. If you turn it on, the role grants
-   administrator access and **Edit** across the space. You can then skip
-   the permission settings and save the role.
+#. Choose whether group members need space administrator access.
+
+   * Turn on :guilabel:`Is space admin?` to grant administrator access.
+     Members can manage roles and have global **Edit** access. The switch
+     disables individual permissions for organizations and domains.
+     Select :guilabel:`Create role` to finish.
+   * Leave the switch off to set permissions in the following steps.
+
 #. Under **Global permission level**, choose :guilabel:`No global access`,
    :guilabel:`View all organizations and domains` or
    :guilabel:`Edit all organizations and domains`.

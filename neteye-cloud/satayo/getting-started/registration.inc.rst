@@ -41,6 +41,36 @@ to the service provider.
 Once the registration request is processed by the service provider, each user receives
 a confirmation email containing instructions on how to complete their account setup and to access |ne|.
 
+.. _satayo-spaces:
+
+Tenants, Spaces and Organizations
+=================================
+
+A **tenant** is a |sat| installation with one or more spaces. A **space**
+is a separate area within a tenant. Each space has its own data, roles
+and permissions.
+
+Each space can contain several **organizations**. An organization groups
+the monitored domains and findings of a company or business unit.
+
+By default, a space inherits its tenant's settings. A space can have its
+own settings, which replace the inherited settings and apply to all
+organizations in that space.
+
+For example, a tenant with two spaces might contain three organizations.
+
+.. code-block:: text
+
+   Tenant
+   ├── Space A
+   │   ├── Organization 1
+   │   └── Organization 2
+   └── Space B
+       └── Organization 3
+
+A role in Space A can grant access to Organization 1, Organization 2 or
+both. It cannot grant access to Organization 3 in Space B.
+
 IP Whitelisting
 ===============
 

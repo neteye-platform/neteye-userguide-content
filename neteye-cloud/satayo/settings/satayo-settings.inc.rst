@@ -1,7 +1,7 @@
 .. _satayo-settings:
 
-Settings
-~~~~~~~~
+Settings Overview
+~~~~~~~~~~~~~~~~~
 
 Select the :guilabel:`Settings` gear icon in the |sat| header to see the
 pages you can access. If you do not see the icon, you do not have access to
@@ -13,21 +13,36 @@ Settings. A direct link to Settings then takes you to the Dashboard.
 Settings Options
 ================
 
-* :ref:`Global settings <satayo-global-settings>`: Review the intelligence
-  requirements for the current space, such as monitored assets and priority
-  users. The page is read-only.
-* :ref:`Keywords <satayo-keywords-settings>`: See which keywords each
-  monitoring service uses in the current space. The page is read-only.
-* :ref:`Experimental features <satayo-experimental-features>`: Turn optional
-  features on or off for your own account without affecting other users.
-* :guilabel:`Tenant settings`: Review the intelligence requirements that spaces can
-  inherit from the tenant. This page is read-only.
+.. list-table::
+   :header-rows: 1
+   :widths: 25 50 25
 
-The first three options require permission to edit roles in the current
-space. **Tenant settings** requires permission to manage settings for the
-whole tenant. On **Global settings** and **Keywords**, the label beside the
-page title tells you whether the values are **Space settings** or
-**Inherited from tenant**.
+   * - Page
+     - What you can do
+     - Required access
+   * - :ref:`Global settings <satayo-global-settings>`
+     - Review the intelligence requirements for the current
+       :ref:`space <satayo-spaces>`, such as monitored assets and priority
+       users.
+     - Global **View** or **Edit**
+   * - :ref:`Keywords <satayo-keywords-settings>`
+     - See which keywords each monitoring service uses in the current space.
+     - Global **View** or **Edit**
+   * - :ref:`Roles and permissions <satayo-roles-and-permissions>`
+     - Assign groups to roles and control access to organizations, monitored
+       domains and findings in the current space.
+     - Space administrator
+   * - :ref:`Experimental features <satayo-experimental-features>`
+     - Turn optional features on or off for your own account.
+     - Space administrator
+   * - :guilabel:`Tenant settings`
+     - Review the intelligence requirements that spaces can inherit from
+       the tenant.
+     - Tenant administrator
+
+On **Global settings** and **Keywords**, the label beside the page title
+tells you whether the values are **Space settings** or **Inherited from
+tenant**.
 
 .. note::
 

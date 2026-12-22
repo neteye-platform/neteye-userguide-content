@@ -35,8 +35,9 @@ Open the **Tools** menu in the header of the |sat| web interface and select
 active organization of the current space. Permissions that apply only to
 monitored domains do not give access to the tool.
 
-You can change the mappings of an organization only if you may edit that
-organization. Space and tenant administrators may edit all organizations. On
+You can change the mappings of an organization only if your
+:ref:`role <satayo-roles-and-permissions>` lets you edit that organization.
+Space and tenant administrators may edit all organizations. On
 an organization that you may only view, the panel of an IP address shows
 **View only: you may not change the mappings of this organization.**, and its
 mappings are read-only.

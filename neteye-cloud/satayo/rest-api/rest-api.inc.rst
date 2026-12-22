@@ -171,8 +171,24 @@ The API returns ``200`` with a paginated list:
       ]
     }
 
-The available finding types and the fields returned for each of them are
-listed in the Swagger UI.
+The Swagger UI lists the fields for each finding type. For example:
+
+* ``GET /findings/ipv4_address`` returns ``is_external`` for each
+  :ref:`IPv4 address <ipv4_address_item>`. You can filter and sort by this
+  boolean field.
+* ``GET /findings/ipv4_address_port_cve`` returns ``ip_address`` and, when
+  available, ``port`` for each :ref:`CVE finding <cve_item>`. You can filter
+  and sort by ``port``. For optional numeric fields such as this one, use
+  ``is_empty`` or ``is_not_empty`` in a filter rule with ``"value": []``.
+* ``GET /findings/vulnerability`` returns the scanner's assessment for each
+  :ref:`Vulnerability finding <vulnerability_item>`, including
+  ``vulnerability_severity`` and, when available, ``cvss_score`` and
+  ``epss``. The API expresses ``epss`` as a percentage: ``12.5`` means
+  12.5%. The ``num_cves`` field counts distinct CVE identifiers.
+
+The same fields appear in the finding's details under ``info``, with one
+exception: for a vulnerability, ``info.cve_ids`` lists the identifiers
+instead of returning the count in ``num_cves``.
 
 .. note::
 
@@ -233,3 +249,72 @@ the finding in the body:
     {
       "uid": "Y3JlZGVudGlhbC0zODM5"
     }
+
+For IPv4 address and CVE findings, send the IP address in ``address``.
+Omitting an optional field or setting it to ``null`` has a different effect
+for these two requests:
+
+* ``PUT /findings/ipv4_addresses``: omitting ``is_external`` or setting it
+  to ``null`` preserves the existing classification. For a new finding,
+  the default is ``true`` (external). Set it to ``false`` to mark the
+  address as internal.
+* ``PUT /findings/cves``: omitting ``port`` or setting it to ``null``
+  creates or updates the finding for the address alone. It does not update
+  a finding for the same CVE on a specific port of that address.
+
+Insert or Update a Vulnerability
+--------------------------------
+
+With the **Import** permission, use ``PUT /findings/vulnerabilities`` to
+report a scanner observation. Identify the affected address and any port
+or CVE findings by UID. For example, to report an issue on a specific port,
+send the following JSON body, replacing the organization ID, tool code and
+placeholder UIDs with your own values:
+
+.. code-block:: json
+
+    {
+      "organization_id": 1,
+      "tool_code": "toolA",
+      "target_uid": "<ipv4-finding-uid>",
+      "port_uid": "<port-finding-uid>",
+      "name": "Outdated web server",
+      "vulnerability_severity": "high",
+      "cve_uids": ["<cve-finding-uid>"],
+      "cvss_score": 8.1,
+      "epss": 12.5
+    }
+
+The required fields are ``organization_id``, ``tool_code``, ``target_uid``,
+``name``, ``vulnerability_severity`` (``low``, ``medium``, ``high`` or
+``critical``) and ``cve_uids``. Use the IPv4 Address finding's UID for
+``target_uid``. Omit ``port_uid`` or set it to ``null`` to report an issue
+on the address alone. Pass CVE **finding UIDs**, not CVE identifiers, in
+``cve_uids``. Send ``[]`` if there are no related CVEs.
+
+If you import a past scan, set ``observed_at`` to the time the scanner
+detected the issue, in Unix seconds. It defaults to the current time.
+The address, port and CVE findings must already exist at that time and
+belong to the same organization and IPv4 address. Otherwise the API
+returns ``422``.
+
+SATAYO matches observations by organization, target, optional port and
+normalized name. It ignores differences in case and leading or trailing
+whitespace when comparing names. If a match exists, SATAYO updates it
+(``200``). Otherwise, SATAYO creates a finding (``201``).
+
+* Changing the normalized name or adding, removing or changing the port
+  identifies a different finding without closing the original.
+* Changing only ``cve_uids`` replaces the CVE links without changing the
+  finding's UID.
+
+To report mitigation or risk acceptance, set ``has_been_mitigated`` or
+``accept_risk`` to ``true``. Both default to ``false``. SATAYO derives
+``status`` from these flags, so do not send ``status`` in the request.
+
+.. important::
+
+   Each observation replaces the previous values. Send the complete list
+   of CVE finding UIDs and repeat any optional values you want to keep.
+   For example, omitting ``epss`` clears the previous score, and sending
+   ``"cve_uids": []`` removes all CVE links from the vulnerability.

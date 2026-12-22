@@ -82,10 +82,9 @@ SATAYO login page, automatically.
 The Space
 =========
 
-SATAYO data is divided into spaces, and each space has its own data and
-permissions. Every connection of the MCP server works on one space only: the
-space is part of the **Server URL**, after ``/spaces/``. For example, the
-Server URL of the space ``alpha`` is:
+Each MCP server connection uses one :ref:`SATAYO space <satayo-spaces>`.
+In the **Server URL**, enter the space ID after ``/spaces/``. The following
+example uses the space ID ``alpha``.
 
 .. code-block:: text
 

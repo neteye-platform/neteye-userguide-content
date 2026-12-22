@@ -43,7 +43,7 @@ Create a Role
    :guilabel:`Add organization` and choose the organization. Select
    :guilabel:`View all domains` or :guilabel:`Edit all domains`. If you
    choose :guilabel:`Only the selected domains`, add at least one domain.
-   The other domains keep the global level.
+   The other domains will retain the global level.
 #. For an individual domain, select :guilabel:`Add domain` under its
    organization. Choose the domain and select :guilabel:`View` or
    :guilabel:`Edit`.
@@ -58,8 +58,9 @@ Assign a Role to Groups
 -----------------------
 
 Under **Groups**, search for a group and select it. Repeat for each group
-you want to add. Each role must have at least one group and can have up
-to 50. To remove a group, select the trash icon beside its path.
+you want to add. Each role must be assigned to at least one group and can
+be assigned to up to 50 groups. To remove a group, select the trash icon
+next to its path.
 
 Subgroups do not inherit the roles of their parent group. For example, to
 give the same role to ``/analysts`` and ``/analysts/night``, add both paths.
@@ -91,10 +92,10 @@ To delete the role, select :guilabel:`Delete role` and confirm with
 
 .. note::
 
-   Users who could edit roles before the upgrade to permission levels now
-   have space administrator access, including global **Edit**. To restrict
-   a role, turn off :guilabel:`Is space admin?` and review its permissions
-   before you save.
+   Users who were able to edit roles before the upgrade to permission
+   levels now have space administrator access, including global **Edit**.
+   To restrict a role, turn off :guilabel:`Is space admin?` and review its
+   permissions before you save.
 
 .. _satayo-protected-roles:
 
@@ -126,11 +127,12 @@ How Permissions Combine
 Within a role, |sat| uses the most specific permission. For example, choose
 **View** for the whole space, **Edit** for one organization and **View**
 for ``example.com`` in that organization. Members can edit all the other
-domains of that organization. They have read-only access to ``example.com``.
+domains of that organization, but they have read-only access to
+``example.com``.
 
 If a user has several roles, |sat| uses the highest permission for each
-organization and domain. In this example, a user can still edit ``example.com``
-if another role grants **Edit** for that domain.
+organization and domain. Continuing this example, a user can still edit
+``example.com`` if another role grants **Edit** for that domain.
 
 .. tip::
 

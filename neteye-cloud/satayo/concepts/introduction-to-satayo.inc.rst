@@ -24,8 +24,8 @@ internet-facing systems frequently change.
 
 .. _satayo-spaces:
 
-Spaces
-======
+Tenants, Spaces and Organizations
+=================================
 
 A **tenant** is a |sat| installation with one or more spaces. A **space**
 is a separate area within a tenant. Each space has its own data, roles

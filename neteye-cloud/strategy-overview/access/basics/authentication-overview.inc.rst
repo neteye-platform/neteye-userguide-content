@@ -88,6 +88,11 @@ detail.
 #. **Access is granted.** Once validation succeeds, you are logged in
    and can use the |nec| services included in your subscription.
 
+.. note::
+
+   After login, |nec| keeps you signed in through a session.
+   For how long a session stays valid, see :ref:`cloud-session-management`.
+
 When Access Is Denied
 ~~~~~~~~~~~~~~~~~~~~~
 

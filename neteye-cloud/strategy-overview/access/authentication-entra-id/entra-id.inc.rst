@@ -23,6 +23,10 @@ add Group Claims to the authentication token.
    without operational dependency on the |nec| team. For a general explanation of what Group Claims
    are and how they affect authorization management, see :ref:`group-claims-for-authorization`.
 
+.. note::
+   The |nec| session is independent of your Entra ID session. For session durations and
+   the effect of your Entra ID session, see :ref:`cloud-session-management`.
+
 
 Configure EntraID on Azure
 ``````````````````````````

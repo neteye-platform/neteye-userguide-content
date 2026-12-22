@@ -34,3 +34,8 @@ Before the first login you must:
 This configuration activity is typically performed once during the onboarding phase.
 After the integration is completed, you can authenticate using your existing corporate credentials
 without any additional NetEye.Cloud-specific passwords.
+
+.. note::
+
+   The session in NetEye.Cloud is independent of your session at the Identity Provider.
+   See :ref:`cloud-session-management` for details.

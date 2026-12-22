@@ -29,19 +29,13 @@ whole tenant. On **Global settings** and **Keywords**, the label beside the
 page title tells you whether the values are **Space settings** or
 **Inherited from tenant**.
 
-Data Enrichment
----------------
+.. note::
 
-Under :ref:`Data enrichment <satayo-data-enrichment>`, choose
-:ref:`Internet facing mappings <satayo-internet-facing-mappings>` to record
-how a public endpoint maps to internal hosts. You can manage mappings if you
-can edit roles or have the global permission to edit all organizations in the
-current space. Each entry has three parts:
-
-* **External**: The public IP address or domain and the ports it accepts.
-* **IP Whitelisting**: The source IP addresses or networks allowed to connect.
-  Leave the switch off if any source can connect.
-* **Internal**: The destination IP addresses and ports behind the public endpoint.
+   The internet facing mappings are no longer part of Settings. To record
+   which internal hosts sit behind your public IP addresses, use
+   :ref:`Exposure mapping <satayo-exposure-mapping>` in the **Tools** menu.
+   Links to the former **Internet facing mappings** settings page open the
+   tool.
 
 Read-Only Settings Tables
 =========================

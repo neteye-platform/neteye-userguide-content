@@ -112,32 +112,35 @@ returns you to the main findings table.
 
 .. _satayo-mappings-on-findings:
 
-Mapped Internal IPs
--------------------
+Mapped IPs
+----------
 
-The **Mapped internal IP** column shows the internal destinations behind a
-public endpoint. You can see them on a finding even if you cannot open the
-:ref:`mapping editor <satayo-internet-facing-mappings>`.
+The **Mapped IP** column shows the internal destinations that the
+:ref:`exposure mappings <satayo-exposure-mapping>` record behind a public
+endpoint. You can see them on a finding even if you cannot open the
+Exposure mapping tool: you only need access to the finding.
 
-- In the :ref:`IPv4 Address <ipv4_address_item>` table, the column combines
-  manual mappings with DNAT addresses imported from SATAYO 1, if your
-  installation shows imported internal IPs. Manual destinations appear first,
-  with their ports. If the same address was also imported, it is not repeated.
-  You can sort this column or filter by address. For example, a **Starts with**
-  filter of ``10.0.`` matches a finding if any of its internal addresses starts
-  with that prefix.
-- In the :ref:`DNS Entry <dns_entry_item>`, :ref:`Port <port_item>` and
-  :ref:`Service <service_item>` tables, the column shows only manual mappings.
-  You cannot filter or sort by this column in those tables.
+The column is shown in the :ref:`IPv4 Address <ipv4_address_item>`,
+:ref:`DNS Entry <dns_entry_item>`, :ref:`Port <port_item>` and
+:ref:`Service <service_item>` tables. It lists only the destinations that are
+IP addresses, with their ports, and you cannot sort, filter or search by this
+column. A DNS entry or a service shows the mappings of the addresses that its
+name resolves to. A port or a service shows only the mappings that cover its
+port.
 
-In the preview, **Mapped internal IP** shows the destinations. For an IPv4
-address or DNS entry, a manual mapping that covers only some public ports
-shows those ports before the destination. For a port or service, only mappings
-that cover the finding's port appear. **Whitelisted IPs** shows the permitted
-sources for manual mappings; :guilabel:`Anyone` means there is no source
-restriction. Imported addresses do not add a whitelist. On an IPv4 finding,
-look under **Mapped internal IP additional info** for notes from the import.
+In the preview, **Mapped IP** shows all the destinations, hostnames included.
+For an IPv4 address or DNS entry, a mapping that covers only some public ports
+shows those ports before the destination, for example
+``443 → 10.0.0.5:8443``. When a DNS name resolves to more than one address,
+each line starts with its public address. **Whitelisted IPs** shows the
+permitted sources; :guilabel:`Anyone` means there is no source restriction.
 Select :guilabel:`See N more` to expand a long list of destinations or sources.
+
+.. note::
+
+   Mappings have no history: on a finding that you view with the
+   :ref:`time machine <satayo-time-machine>`, the mappings describe the current
+   configuration.
 
 
 .. _satayo-findings-by-ticket:

@@ -341,7 +341,8 @@ CVE
 A :abbr:`CVE (Common Vulnerabilities and Exposures)` finding identifies a
 known vulnerability on an IPv4 address, with or without a specific port.
 For example, if SATAYO reports the same CVE on ``192.0.2.10`` and on
-``192.0.2.10:443``, these are two separate findings.
+``192.0.2.10:443``, these are two separate findings. A single
+:ref:`Vulnerability finding <vulnerability_item>` can refer to both.
 
 In the CVE table, **Port** follows **IP Address**. You can sort and filter
 by **Port**. The preview shows the address and, when available, the port.
@@ -380,6 +381,94 @@ Additional contextual indicators are included to help prioritize remediation:
 
 EPSS is managed by `Forum of Incident Response and Security Teams (FIRST) <https://www.first.org/epss/>`_,
 and SATAYO is included in the official list of EPSS-supported vendors.
+
+
+.. _vulnerability_item:
+
+Vulnerability
+=============
+
+.. admonition:: MITRE ATT&CK Techniques
+
+   The following MITRE ATT&CK techniques are used to classify this finding:
+
+   Reconnaissance
+
+   - `T1595 Active Scanning: Vulnerability Scanning <https://attack.mitre.org/techniques/T1595/002/>`__
+   - `T1596 Search Open Technical Databases: Scan Databases <https://attack.mitre.org/techniques/T1596/005/>`__
+   - `T1592 Gather Victim Host Information: Software <https://attack.mitre.org/techniques/T1592/002/>`__
+   - `T1592 Gather Victim Host Information: Firmware <https://attack.mitre.org/techniques/T1592/003/>`__
+   - `T1592 Gather Victim Host Information: Client Configurations <https://attack.mitre.org/techniques/T1592/004/>`__
+
+   Resource Development
+
+   - `T1588 Obtain Capabilities: Vulnerabilities <https://attack.mitre.org/techniques/T1588/006/>`__
+
+   Initial Access
+
+   - `T1190 Exploit Public-Facing Application <https://attack.mitre.org/techniques/T1190/>`__
+
+A **Vulnerability** finding describes an issue a scanner reported on an
+internal or external IPv4 address. Unlike a :ref:`CVE finding <cve_item>`,
+it can cover several CVE identifiers or none at all.
+
+On the **Findings** page, select :guilabel:`Vulnerability` as the finding
+type. **Source** identifies the scanner. **IP:Port** shows the address alone
+(e.g. ``192.0.2.10``) or the address and the affected port
+(e.g. ``192.0.2.10:443``). To filter by port number, select **Port** in the
+advanced filter panel.
+
+The scanner assigns a **Severity** of :guilabel:`Low`, :guilabel:`Medium`,
+:guilabel:`High` or :guilabel:`Critical`. **Status** describes how the
+organization has addressed the issue, independently of **Ticket State**
+and **Ticket Priority**:
+
+- :guilabel:`Open` means the issue has not been mitigated and its risk has
+  not been accepted.
+- :guilabel:`Mitigated` means the scanner reports that the issue has been
+  mitigated. This status takes precedence if the risk was also accepted.
+- :guilabel:`Risk accepted` means the organization has accepted the risk.
+  The preview shows the **Risk Acceptance Comment** when available.
+
+A mitigated finding can still appear in the default list. A closed finding
+is hidden by default and has no **Status** (``-``).
+
+Prioritize Vulnerabilities
+--------------------------
+
+To review the most severe open issues, filter **Status** by :guilabel:`Open`
+and **Severity** by :guilabel:`High` or :guilabel:`Critical`. You can then
+sort by the scores the scanner supplied for each vulnerability. SATAYO
+shows ``-`` for a missing score, not zero. It does not calculate **CVSS**
+or **EPSS** from the linked CVE findings.
+
+- **CVSS** (Common Vulnerability Scoring System) is the base severity score,
+  from 0 to 10.
+- **EPSS** (Exploit Prediction Scoring System) estimates the likelihood of
+  exploitation as a percentage. For example, to show values above 50%,
+  select **EPSS** and :guilabel:`Is more than` in the advanced filter panel
+  and enter ``50``, not ``0.5``.
+- **VPR** (Vulnerability Priority Rating) indicates how urgently the issue
+  needs remediation given current threats.
+- **RPI** (Remediation Priority Index) expresses the scanner's remediation
+  priority on a scale from 0 to 100.
+
+Review the Evidence
+-------------------
+
+Select a row to open the preview. Compare **Discovery Date**, when the
+scanner first reported the issue, with **Last Seen**, when it most recently
+reported it. When available, **Plugin Output** shows the scanner's evidence
+and **Solution** describes the recommended action.
+
+Under **Related Findings**, follow the links to the affected
+:ref:`IPv4 Address <ipv4_address_item>`, the :ref:`Port <port_item>` if
+specified, and any CVE findings the scanner referenced.
+
+The **# CVE** column counts distinct identifiers, listed under **CVE IDs**
+in the preview. For example, if the scanner references the same CVE on
+``192.0.2.10`` and ``192.0.2.10:443``, **Related Findings** lists two CVE
+findings but **# CVE** shows ``1``.
 
 
 .. _service_item:

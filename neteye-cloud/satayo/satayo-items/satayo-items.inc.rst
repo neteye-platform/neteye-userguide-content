@@ -408,7 +408,7 @@ Vulnerability
 
    - `T1190 Exploit Public-Facing Application <https://attack.mitre.org/techniques/T1190/>`__
 
-A **Vulnerability** finding describes an issue a scanner reported on an
+A **Vulnerability** finding describes an issue reported by a scanner on an
 internal or external IPv4 address. Unlike a :ref:`CVE finding <cve_item>`,
 it can cover several CVE identifiers or none at all.
 
@@ -438,7 +438,7 @@ Prioritize Vulnerabilities
 
 To review the most severe open issues, filter **Status** by :guilabel:`Open`
 and **Severity** by :guilabel:`High` or :guilabel:`Critical`. You can then
-sort by the scores the scanner supplied for each vulnerability. SATAYO
+sort by the scores provided by the scanner for each vulnerability. SATAYO
 shows ``-`` for a missing score, not zero. It does not calculate **CVSS**
 or **EPSS** from the linked CVE findings.
 

@@ -292,9 +292,14 @@ belong to the same organization and IPv4 address. Otherwise the API
 returns ``422``.
 
 SATAYO matches observations by organization, target, optional port and
-name, ignoring case and surrounding whitespace in the name. A match updates
-the finding (``200``). A different combination creates a new finding
-(``201``) without closing the original.
+name. It ignores case and leading or trailing whitespace in the name.
+If a match exists, SATAYO updates it (``200``). Otherwise, SATAYO creates
+a finding (``201``).
+
+* Changing the name or adding, removing or changing the port identifies a
+  different finding without closing the original.
+* Changing only ``cve_uids`` replaces the CVE links without changing the
+  finding's UID.
 
 To report mitigation or risk acceptance, set ``has_been_mitigated`` or
 ``accept_risk`` to ``true``. Both default to ``false``. SATAYO derives

@@ -3,6 +3,36 @@
 Getting Started
 ~~~~~~~~~~~~~~~
 
+.. _satayo-spaces:
+
+Tenants, Spaces and Organizations
+=================================
+
+A **tenant** is a |sat| installation with one or more spaces. A **space**
+is a separate area within a tenant. Each space has its own data, roles
+and permissions.
+
+Each space can contain several **organizations**. An organization groups
+the monitored domains and findings of a company or business unit. Space
+settings apply to all organizations in the space. A space can also inherit
+settings from its tenant.
+
+For example, a tenant with two spaces might contain three organizations.
+
+.. code-block:: text
+
+   Tenant
+   ├── Space A
+   │   ├── Organization 1
+   │   └── Organization 2
+   └── Space B
+       └── Organization 3
+
+If you have access to both organizations in Space A, you can use the
+:ref:`organization selector <satayo-organization-selector>` to view their
+findings together or separately. A role in Space A gives you no access
+to Organization 3 in Space B.
+
 Registration
 ============
 

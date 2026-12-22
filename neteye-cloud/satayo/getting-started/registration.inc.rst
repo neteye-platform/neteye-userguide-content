@@ -51,9 +51,11 @@ is a separate area within a tenant. Each space has its own data, roles
 and permissions.
 
 Each space can contain several **organizations**. An organization groups
-the monitored domains and findings of a company or business unit. Space
-settings apply to all organizations in the space. A space can also inherit
-settings from its tenant.
+the monitored domains and findings of a company or business unit.
+
+By default, a space inherits its tenant's settings. A space can have its
+own settings, which replace the inherited settings and apply to all
+organizations in that space.
 
 For example, a tenant with two spaces might contain three organizations.
 

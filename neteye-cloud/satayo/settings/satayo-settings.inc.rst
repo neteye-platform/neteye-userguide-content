@@ -21,8 +21,9 @@ Settings Options
      - What you can do
      - Required access
    * - :ref:`Global settings <satayo-global-settings>`
-     - Review the intelligence requirements for the current space, such as
-       monitored assets and priority users.
+     - Review the intelligence requirements for the current
+       :ref:`space <satayo-spaces>`, such as monitored assets and priority
+       users.
      - Global **View** or **Edit**
    * - :ref:`Keywords <satayo-keywords-settings>`
      - See which keywords each monitoring service uses in the current space.

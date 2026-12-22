@@ -3,7 +3,8 @@
 Roles and Permissions
 ~~~~~~~~~~~~~~~~~~~~~
 
-A **role** determines what users can see and change in a |sat| space.
+A **role** determines what users can see and change in a
+:ref:`SATAYO space <satayo-spaces>`.
 When you assign a role to a Keycloak group, all its members get the
 permissions of that role.
 

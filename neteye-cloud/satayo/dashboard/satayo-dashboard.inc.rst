@@ -174,8 +174,12 @@ which types of exposure are most common. Each tile shows the number of findings
 in that group and helps you compare areas such as exposed services, leaked information,
 vulnerable assets, suspicious references, or other configured exposure categories.
 Use the :ref:`organization and domain selector <satayo-organization-selector>` in the header
-when you need to focus on a specific part of the monitored perimeter. The tiles and their
-drill-downs show only the data of the selected domain.
+when you need to focus on a specific part of the monitored perimeter. Findings without
+an assigned domain remain visible when you select a domain.
+
+The :guilabel:`MX Records` tile counts DNS entries that publish MX records,
+not individual records or mail servers. Select it to open the
+:ref:`DNS Entry <dns_entry_item>` table with **Mail Domain** set to *Yes*.
 
 .. figure:: dashboard/img/findings.jpg
 

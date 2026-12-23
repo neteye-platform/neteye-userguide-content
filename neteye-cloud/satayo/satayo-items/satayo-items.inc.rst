@@ -83,8 +83,12 @@ issue detected. These identifiers are not unique and should be understood
 as attributes used to categorize findings rather than as individual
 reference numbers.
 
-Select a finding to open its preview. Under **Related Findings**, the
-preview lists the types of related findings and the count for each type.
+Related Findings and Breadcrumbs
+--------------------------------
+
+Select a row in the findings table to open its preview. Under **Related
+Findings**, the preview lists the types of related findings and the count for
+each type.
 
 .. figure:: satayo-items/img/ipv4-address-details-example.png
    :alt: IPv4 Address table with the selected address's preview open
@@ -93,15 +97,39 @@ preview lists the types of related findings and the count for each type.
    **Mapped IP** shows ``-``. The **# CVE** count matches the five CVE
    findings in the preview.
 
-Select the arrow in the **Link** column next to a finding type, for example
-**CVE**. The related findings appear alongside the preview in the same tab.
-Select a row in the related findings table to open that finding's preview.
+Select a type or its count to see the related findings of that type in the
+same tab. The related table keeps your organization, monitored domain and
+:ref:`time machine <satayo-time-machine>` date, but starts without the
+original table's filters.
 
 .. figure:: satayo-items/img/ipv4-address-related-detail-example.png
    :alt: Related CVE findings with a dash in the first Port cell and port numbers in the other four rows
 
    One CVE finding applies to the address alone. The other four apply to
    specific ports.
+
+Select a row in the related table to preview that finding. From its preview
+you can follow another related type. Close the preview to return to its table,
+or close the related table to return to the finding you followed it from.
+
+The breadcrumb above the table shows the path you took. In the example below,
+select :guilabel:`CVE-2026-10003` to return to the finding's preview, or
+:guilabel:`CVE` to return to the CVE table.
+
+.. figure:: satayo-items/img/related-findings-navigation.png
+   :alt: Breadcrumb: Findings / CVE / CVE-2026-10003 / Related – IPv4 Address
+
+   The CVE preview beside its related IPv4 Address table.
+
+Select :guilabel:`Findings` to start again with the default filters. When space
+is limited, the **…** menu shows hidden steps. You can also use your browser's
+:guilabel:`Back` and :guilabel:`Forward` buttons.
+
+A shared link opens the current related table and any open row preview. The
+recipient can return to the finding that opened that table, but the link does
+not include your earlier steps or the original table's filters. If you change
+the organization, domain or date and that finding is no longer visible, |sat|
+returns you to the main findings table.
 
 |
 
@@ -110,26 +138,34 @@ Select a row in the related findings table to open that finding's preview.
 Mapped IPs
 ----------
 
-The **Mapped IP** column shows the internal destinations recorded for a
-public endpoint. If you can view the finding, you can see its mappings even
-without access to the :ref:`mapping editor <satayo-internet-facing-mappings>`.
+The **Mapped IP** column shows the internal destinations that the
+:ref:`exposure mappings <satayo-exposure-mapping>` record behind a public
+endpoint. You can see them on a finding even if you cannot open the
+Exposure mapping tool: you only need access to the finding.
 
-- In the :ref:`IPv4 Address <ipv4_address_item>` table, you can filter and
-  sort by **Mapped IP**. The column combines destinations from the mapping
-  editor with internal addresses imported from SATAYO 1, if your installation
-  displays them. The preview shows any additional details from SATAYO 1 under
-  **Mapped IP additional info**.
-- In the :ref:`DNS Entry <dns_entry_item>`, :ref:`Port <port_item>` and
-  :ref:`Service <service_item>` tables, **Mapped IP** shows only destinations
-  from the mapping editor. You cannot filter or sort by this column.
+The column is shown in the :ref:`IPv4 Address <ipv4_address_item>`,
+:ref:`DNS Entry <dns_entry_item>`, :ref:`Port <port_item>` and
+:ref:`Service <service_item>` tables. It lists only the destinations that are
+IP addresses, with their ports. A DNS entry or a service shows the mappings of
+the addresses that its name resolves to. A port or a service shows only the
+mappings that cover its port.
 
-For an IPv4 address or DNS entry, the preview shows all mappings for that
-host and identifies the public ports when a mapping covers only some of them.
-For a port or service, it shows only mappings that cover the finding's port.
+In the IPv4 Address table, you can filter and sort by **Mapped IP**. In the
+other tables, you cannot filter or sort by this column.
 
-For mappings from the editor, the preview also shows **Whitelisted IPs**.
-The value :guilabel:`Anyone` means the mapping has no source restriction.
-Select :guilabel:`See N more` to view a longer list in full.
+In the preview, **Mapped IP** shows all the destinations, hostnames included.
+For an IPv4 address or DNS entry, a mapping that covers only some public ports
+shows those ports before the destination, for example
+``443 → 10.0.0.5:8443``. When a DNS name resolves to more than one address,
+each line starts with its public address. **Whitelisted IPs** shows the
+permitted sources; :guilabel:`Anyone` means there is no source restriction.
+Select :guilabel:`See N more` to expand a long list of destinations or sources.
+
+.. note::
+
+   Mappings have no history: on a finding that you view with the
+   :ref:`time machine <satayo-time-machine>`, the mappings describe the current
+   configuration.
 
 
 .. _satayo-findings-by-ticket:
@@ -200,15 +236,24 @@ same domain. Currently, a DNS Entry finding can aggregate **Services**, **Mail**
 :ref:`IPv4 addresses <ipv4_address_item>` it resolves to. A DNS entry also links to
 :ref:`CVE findings <cve_item>` on those addresses, even when no port is specified.
 
-Additionally, a DNS Entry finding includes a **Mail Server** property, showing the role the DNS entry plays
-in e-mail delivery:
+Two independent Yes/No columns describe the DNS entry's role in e-mail delivery.
+You can sort or filter by either column:
 
-- **Mail Domain** — the domain has MX records, which name the mail servers that receive its e-mail.
-  The finding details list these servers under **Mail exchangers**.
-- **Mail Exchanger** — the DNS entry is a mail server named in the MX record of a domain.
+- **Mail Domain** is *Yes* if the entry publishes MX records. In the preview,
+  **Mail Servers** lists the hosts named in those records. Select the linked
+  :guilabel:`Yes` to open their DNS entries in a new tab. If none of the hosts
+  has a DNS Entry finding, *Yes* is not a link.
+- **Mail Server** is *Yes* if an MX record from a DNS Entry finding in the same
+  monitored domain names this host. Select :guilabel:`Yes` in the preview to
+  open the domains it receives mail for in a new tab.
 
-In the finding details, the role is a link that opens the related DNS entries in a new tab: either
-the mail exchangers of a mail domain, or the domains a mail exchanger receives e-mail for.
+For example, if the MX record for ``example.com`` points to ``example.com``
+by name, both columns show *Yes*. If it points only to ``mx.example.com``,
+``example.com`` is still a mail domain, but it need not be a mail server.
+
+When you open an older saved link, |sat| converts a filter on one mail role to
+its Yes/No equivalent. A filter that selected both roles, or a sort on the old
+**Mail Server** list, is dropped; review those links before reusing them.
 
 When a domain publishes an **SPF** or a **DMARC** record, the finding details show two rows for each
 record:

@@ -8,5 +8,3 @@ Settings
    global-settings.rst
    keywords.rst
    roles-and-permissions.rst
-   data-enrichment.rst
-   internet-facing-mappings.rst

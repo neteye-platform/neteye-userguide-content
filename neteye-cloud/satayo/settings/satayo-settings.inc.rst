@@ -39,14 +39,18 @@ Settings Options
      - Review the intelligence requirements that spaces can inherit from
        the tenant.
      - Tenant administrator
-   * - :ref:`Data enrichment <satayo-data-enrichment>`
-     - Use :ref:`Internet facing mappings <satayo-internet-facing-mappings>`
-       to record how public endpoints map to internal hosts.
-     - Global **Edit**
 
 On **Global settings** and **Keywords**, the label beside the page title
 tells you whether the values are **Space settings** or **Inherited from
 tenant**.
+
+.. note::
+
+   The internet facing mappings are no longer part of Settings. To record
+   which internal hosts sit behind your public IP addresses, use
+   :ref:`Exposure mapping <satayo-exposure-mapping>` in the **Tools** menu.
+   Links to the former **Internet facing mappings** settings page open the
+   tool.
 
 Read-Only Settings Tables
 =========================

@@ -14,6 +14,10 @@ Use its tools to choose which data you see, and to find your way around |sat|.
 
    The header of the |sat| user interface
 
+The main menu on the left side of the header leads to the **Dashboard**, the
+**Findings** and the :ref:`Tools <satayo-tools>` menu. The **Tools** menu is
+shown only if you may open at least one tool.
+
 The right side of the header contains the following tools, from left to right:
 
 .. list-table::
@@ -212,12 +216,15 @@ The following rules apply:
 - **Your access.** The time machine uses your **current** permissions. It never
   gives you access to more data than you have today. If an access was removed
   after the selected day, you will not see that data.
-- **Settings.** The :ref:`Settings <satayo-settings>` pages always show the
-  current configuration. The selected date stays active, and it applies again
-  when you return to a page with data.
-- **Reference data.** The CVE catalog and the :ref:`internet facing mappings
-  shown on findings <satayo-mappings-on-findings>` have no history. Even on a
-  past finding, the mappings describe the current configuration.
+- **Settings and tools.** The :ref:`Settings <satayo-settings>` pages and the
+  :ref:`Exposure mapping <satayo-exposure-mapping>` and
+  :ref:`Vulnerability exposure <satayo-vulnerability-exposure>` tools always
+  show the current data, and the time machine is not available on them. The
+  selected date stays active, and it applies again when you return to a page
+  with data.
+- **Reference data.** The CVE catalog and the
+  :ref:`exposure mappings <satayo-mappings-on-findings>` have no history. Even
+  on a past finding, the mappings describe the current configuration.
 
 .. tip::
 

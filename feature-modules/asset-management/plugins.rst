@@ -16,9 +16,11 @@ mounted into the container via a volume:
 
 Here is the list of the bundled plugins:
 
-* cloudinventory
-* datainjection
-* fields
+* *cloudinventory*
+* *datainjection*
+* *fields*
+* *vulnerabilitymanagement*, which |ne| sets up and activates by itself, see
+  :ref:`glpi-vulnerability-management`
 
 Installing Plugins
 ------------------

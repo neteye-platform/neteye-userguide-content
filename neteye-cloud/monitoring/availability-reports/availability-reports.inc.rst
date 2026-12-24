@@ -4,7 +4,7 @@ Availability Reports
 ~~~~~~~~~~~~~~~~~~~~
 
 Besides monitoring the current state of your hosts and services, |nec| can
-also measure how available they have been over time and whether they met the
+also measure their availability over time and whether they met the
 availability levels you expect. These measurements are delivered to you as
 **availability reports**, based on Service Level Agreements (SLA) and Service
 Level Management (SLM).

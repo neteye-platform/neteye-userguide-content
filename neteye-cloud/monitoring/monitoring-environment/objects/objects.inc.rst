@@ -1,6 +1,9 @@
 With the |nec| Monitoring service you can monitor the availability of your hosts
 and services using check commands.
 
+
+.. _nec-monitored-objects:
+
 Monitored Objects
 ~~~~~~~~~~~~~~~~~
 
@@ -8,8 +11,9 @@ There are two main types of objects that monitoring works with:
 
 * **Hosts:** Physical or virtual devices that correspond to a "computer". They
   have a CPU, memory and storage (which can be measured), and run processes
-  launched by the user or the system itself. Hosts can be "Up", "Down" or
-  *Unreachable*, depending on whether they're functioning or not. Examples include:
+  launched by the user or the system itself. Hosts can be ``UP``, ``DOWN`` or
+  ``UNREACHABLE``, depending on whether they or the network are functioning or
+  not. Examples include:
 
   * Computers (servers, laptops and tablets)
   * Virtual machines
@@ -17,67 +21,82 @@ There are two main types of objects that monitoring works with:
   * IT infrastructure (security alarms, smart locks)
   * IoT devices (temperature sensors, water detector)
 
-  Host objects provide a mechanism to group services that are running on the same
-  physical device.
+  Host objects provide a mechanism to group together services that are running
+  on the same physical or virtual device.
 
 * **Services:** The software programs and processes that run on hosts, like
-  Active Directory,
-  or network services (HTTP/S, SNMP, SSH).  They run faster or slower depending
-  on the current performance of their host (as long as their host is "Up"), and
-  even crash and need to be restarted.
+  Active Directory, or network services (HTTP/S, SNMP, SSH), but also low level
+  infrastructure such as drivers for disk and memory. They run faster or slower
+  depending on the current performance of their host (as long as their host is
+  ``UP``), network, etc., and can even crash and need to be restarted.
 
   The service states are:
 
-  * *OK:* The service is working correctly
-  * *WARNING:* The service is working, but its performance has degraded past
-    a certain, definable point
-  * *CRITICAL:* The service's performance is highly degraded, for instance it
-    responds slowly to user input
-  * *UNKNOWN:* The service's state can't be determined (for example, it
-    doesn't respond)
+  * ``OK``: The service is working correctly
+  * ``WARNING``: The service is working but somewhat slowly, where its
+    performance has degraded past a defined set point
+  * ``CRITICAL``: The service's performance is highly degraded, for instance it
+    responds very slowly (a higher value than for ``WARNING``) or doesn't
+    respond at all
+  * ``UNKNOWN``: The service's state can't be determined (for example, the
+    plugin check itself failed or was given bad arguments)
 
-Modern host operating systems will typically include one or more services that
-are dedicated to monitoring, such as reporting CPU load, memory or storage
-capacity used, and network throughput. These are called
+An additional ``Pending`` state occurs only initially when a host or service is
+first added to the monitoring environment and no valid check result has been
+returned.
+
+Modern host operating systems will typically include one or more internal
+services that are dedicated to monitoring, such as reporting CPU load, memory
+or storage capacity used, and network throughput. These are called
 `check commands <https://icinga.com/docs/icinga-2/latest/doc/10-icinga-template-library/#check-commands>`__,
-and they return the service state and other result values.  User-provided
-check commands called *plugins* can also be installed.
+and they return the host/service state and other result values.  User-provided
+check commands called *plugins* can also be installed on the monitored object.
 
 We can check the status and performance of a service at any given moment by
 looking at the check results using:
 
 * *Views*, which show the most recent return values
 * *Dashboards*, which show multiple views as panels in a larger screen
-* *Interactive Dashboards*, which continually store those check results
-  and let you compare them with previously recorded values
+* *Interactive Dashboards*, which display stored check results
+  and let you compare them while dynamically selecting the data source,
+  time range, and other parameters
 
 
 Host and Service Templates
 ``````````````````````````
 
 Because there can be many different types of hosts that need different check
-commands and other parameters, it's more efficient to implement an inheritance
-system of templates than repeatedly re-enter the same information for each
-host.
+commands, along with other
+`monitoring parameters <https://icinga.com/docs/icinga-2/latest/doc/09-object-types/#host>`__
+such as:
 
-Templates allows you to quickly define a new host by choosing the most
+* How often you should check each host or service
+* How many times you should retry when you see a host/service is down
+* What numerical value counts as a warning or critical state for a service
+
+it's more efficient to implement an inheritance system of templates than
+repeatedly re-enter the same information for each host.
+
+Templates allow you to quickly define a new host by choosing the most
 relevant template and then only making the few necessary changes to
 differentiate that host from others, such as host name and IP address.
 
 The same logic also applies to services (service templates) and commands
 (command templates).  You can find more details about all three templates in
-the On-Premise version of the `NetEye Guide <https://neteye.guide/current/core-modules/director/templates.html>`__.
+the On-Premise version of the
+`NetEye.Cloud Guide <https://neteye.guide/current/core-modules/director/templates.html>`__.
 
 Within |nec| there are already many pre-defined templates to use, so it's
 more important to learn what they are and how they are used rather than how
 to create new ones.
 
 
-How to Add a Host or Service
-````````````````````````````
+Adding a Host or Service
+````````````````````````
 
-If you need to add a specific host, command or service, that information
-can also be found in the On-Premise |ne| guide:
+Information on how specific hosts, commands or services can be added is
+available in the On-Premise |ne| guide, although |nec| users should make
+such requests via |support|.
 
 * `Hosts <https://neteye.guide/current/core-modules/director/objects.html#adding-a-host>`__
 * `Commands <https://neteye.guide/current/core-modules/director/objects.html#adding-a-command-check>`__
@@ -103,7 +122,7 @@ When you have a large number of hosts they cannot all be displayed on one page,
 one page, how to navigate from one page to another, sort the hosts in the list,
 and quickly search for hosts by name.
 
-You can see the list of your services just like the host list by following
+You can see the list of your services just as for the host list, by following
 :menuselection:`Overview > Services`.
 
 
@@ -118,9 +137,9 @@ command and plugin working together are typically just called a *check*.
 
 Although you can write your own commands, most of the time you will just select
 one that already exists in |nec|, either internally derived from Icinga's
-library, or from a third party library, called *external commands*. Both types
-typically have a large number of arguments you can change (or leave blank)
-directly in |nec|.
+Template Library (called called *external commands*), or from a third party
+library. Both types typically have a large number of arguments that can be
+changed (or left blank).
 
 .. _figure-nec-commands-and-external:
 
@@ -133,16 +152,15 @@ Each command has a name, and the **Arguments** tab (or **Preview** tab for
 external commands) shows the relationship between the command line arguments
 and |nec|/Icinga variables you can use to populate them.
 
-To select and use an external command, you can search online to find out how
-to install the associated plugin on the host device and use the arguments to
-obtain the check values you're interested in.
+To select and use an external command or change configured settings, make a
+request via |support|.
 
 
 Reachability and Dependencies
 `````````````````````````````
 
-A *reachable* host is one that can "answer" if you talk to it, and an
-*unreachable* host doesn't answer. This is determined by using a command
+A *reachable* host is one that can "answer" if you talk to it, and a host
+that's ``Down`` doesn't answer at all. This is determined by using a command
 called *hostalive* (ping) that sends a network request to the host. If the
 request is answered, the host is reachable at that moment.
 
@@ -156,7 +174,7 @@ When a host is down, any services running on that host will also not be working.
 And any other hosts that need to access services on the first host will have
 problems as well.  These *dependencies* can be stated explicitly so that when
 a "parent" host is marked down in the monitoring interface, any "child" hosts
-and services that depend on it can be immediately marked as *Unreachable*.
+that depend on it can be immediately marked as ``Down``/``Unreachable``.
 
 .. _figure-nec-unreachable-host:
 

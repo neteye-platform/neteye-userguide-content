@@ -31,7 +31,7 @@ dashboard can show CPU usage and service response times side by side, helping
 you investigate whether increased resource usage coincided with slower
 responses.
 
-You can change the data source of what the dashboard shows without having to
+You can change the filters for what the dashboard shows without having to
 change the underlying database query each time. Just use the row of dropdowns
 above the graph: as you select a new value, the query will automatically be
 updated.  For instance to change the host, just click on the ``Host`` dropdown
@@ -40,13 +40,13 @@ immediately above the graph and choose a new one.
 You can also set a specific time range to cover the period you want to
 investigate using the chart's time controls (above the row of dropdowns) to
 narrow the interval and compare measurements before and after an event, such as
-a rise in response time or resource usage. Because the data is selected by the
-query, you can make a copy of a panel to the same dashboard and make simple
-changes, in order to highlight the differences.
+a rise in response time or resource usage. You can also copy a panel to the
+same dashboard and make simple changes, in order to highlight the differences.
 
 .. note:: Historical charts show only performance data that was collected and
-   is still available in storage. If the expected measurements are missing,
-   check that your account has access to the dashboard.
+   is still available in storage. If you don't see measurements you expected to
+   see, check that the host or service was monitored at the time, and that your
+   account has access to the dashboard.
 
 
 .. _nec-building-grafana-dashboard:
@@ -145,7 +145,7 @@ can configure a :ref:`mapping to a service or checkcommand
 Drilling Into Metrics with Queries
 ``````````````````````````````````
 
-Open **ITOA** in the NetEye sidebar, then find **Host Performance** under
+Open **ITOA** in the |nec| sidebar, then find **Host Performance** under
 Grafana's **Dashboards**. Each panel displays the results of its saved query.
 You can inspect these results and change the displayed period without editing
 the dashboard or its queries.
@@ -191,7 +191,7 @@ increase begins and whether both return to normal about the same time.
 
 Treat simultaneous changes as a clue, not certain proof that one caused the
 other. For instance, check whether response times rose before or after CPU
-usage, and compare the same period with NetEye's monitoring history or other
+usage, and compare the same period with |nec|'s monitoring history or other
 available evidence. Measurements may have different collection intervals, and
 query aggregation can smooth short spikes. Try inspecting tooltip timestamps
 rather than assuming every displayed point represents an identical sampling

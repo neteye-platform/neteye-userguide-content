@@ -7,7 +7,7 @@ Clicking on a host from within any view will take you to that host's Details
 panel. There you will find a lot of information and action items in a single
 place:
 
-#. A recap of the host's status and its services similar to the quick view
+#. A recap of the host's status and its services
 #. Some quick commands you can immediately run on this host such as launching
    a check immediately instead of waiting for the next scheduled interval
 #. The output of the most recent `hostalive` command

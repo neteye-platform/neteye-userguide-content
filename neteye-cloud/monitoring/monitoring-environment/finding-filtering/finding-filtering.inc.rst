@@ -3,7 +3,7 @@ Finding and Filtering Hosts
 
 The |nec| interface helps you easily search for a host if you know part of
 the host's name or its IP address from the Search field on the Host View
-page.
+page (:menuselection:`Overview > Hosts`).
 
 If you need to search on other criteria, or you have more complex logical
 relationships between criteria, clicking on the "funnel" icon next to

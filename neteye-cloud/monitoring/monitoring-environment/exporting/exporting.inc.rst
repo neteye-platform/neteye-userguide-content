@@ -1,7 +1,7 @@
 Exporting Monitoring Data
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Once you've completed a search, you can export the hosts that matched the
+Once you've completed a search, you can export the results that matched the
 filter into various formats.
 
 Hover on the down arrow icon at the top of the panel and then select one

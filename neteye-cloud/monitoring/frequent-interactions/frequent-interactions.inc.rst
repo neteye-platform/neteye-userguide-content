@@ -1,31 +1,35 @@
 .. _nec-monitoring-daily-interactions:
 
-Typical Daily Interactions
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Typical Daily Interaction
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-After the |nec| Support staff has completed your system configuration and
+After the |nec| Support team has completed your system configuration and
 monitoring has begun, you will most likely use |nec| when:
 
-* You need to make a configuration change, like adding or removing hosts,
-  services or contacts, in which case you'll use the Support Portal
+* You want to make a configuration change, like adding or removing
+  hosts, services or contacts, in which case after exploration you
+  you can use |support| to request the change
 * You receive a notification, so you'll want to quickly find out
   which host or service is down and begin remediation
-* You want to proactively find problems before they happen by studying
-  trends in Operations Analytics
+* You want to examine the history of a particular host or service, for instance
+  to see what happened when you were away from the office
+* You want to proactively find problems before they happen or prepare solutions
+  before they are urgently needed by studying trends in Operations Analytics
 
-|nec| provides you with a number of tools to make these latter two tasks
-both more efficient and more effective.
+|nec| provides you with a number of tools to make these tasks both more
+efficient and more effective.
 
-Spotting Problems with the Problem View
-```````````````````````````````````````
+
+Spotting Problems with the Problems View
+````````````````````````````````````````
 
 The **Problems View** collects in a single place all problems of a particular
 type, to help you solve multiple cases with a triage approach.  Within each
 view, each host and service shown links to its Details panel.
 
-* Host Problems: This view shows a list of all hosts in the Down state. Each
-  row shows the host's name, state, time in down state, and the check result
-  that lead to that state:
+* Host Problems: This view shows a list of all hosts in the ``Down`` or
+  ``Unreachable`` state. Each row shows the host's name, state, time in that
+  state, and the check result that lead to that state:
 
   .. _figure-nec-problems-view-host:
 
@@ -35,7 +39,7 @@ view, each host and service shown links to its Details panel.
      The Host Problems view
 
   The hosts are sorted by severity by default, but can also be sorted by
-  current and last state change.
+  either the current or last state change.
 
 * Service Problems:  This view is similar to the Host Problems view, but
   shows services and their more detailed states and check results. In addition
@@ -46,9 +50,10 @@ view, each host and service shown links to its Details panel.
   one impacted service, and all services on a host with at least one impacted
   service. The boxes in the grid are color coded for state, everything is
   linkable. The grid can be rotated using the box at the top left.
-* Current Downtimes: Lists all hosts that are currently under preventative
-  maintenance. Shows the amount of time remaining before the specified
-  restoration date for the host, and who scheduled the downtime.
+* Current Downtimes: Lists all hosts and services that are currently down or
+  unreachable due to a problem or preventative maintenance. If scheduled, it
+  shows the amount of time remaining before the specified restoration date for
+  the host, and who scheduled the downtime.
 
   .. _figure-nec-problems-view-downtimes:
 
@@ -60,7 +65,6 @@ view, each host and service shown links to its Details panel.
 For each view type you can
 :ref:`adjust the filters <monitoring-module-custom-problem-view>`
 to select a subset of the monitored objects to be displayed.
-
 
 
 Adding Comments to a Monitored Object
@@ -91,9 +95,9 @@ You can add comments directly from a monitored object view as shown here:
    `add-comment <https://icinga.com/docs/icinga-2/latest/doc/08-advanced-topics/#comments>`_
    API action.
 
-Once added, a comment can be viewed by going to the details panel for that
-host. To see all comments and be able to filter them according to your own
-criteria, go to dedicated view at **Overview > Comments**. Comments remain
+Once added, a comment can be viewed by going to the details panel for that host
+or service. To see all comments and be able to filter them according to your
+own criteria, go to dedicated view at **Overview > Comments**. Comments remain
 until deleted.
 
 
@@ -107,19 +111,19 @@ explicitly do this for a monitored object
 which will send a notification message to other users or admins.
 
 By default an acknowledgement will be removed if the host/service recovers
-(OK/Up) or a state change occurs. To keep an acknowledgement there until
-an issue moves from partially recovered to completely recovered, you can use
-the *sticky* parameter.
+(``OK``/``Up``) or a state change occurs. To retain an acknowledgement, you can
+use the *sticky* parameter so that it stays until the object returns to
+``OK``/``UP``, even if its state changes in between.
 
-Like comments, the |nec| Support team can also add or delete comments in bulk
-for you using filterable conditions with the *Icinga 2 acknowledge-problem*
-command.
+Like acknowledgements, the |nec| Support team can also add or delete comments
+in bulk for you using filterable conditions with the
+*Icinga 2 acknowledge-problem* command.
 
 
 Investigating Past Monitoring Events
 ````````````````````````````````````
 
-If you haven't arrived at NetEye because of a notification (for
+If you haven't arrived at |nec| because of a notification (for
 instance you do a daily morning check) the first step is almost always to
 look at the Dashboard to see if anything important is going on.
 
@@ -151,15 +155,14 @@ show you what important events have occurred, with a customizable filter:
 Investigating More Deeply
 `````````````````````````
 
-When NetEye receives the results of performance-based monitoring checks,
+When |nec| receives the results of performance-based monitoring checks,
 it stores them in a database in order to display that historical data for
 your hosts and services.
 
-Over extended periods of time, or for the results of very frequent checks,
-it's not enough to see just the raw data in text form that's then displayed
-by Icinga 2. Similarly, the graphs displayed in the Host and Service Details
-panels is in graph form, which is very helpful to quickly see simple patterns
-in recent data.
+Over extended periods of time, or for the results of very frequent checks, it's
+not useful to see the raw data in text form. Instead, the data can be displayed
+graphically in the Host and Service Details panels, which is lets you quickly
+see simple patterns in recent data.
 
 IT Operations Analytics on the other hand is like a set of supercharged
 graphs: it allows for interactivity in multiple ways, such as in setting the
@@ -167,10 +170,11 @@ time range of what's visible, choosing a subset of data streams that are
 visible at any given moment, and computing functions involving one or more
 data streams.
 
-NetEye uses `Grafana <https://grafana.com/>`_ to store and display
-interactive graphs using time-series data, with highly customizable features
-that can be either added from pre-existing dashboard templates, or that you
-yourself can create using Grafana's built-in graphing language.
+|nec| uses `Grafana <https://grafana.com/>`_ to display interactive graphs
+using time-series data stored in `InfluxDB <https://www.influxdata.com/>`_,
+with highly customizable graphing features that can be added from pre-existing
+dashboard templates, and data subsets that you yourself can select using
+Grafana's built-in data query language.
 
   .. _figure-nec-itoa-monitoring-example:
 
